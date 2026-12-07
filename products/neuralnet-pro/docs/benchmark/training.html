@@ -124,7 +124,7 @@
   <tr><td>64</td><td>101k</td><td>301.8</td><td><b>44.9</b></td><td>6.7x</td></tr>
   <tr><td>128</td><td>399k</td><td>861.4</td><td><b>103.9</b></td><td>8.3x</td></tr>
 </table>
-<p>The residual stack breaks even at about 30,000 parameters. A transformer gains from the GPU already at 26,000, because attention does a lot of work per parameter. The GPU epoch never went below about 38 ms here: each batch takes many small GPU dispatches.</p>
+<p>The residual stack breaks even at about 30,000 parameters. A transformer gains from the GPU already at 26,000, because attention does a lot of work per parameter. The GPU epoch never went below about 30 ms here (about 38 ms for the transformer): each batch takes many small GPU dispatches.</p>
 
 <h2 id="automatic">What Automatic does with this</h2>
 <p>Automatic turns these numbers into size and batch limits, with the GPU from about 100,000 weights and a batch of 64; the small-network rule (batch 128 or more) comes from the 2026-11-28 run, which the 2026-12-05 epoch timing did not confirm. The full rules are on <a href="../training/execution.html#automatic"><u>How Automatic decides</u></a>.</p>
