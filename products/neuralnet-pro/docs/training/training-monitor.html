@@ -97,7 +97,7 @@
 <h2 id="win-rate">Win Rate and Lose Rate</h2>
 <p>For <a href="../getting-started/glossary.html#reinforcement-learning"><u>reinforcement learning</u></a>, both rates look at the last 100 <a href="../getting-started/glossary.html#episode"><u>episodes</u></a>:</p>
 <ul>
-  <li><b>Win Rate</b> is the share that reached the goal (1 = every one). Unlike the reward of an episode, it does not fall when the agent gets faster. When the reward is paid per step, a win ends the episode early, so a faster win can have a smaller total reward.</li>
+  <li><b>Win Rate</b> is the share that reached the goal (1 = every one). It never falls when the agent gets faster, while the episode reward can: when the reward is paid per step, a win ends the episode early, so a faster win can have a smaller total reward.</li>
   <li><b>Lose Rate</b> is the share that ended in a fail case: not the goal, and not cut by a time limit (a crash, a fall, going out of bounds). Lower is better.</li>
 </ul>
 <p>An episode cut by a time limit counts as neither: one ended with <code>EndEpisodeTruncated()</code>, or by the trainer's own episode length.</p>
