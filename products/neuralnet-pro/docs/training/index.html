@@ -108,7 +108,7 @@
 <p>A round's dataset holds 1,000 samples, <b>Batch Size</b> is 32 and <b>Epochs</b> is 4. That round trains 4,000 samples (1,000 four times) and makes about 125 batch steps (4,000 / 32). The round counter goes up by one. With <b>Max Rounds</b> at 1000, training stops after 1,000 such rounds.</p>
 
 <h3 id="starting-values">What to try first</h3>
-<p>Words used in the table: the <a href="../getting-started/glossary.html#loss"><u>loss</u></a> is the network's average error (lower is better). For reinforcement trainers, the <a href="../getting-started/glossary.html#policy"><u>policy</u></a> is the network's rule for picking actions, and PPO's <a href="../getting-started/glossary.html#clip"><u>clip</u></a> limits how far one pass can change it.</p>
+<p>Words used in the table: the <a href="../getting-started/glossary.html#loss"><u>loss</u></a> is the network's average error (lower is better). For reinforcement trainers, the <a href="../getting-started/glossary.html#policy"><u>policy</u></a> is the network's rule for picking actions, and PPO's <a href="../getting-started/glossary.html#clip"><u>clip</u></a> limits how far one round of training can change it.</p>
 <table>
   <tr><th>Learning</th><th>Batch Size</th><th>Epochs</th></tr>
   <tr><td>Supervised (Imitation Trainer), unsupervised</td><td>32 (the default). With Adam keep it at 8 to 64; below 4 the inspector warns that the gradient is very noisy.</td><td>4 (the default). Raise it when the loss is still falling at the end of each round and the dataset is large; lower it when accuracy on new samples gets worse while the loss keeps falling (overfitting).</td></tr>

@@ -145,7 +145,7 @@
 <ul>
   <li><b>Job Burst is the right default.</b> It answers a small network in a few microseconds and was ahead of every other measured mode (Inference Engine CPU and GPU, Compute Shader) on every network up to 200,000 weights.</li>
   <li><b>Batching pays off on every mode.</b> 64 agents in one batch cost 6 to 60 times less than 64 separate calls. Agents that share a brain get this automatically.</li>
-  <li><b>The GPU has a fixed cost.</b> Every call that waits for an answer costs at least about 0.3 ms, whatever the network. It only wins on networks of about a million weights answering groups of a few hundred.</li>
+  <li><b>The GPU has a fixed cost.</b> Every call that waits for an answer costs about 0.3 ms or more, whatever the network. It only wins on networks of about a million weights answering groups of a few hundred.</li>
   <li><b>Inference Engine is for models NeuralNet Pro does not run itself.</b> For a plain dense network, Job Burst is faster.</li>
   <li>Against ONNX Runtime on the same CPU, Job Burst's default path was faster or level on every row of the single-answer and batch tables (for the smallest network the default batch path is the one-thread column). ONNX Runtime ran from Python and Job Burst from the Editor, so treat this as a rough check, not a contest.</li>
 </ul>
