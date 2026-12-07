@@ -98,7 +98,7 @@
   <li><b>Exploration</b>: <b>Exploration Rate</b> Decay over Episodes, <b>Rate</b> falls from 1 at the start to 0 at the end (on its range slider the right handle is the start value, the left handle the end value), <b>Decay Over</b> 10000. <a href="../getting-started/glossary.html#exploration"><u>Exploration</u></a> is how often the agent moves at random instead of following the network. It starts fully random and falls to never random over 10000 episodes. Explore too little and the agent may never find the goal; too much and it keeps stepping on red after it has learned.</li>
   <li><b>Experience Buffer Size</b> 15, <b>State Precision</b> 0 (each cell is its own state), <b>Bad Actions Per State</b> 4, <b>Reward Weighting</b> on.</li>
 </ul>
-<p>The inspector shows Recommendations for this brain (learning rate, Experience Buffer Size, Round Interval). They are general advice for bigger tasks; this tiny grid was tuned with these values, so leave them as they are while you follow this page.</p>
+<p>The inspector shows Recommendations for this brain (learning rate, Experience Buffer Size, Round Interval, State Precision). They are general advice for bigger tasks; this tiny grid was tuned with these values, so leave them as they are while you follow this page. The State Precision one is about inputs that slide between values: here each input is 0 or 1, so every cell is its own state anyway.</p>
 <p>Moves that would leave the grid are masked: the agent tells the brain they are not allowed, so it never picks them.</p>
 <h3>Rewards</h3>
 <ul>

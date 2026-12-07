@@ -84,7 +84,7 @@
 <p>A network built as a layer stack (learning method <b>Backpropagation (Layers)</b>) follows its own rules:</p>
 <ul>
   <li>If any layer has no GPU version (for example a custom layer of your own), the stack trains on the CPU worker threads.</li>
-  <li>From the GPU limit (counted here in parameters: the learned numbers of every layer, weights and biases) and a <b>Batch Size</b> of 64 or more, it trains on the GPU. Below that, on the CPU.</li>
+  <li>From the GPU limit (counted here in parameters: the learned numbers of every layer, weights and biases; a convolution layer counts more, because its weights are used at every position of the picture) and a <b>Batch Size</b> of 64 or more, it trains on the GPU. Below that, on the CPU.</li>
   <li>With a <a href="../neural-network/learning/index.html"><u>reinforcement trainer</u></a> (PPO, A2C, Policy Gradient, Replay Buffer), the GPU also works out the trainer's own maths (the probability ratio, the <a href="../getting-started/glossary.html#clip"><u>clip</u></a> and the <a href="../getting-started/glossary.html#entropy"><u>entropy</u></a> pull) and keeps the weights on the GPU between the passes of a round.</li>
 </ul>
 

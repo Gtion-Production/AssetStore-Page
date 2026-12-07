@@ -103,6 +103,9 @@ footer a:hover { color: #fff; }
 
 /* Nested documentation */
 .container.wide { max-width: 1160px; }
+/* Documentation uses the full window: wide layout, text runs the width of the page body */
+.container.wide:has(.docs) { max-width: 1840px; padding: 0 40px; }
+.doc-body p, .doc-body ul, .doc-body ol, .doc-body .note, .doc-body figcaption, .doc-body .lead { max-width: none; }
 .docs { grid-template-columns: 260px 1fr; }
 .toc.tree a { padding: 5px 0 5px 12px; line-height: 1.4; }
 .toc.tree a.d1 { padding-left: 28px; font-size: 13px; }
@@ -123,7 +126,7 @@ a.feature:hover { border-top-color: #000; }
 .pager .next { text-align: right; margin-left: auto; }
 .doc-body .features { margin-top: 16px; }
 .doc-body .features h3 { margin-top: 0; }
-@media (max-width: 768px) { .docs { grid-template-columns: 1fr; } .pager a { min-width: 0; flex: 1; } }
+@media (max-width: 768px) { .docs { grid-template-columns: 1fr; } .pager a { min-width: 0; flex: 1; } .container.wide:has(.docs) { padding: 0 16px; } }
 
 /* Documentation figures (diagrams) */
 .doc-body figure { margin: 20px 0 28px; }

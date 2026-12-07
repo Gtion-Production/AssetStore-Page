@@ -103,7 +103,7 @@ public class AndGateAgent : AgentSL
         expected.SetBool("Answer", a &amp;&amp; b);
     }
 }</code></pre>
-<p>On every run the agent calls <code>OnInput</code>, the brain answers, the agent calls <code>OnOutput</code> with the answer, and, while the brain trains, <code>OnExpectedOutput</code> to turn the example into a labeled <a href="glossary.html#sample"><u>sample</u></a> for the trainer.</p>
+<p>On every run the agent calls <code>OnInput</code>; while the brain trains, it then calls <code>OnExpectedOutput</code>, which turns the example into a labeled <a href="glossary.html#sample"><u>sample</u></a> for the trainer; then the brain answers and the agent calls <code>OnOutput</code> with the answer.</p>
 
 <h2 id="play">4. Connect it and press Play</h2>
 <ol>

@@ -105,7 +105,7 @@
   <tr><td><b>Elu</b></td><td><b>Alpha</b> (0 = 1)</td><td>Like ReLU, but negative values curve smoothly down to -Alpha.</td></tr>
   <tr><td><b>Tanh</b></td><td>none</td><td>Squeezes every value into -1 to 1.</td></tr>
   <tr><td><b>Sigmoid</b></td><td>none</td><td>Squeezes every value into 0 to 1.</td></tr>
-  <tr><td><b>Softmax</b></td><td>none</td><td>Turns all the values into probabilities that add up to 1. Needs a flat input.</td></tr>
+  <tr><td><b>Softmax</b></td><td>none</td><td>Turns all the values into probabilities that add up to 1. A picture or token input is flattened first.</td></tr>
 </table>
 <p>The <b>Output</b> activation of the brain is added after the stack for you; do not add it again. See <a href="activation-functions.html"><u>Activation Functions</u></a> for when to pick which.</p>
 
