@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Exploration and Learning Settings &ndash; NeuralNet Pro Documentation</title>
+<link rel="icon" type="image/png" href="../../../../../../assets/logo/favicon.png">
+<meta name="description" content="The settings that decide how strongly each round changes the network, how an agent tries new things, and how it values rewards that come later.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;700&family=Poppins:wght@600;700&display=optional" rel="stylesheet">
+<link rel="stylesheet" href="../../../../../../assets/css/product.css">
+<script src="../../../../../../assets/js/docs-nav.js" defer></script>
+</head>
+<body>
+<header>
+  <div class="container">
+    <a class="logo" href="../../../../../../index.html" aria-label="GTION Game Studio"><img src="../../../../../../assets/logo/gtion-logo.png" alt="GTION Game Studio"></a>
+    <nav>
+      <a href="../../../../../../index.html#home">Home</a>
+      <a href="../../../../../../index.html#about">About</a>
+      <a class="active" href="../../../../../../index.html#products">Products</a>
+      <a href="../../../../../../index.html#news">News</a>
+      <a href="../../../../../../index.html#contact">Contact Us</a>
+    </nav>
+  </div>
+</header>
+<main>
+  <section>
+    <div class="container wide">
+      <div class="crumbs"><a href="../../../../../../index.html#products">Products</a> / <a href="../../../../../../products/neuralnet-pro/index.html">NeuralNet Pro</a> / <a href="../../../index.html">Documentation</a> / <a href="../../index.html">Neural Network</a> / <a href="../index.html">Learning</a> / <a href="index.html">Reinforcement Learning</a> / Exploration and Learning Settings</div>
+      <div class="docs">
+        <aside class="toc tree" aria-label="Documentation">
+          <b>Documentation</b>
+          <a class=" d0" href="../../../index.html">Overview</a><details class="grp" data-k="getting-started/index"><summary><a class=" d0" href="../../../getting-started/index.html">Getting Started</a></summary><a class=" d1" href="../../../getting-started/installation.html">Installation</a><a class=" d1" href="../../../getting-started/quick-start.html">Quick Start</a><a class=" d1" href="../../../getting-started/core-concepts.html">Core Concepts</a><a class=" d1" href="../../../getting-started/glossary.html">Glossary</a></details><details class="grp" data-k="benchmark/index"><summary><a class=" d0" href="../../../benchmark/index.html">Benchmark</a></summary><a class=" d1" href="../../../benchmark/execution-modes.html">Execution Modes</a><a class=" d1" href="../../../benchmark/inference.html">Inference Speed</a><a class=" d1" href="../../../benchmark/training.html">Training Speed</a><a class=" d1" href="../../../benchmark/compare.html">Compare</a></details><details class="grp" data-k="components/index"><summary><a class=" d0" href="../../../components/index.html">Unity Components</a></summary><a class=" d1" href="../../../components/neural-brain.html">NeuralBrain</a><a class=" d1" href="../../../components/brain-as-function.html">Brain as a Function</a><a class=" d1" href="../../../components/neural-brain-component.html">NeuralBrainComponent</a><a class=" d1" href="../../../components/agent.html">Agent</a><a class=" d1" href="../../../components/agent-sl.html">AgentSL</a><a class=" d1" href="../../../components/agent-rl.html">AgentRL</a></details><details class="grp" data-k="neural-network/index" open><summary><a class="anc d0" href="../../index.html">Neural Network</a></summary><details class="grp" data-k="neural-network/learning/index" open><summary><a class="anc d1" href="../index.html">Learning</a></summary><details class="grp" data-k="neural-network/learning/supervised/index"><summary><a class=" d2" href="../supervised/index.html">Supervised Learning</a></summary><a class=" d3" href="../supervised/imitation-trainer.html">Imitation Trainer</a><a class=" d3" href="../supervised/datasets.html">Training from a Dataset</a><a class=" d3" href="../supervised/supervised-trainer.html">Supervised Trainer</a><a class=" d3" href="../supervised/dataset-round-trainer.html">Dataset Round Trainer</a></details><details class="grp" data-k="neural-network/learning/unsupervised/index"><summary><a class=" d2" href="../unsupervised/index.html">Unsupervised Learning</a></summary><a class=" d3" href="../unsupervised/autoencoder-trainer.html">Autoencoder Trainer</a></details><details class="grp" data-k="neural-network/learning/reinforcement/index" open><summary><a class="anc d2" href="index.html">Reinforcement Learning</a></summary><a class=" d3" href="policy-gradient.html">Policy Gradient Trainer</a><a class=" d3" href="a2c.html">A2C Trainer</a><a class=" d3" href="ppo.html">PPO Trainer</a><a class=" d3" href="replay-buffer.html">Replay Buffer Trainer</a><a class=" d3" href="experience-replay.html">Experience Replay Trainer</a><a class="cur d3" href="exploration.html">Exploration and Learning Settings</a><a class=" d3" href="memory.html">Memory in Reinforcement Learning</a></details></details><details class="grp" data-k="neural-network/io/index"><summary><a class=" d1" href="../../io/index.html">Neural I/O</a></summary><a class=" d2" href="../../io/neural-input.html">Neural Input</a><a class=" d2" href="../../io/input-images.html">Image Input</a><a class=" d2" href="../../io/input-rays.html">Ray Sensor Input</a><a class=" d2" href="../../io/input-sensors.html">Sensor Inputs</a><a class=" d2" href="../../io/input-text-audio.html">Text and Audio Input</a><a class=" d2" href="../../io/hidden-layer.html">Hidden Layer</a><a class=" d2" href="../../io/neural-output.html">Neural Output</a></details><details class="grp" data-k="neural-network/layers/index"><summary><a class=" d1" href="../../layers/index.html">Neural Layer</a></summary><a class=" d2" href="../../layers/hidden-layers.html">Hidden Layers</a><a class=" d2" href="../../layers/sequence-layers.html">Sequence and Memory Layers</a><a class=" d2" href="../../layers/attention-layers.html">Attention Layers</a><a class=" d2" href="../../layers/custom-layer.html">Creating a Custom Layer</a><a class=" d2" href="../../layers/activation-functions.html">Activation Functions</a></details></details><details class="grp" data-k="training/index"><summary><a class=" d0" href="../../../training/index.html">Training</a></summary><a class=" d1" href="../../../training/execution.html">Training Execution Mode</a><a class=" d1" href="../../../training/self-training.html">Self-Training</a><a class=" d1" href="../../../training/low-level.html">Low-Level Training</a><a class=" d1" href="../../../training/models.html">Model Files</a><a class=" d1" href="../../../training/training-monitor.html">Training Monitor</a></details><details class="grp" data-k="advanced-inference/index"><summary><a class=" d0" href="../../../advanced-inference/index.html">Advanced Inference</a></summary><a class=" d1" href="../../../advanced-inference/inference-engine.html">Unity Inference Engine</a><a class=" d1" href="../../../advanced-inference/onnx-models.html">ONNX Models</a><a class=" d1" href="../../../advanced-inference/hugging-face.html">Hugging Face</a><a class=" d1" href="../../../advanced-inference/built-in-models.html">Built-in Models</a><a class=" d1" href="../../../advanced-inference/speech.html">Speech</a></details><details class="grp" data-k="neural-texture/index"><summary><a class=" d0" href="../../../neural-texture/index.html">Neural Texture Compression <span class="badge">Experimental</span></a></summary><a class=" d1" href="../../../neural-texture/bake.html">Baking a Neural Texture</a><a class=" d1" href="../../../neural-texture/rendering.html">Showing a Neural Texture</a></details><a class=" d0" href="../../../common-problems/index.html">Common Problems</a><details class="grp" data-k="samples/index"><summary><a class=" d0" href="../../../samples/index.html">Samples</a></summary><a class=" d1" href="../../../samples/logic-operation.html">Logic Operation</a><a class=" d1" href="../../../samples/diabetes.html">Diabetes Prediction</a><a class=" d1" href="../../../samples/autoencoder.html">Autoencoder</a><a class=" d1" href="../../../samples/path-finding.html">Path Finding</a><a class=" d1" href="../../../samples/balancing.html">Balancing</a><a class=" d1" href="../../../samples/ping-pong.html">Ping Pong</a><a class=" d1" href="../../../samples/shape-recognition.html">Shape Recognition</a><a class=" d1" href="../../../samples/number-recognition.html">Number Recognition</a><a class=" d1" href="../../../samples/image-autoencoder.html">Image Autoencoder</a><a class=" d1" href="../../../samples/racing-2d.html">Racing 2D</a><a class=" d1" href="../../../samples/attention.html">Attention</a><a class=" d1" href="../../../samples/custom-layer.html">Custom Layer</a><a class=" d1" href="../../../samples/speech-similarity.html">Speech Similarity</a><a class=" d1" href="../../../samples/whisper-speech.html">Whisper Speech</a><a class=" d1" href="../../../samples/neural-texture.html">Neural Texture <span class="badge">Experimental</span></a></details><details class="grp" data-k="reference/index"><summary><a class=" d0" href="../../../reference/index.html">Reference</a></summary><a class=" d1" href="../../../reference/api.html">API Cheat Sheet</a><a class=" d1" href="../../../reference/assemblies.html">Assemblies</a><a class=" d1" href="../../../reference/faq.html">FAQ</a><a class=" d1" href="../../../reference/changelog.html">Changelog</a></details>
+          <script>
+(function () {
+  var K = "neuralnet-docs-folds", saved = {};
+  try { saved = JSON.parse(sessionStorage.getItem(K) || "{}"); } catch (e) {}
+  var ds = document.querySelectorAll(".toc.tree details.grp");
+  ds.forEach(function (d) {
+    var k = d.getAttribute("data-k"), forced = d.querySelector("a.cur, a.anc");
+    if (!forced && k in saved) d.open = saved[k];
+    d.addEventListener("toggle", function () {
+      saved[k] = d.open;
+      try { sessionStorage.setItem(K, JSON.stringify(saved)); } catch (e) {}
+    });
+  });
+})();
+</script>
+        </aside>
+        <article class="doc-body">
+<h1>Exploration and Learning Settings</h1>
+<p class="lead muted">The settings that decide how strongly each round changes the network, how an agent tries new things, and how it values rewards that come later.</p>
+<p>This page explains the numbers you will tune most often with any reinforcement trainer. Each trainer page lists its own settings; here they are explained in plain words, with what happens when you raise or lower them. If the basic loop (observe, act, reward, learn) is new to you, read <a href="index.html"><u>Reinforcement Learning</u></a> first.</p>
+
+<h2 id="trainer-config">Learning settings on the brain</h2>
+<p>A few settings of the brain itself decide how strongly each round changes the network. They are in the brain inspector's training block: <b>Learning Rate</b> and <b>Ignorance Rate</b> in the <b>Low-Level Learning</b> section, <b>Batch Size</b> and <b>Epochs</b> in <b>General Settings</b>.</p>
+<img src="img/rl-trainer-config.png" alt="TRAINING section of the Policy Gradient brain (Balancing sample) with Low-Level Learning (Optimizer, Learning Rate, schedules, Weight Decay, Ignorance Rate) and General Settings (Batch Size, Epochs, Frame Budget) expanded" style="cursor:zoom-in;display:block;width:100%;max-width:520px;height:auto;border-radius:4px;margin:10px 0 0">
+<table>
+  <tr><th>Setting</th><th>What it does</th><th>Advice for reinforcement learning</th></tr>
+  <tr><td><b>Learning Rate</b></td><td>The <a href="../../../getting-started/glossary.html#learning-rate"><u>learning rate</u></a>: how big each weight change is. Higher learns faster but less stable; lower is steadier but slower.</td><td>0.0003 to 0.01, with continuous control and big networks at the low end (Racing uses 0.0003, Balancing 0.0005, Ping Pong 0.003). The inspector warns above 0.02 for the policy trainers: the answers then jump to 0 and 1 and a wrong option is never tried again.</td></tr>
+  <tr><td><b>Learning Rate Schedule (rounds)</b></td><td>Rounds over which the learning rate moves in a straight line to <b>Learning Rate End</b>, then stays there. 0 = off.</td><td>An end of about 15% of the Learning Rate lets a working policy settle instead of being nudged at full strength.</td></tr>
+  <tr><td><b>Ignorance Rate</b></td><td>How much a bad step counts compared with a good one. Policy trainers only. See <a href="#ignorance-rate"><u>below</u></a>.</td><td>0.03 (the default) is stable.</td></tr>
+  <tr><td><b>Ignorance Rate Schedule (rounds)</b>, <b>Ignorance Rate End</b></td><td>Rounds over which the Ignorance Rate moves in a straight line to Ignorance Rate End (default 0.3), then stays there. 0 = off.</td><td>A rising schedule (0.03 to 0.3 or up to 1) forgives the clumsy mistakes of a new policy and learns fully from mistakes once it is competent.</td></tr>
+  <tr><td><b>Batch Size</b></td><td>How many samples are averaged into one weight update (a <a href="../../../getting-started/glossary.html#batch"><u>batch</u></a>). Default 32.</td><td>Smaller: more updates, noisier. Larger: smoother, fewer updates.</td></tr>
+  <tr><td><b>Epochs</b></td><td>How many times each step of a round is used for training (an <a href="../../../getting-started/glossary.html#epoch"><u>epoch</u></a> is one pass over the round's data). Default 4.</td><td>Policy Gradient, A2C, Replay Buffer: 1 to 4 (the inspector warns above 8). PPO: 3 to 10. Experience Replay: 10 to 20 with a small table.</td></tr>
+</table>
+
+<h3 id="ignorance-rate">Ignorance rate</h3>
+<p>The policy trainers (Policy Gradient, A2C, PPO, Replay Buffer) learn from good steps and from bad steps. A <b>bad step</b> is one with a negative <a href="../../../getting-started/glossary.html#advantage"><u>advantage</u></a>: it did worse than the baseline or the critic expected. That is not the same as a negative reward. With the Mean Return baseline, for example, about half of all steps are bad steps, simply because they were below average.</p>
+<p>Good and bad steps do not work the same way. A good step trains the answer toward a target and stops once it reaches it. A bad step trains it away from the action, and there is no point where it is far enough: it keeps pushing until the answer is stuck at 0, and an answer stuck at 0 is never tried again. So bad steps should count less.</p>
+<p>The <b>Ignorance Rate</b> is how much a bad step still counts compared with a good one. Despite the name, a higher value means less ignoring: 0 ignores every mistake, 1 ignores none. The default is 0.03: a bad step counts 3% as much as a good one.</p>
+<ul>
+  <li><b>0</b>: learn only from the good steps.</li>
+  <li><b>0.03</b> (default): mistakes count a little. Stable; the usual value. The Racing sample ships with 0.003.</li>
+  <li><b>1</b>: bad steps count as much as good ones. Learns most from mistakes, but a policy can push itself into a corner it cannot leave.</li>
+</ul>
+<p>Think of a coach who praises good moves fully but mentions mistakes only in passing, so you never become afraid to try. Raise the rate when the agent keeps repeating a clear mistake; lower it when training collapses after a run of bad episodes. It can be changed while playing. Experience Replay does not use it: it keeps punished actions in its table instead.</p>
+
+<h2 id="exploration-rate">Exploration</h2>
+<p>An agent that always does what it already thinks is best never finds anything better. <a href="../../../getting-started/glossary.html#exploration"><u>Exploration</u></a> means trying other actions on purpose, so it can discover better ones. Too little exploration and the agent gets stuck on its first idea; too much and it never shows what it has learned.</p>
+<p>How a trainer explores depends on its kind:</p>
+<ul>
+  <li><b>Experience Replay</b> uses an <b>Exploration Rate</b>: the share of actions picked completely at random. The other actions are exactly what the network answers. In machine learning this share is often called <a href="../../../getting-started/glossary.html#epsilon"><u>epsilon</u></a> (not the optimizer's Epsilon field in Low-Level Learning, which is unrelated), and the method "epsilon-greedy". A rate of 0.2 (the default) means one action in five is random.</li>
+  <li><b>The policy trainers</b> (Policy Gradient, A2C, PPO, Replay Buffer) have no exploration rate. For discrete choices the agent draws its action with the chances the network answers, so a less likely action still comes up sometimes. For continuous outputs, <b>Action Noise Range</b> adds random noise to the answer. <b>Entropy Bonus</b> keeps the discrete chances from becoming completely certain (<a href="../../../getting-started/glossary.html#entropy"><u>entropy</u></a> measures how spread out the chances are).</li>
+</ul>
+<p>The <b>Exploration Rate</b> of Experience Replay has three modes:</p>
+<table>
+  <tr><th>Mode</th><th>What the rate does</th></tr>
+  <tr><td><b>Constant</b></td><td>Stays at <b>Rate</b>. 0.1 to 0.3 is a good start; the inspector warns at 0 (the agent never finds better actions) and notes 0.9 or more (almost only random).</td></tr>
+  <tr><td><b>Decay over Episodes</b></td><td>Falls in a straight line from the start rate (the right handle of <b>Rate</b>) to the end rate (the left handle) over <b>Decay Over</b> finished episodes, counted for all the agents of the brain together.</td></tr>
+  <tr><td><b>Decay over Experiences</b></td><td>The same, over a number of experiences. An experience is a step stored in the table: every step whose discounted return is not 0.</td></tr>
+</table>
+<p>With a decay, <code>rate = Lerp(start, end, count / Decay Over)</code>. Weight updates are not counted. Starting high and decaying is the usual choice: a new agent knows nothing, so random actions are as good as any, and later it should mostly use what it learned.</p>
+<img src="img/exploration-rate-decay.png" alt="Experience Replay trainer, Exploration group with Exploration Rate set to Decay over Experiences, the Rate min-max slider from 0 to 1 and Decay Over" style="cursor:zoom-in;display:block;width:100%;max-width:520px;height:auto;border-radius:4px;margin:10px 0 0">
+<p>For the policy trainers, the noise has a decay too: <b>Action Noise Range</b> falls from its max to its min over <b>Noise Decay Episodes</b>. To see how good the policy is without any exploration, turn on <b>Evaluation Mode</b>.</p>
+
+<h2 id="discount-factor">Discount factor</h2>
+<p>A step often pays off only later: the turn that sets up a good racing line, the tilt that saves the ball a second afterwards. So a reward also counts for the steps that led to it, a little less for each step back. The <a href="../../../getting-started/glossary.html#discount-factor"><u>Discount Factor</u></a> (in the trainer's <b>Rewards</b> group, default 0.9) is how much a reward still counts one step earlier: 0.9 means 90%, two steps earlier 81%, and so on.</p>
+<table>
+  <tr><th>Discount Factor</th><th>A reward 10 steps later counts</th><th>100 steps later</th><th>Good for</th></tr>
+  <tr><td>0</td><td>0%</td><td>0%</td><td>Only the reward of the step itself matters.</td></tr>
+  <tr><td>0.9 (default)</td><td>35%</td><td>0%</td><td>Short tasks where the result follows soon after the action.</td></tr>
+  <tr><td>0.99</td><td>90%</td><td>37%</td><td>Longer tasks: balancing for many seconds, reaching a goal.</td></tr>
+  <tr><td>0.995</td><td>95%</td><td>61%</td><td>Very long tasks where progress rewards come every few hundred steps (Racing).</td></tr>
+</table>
+<p>Higher values make the agent plan further ahead but make learning slower and noisier, because each step's value depends on more of the future. Lower values make it chase rewards that come right away. If your agent goes for small quick rewards and ignores the goal, raise it; if learning is very slow and noisy on a short task, lower it.</p>
+<p>The discount works in agent steps, so it depends on how often your agent acts (its <b>Interval</b>, see <a href="../../../components/agent.html"><u>Agent</u></a>). An agent that runs every fixed time step takes many more steps per second than one that runs every 0.1 seconds, and needs a higher discount for the same look-ahead in seconds.</p>
+<img src="img/rl-rewards-group.png" alt="Policy Gradient trainer section with the Rewards group expanded: Discount Factor 0.97 and Max Episode Length 600 with the hint = 30 s next to it" style="cursor:zoom-in;display:block;width:100%;max-width:520px;height:auto;border-radius:4px;margin:10px 0 0">
+
+<h2 id="experience-sampling">Round size</h2>
+<p>When a round starts and how much data it learns from is set in each trainer's <b>Rounds</b> group: see <a href="index.html#shared-settings"><u>Settings every trainer shares</u></a> and each trainer page. Training runs in the background, a few milliseconds per frame (the brain's <b>Frame Budget (ms)</b>), and the agents keep playing with the previous network meanwhile. Data that arrives during a round waits for the next one.</p>
+
+<h2 id="many-agents">More agents, faster exploration</h2>
+<p>Reinforcement learning needs a lot of play, and one agent is slow. Put <b>several agents on the same brain</b>: duplicate the agent GameObject (with its own copy of the environment) and keep the same brain in each agent's <b>Brain Component</b> field. They all feed one trainer and all act with the same policy, so the trainer gets data many times faster. Each agent has its own inputs and its own episodes. The samples run from 3 agents (Path Finding) to 32 paddles (Ping Pong) and the cars of Racing 2D on one brain.</p>
+<img src="img/rl-many-agents.png" alt="Game view of the Balancing sample in Play mode: rows of boxes, each balancing a ball, all agents sharing one brain" style="cursor:zoom-in;display:block;width:100%;max-width:760px;height:auto;border-radius:4px;margin:10px 0 0">
+<p>Agents can join and leave while the game runs. Set <code>agent.Brain</code> to a brain to add an agent, or to <code>null</code> to remove it. The trainer has the same as <code>AddAgent(agent)</code> and <code>RemoveAgent(agent)</code>; the Balancing sample's <code>AddAgentOnRuntime</code> script shows it.</p>
+<p>While playing, the trainer section shows <b>Experience Seen</b>, <b>Experience Stored</b>, <b>Episodes</b> and the list of <b>Agents</b> that train it, so you can check that every agent joined.</p>
+<img src="img/rl-trainer-status.png" alt="Trainer section of a Balancing brain in Play mode: folded setting groups, then the read-only Experience Seen, Experience Stored and Episodes fields and the Agents list" style="cursor:zoom-in;display:block;width:100%;max-width:520px;height:auto;border-radius:4px;margin:10px 0 0">
+
+<h2 id="related">Related pages</h2>
+<ul>
+  <li><a href="index.html#rewards"><u>Designing rewards</u></a>.</li>
+  <li><a href="../../../training/training-monitor.html"><u>Training Monitor</u></a>: Cumulative Reward, Episode Length, Win Rate and the policy charts.</li>
+  <li><a href="../../../components/agent-rl.html"><u>AgentRL</u></a>: writing the agent.</li>
+</ul>
+          <div class="pager"><a href="experience-replay.html"><small>Previous</small>Experience Replay Trainer</a><a class="next" href="memory.html"><small>Next</small>Memory in Reinforcement Learning</a></div>
+        </article>
+      </div>
+    </div>
+  </section>
+</main>
+<footer>
+  <div class="container">
+    <span>&copy; 2026 Gtion Production</span>
+    <span><a href="https://discord.gg/cDRUHZj9ks">Discord</a> &nbsp;&middot;&nbsp; <a href="#">Privacy Policy</a> &nbsp;&middot;&nbsp; <a href="#">Terms</a></span>
+  </div>
+</footer>
+<script src="../../../../../../assets/js/mobile-nav.js"></script>
+</body>
+</html>

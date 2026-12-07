@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Number Recognition &ndash; NeuralNet Pro Documentation</title>
+<link rel="icon" type="image/png" href="../../../../assets/logo/favicon.png">
+<meta name="description" content="Write a digit with the mouse, a finger or a pen, and a network reads it; write several side by side and it reads the number.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;700&family=Poppins:wght@600;700&display=optional" rel="stylesheet">
+<link rel="stylesheet" href="../../../../assets/css/product.css">
+<script src="../../../../assets/js/docs-nav.js" defer></script>
+</head>
+<body>
+<header>
+  <div class="container">
+    <a class="logo" href="../../../../index.html" aria-label="GTION Game Studio"><img src="../../../../assets/logo/gtion-logo.png" alt="GTION Game Studio"></a>
+    <nav>
+      <a href="../../../../index.html#home">Home</a>
+      <a href="../../../../index.html#about">About</a>
+      <a class="active" href="../../../../index.html#products">Products</a>
+      <a href="../../../../index.html#news">News</a>
+      <a href="../../../../index.html#contact">Contact Us</a>
+    </nav>
+  </div>
+</header>
+<main>
+  <section>
+    <div class="container wide">
+      <div class="crumbs"><a href="../../../../index.html#products">Products</a> / <a href="../../../../products/neuralnet-pro/index.html">NeuralNet Pro</a> / <a href="../index.html">Documentation</a> / <a href="index.html">Samples</a> / Number Recognition</div>
+      <div class="docs">
+        <aside class="toc tree" aria-label="Documentation">
+          <b>Documentation</b>
+          <a class=" d0" href="../index.html">Overview</a><details class="grp" data-k="getting-started/index"><summary><a class=" d0" href="../getting-started/index.html">Getting Started</a></summary><a class=" d1" href="../getting-started/installation.html">Installation</a><a class=" d1" href="../getting-started/quick-start.html">Quick Start</a><a class=" d1" href="../getting-started/core-concepts.html">Core Concepts</a><a class=" d1" href="../getting-started/glossary.html">Glossary</a></details><details class="grp" data-k="benchmark/index"><summary><a class=" d0" href="../benchmark/index.html">Benchmark</a></summary><a class=" d1" href="../benchmark/execution-modes.html">Execution Modes</a><a class=" d1" href="../benchmark/inference.html">Inference Speed</a><a class=" d1" href="../benchmark/training.html">Training Speed</a><a class=" d1" href="../benchmark/compare.html">Compare</a></details><details class="grp" data-k="components/index"><summary><a class=" d0" href="../components/index.html">Unity Components</a></summary><a class=" d1" href="../components/neural-brain.html">NeuralBrain</a><a class=" d1" href="../components/brain-as-function.html">Brain as a Function</a><a class=" d1" href="../components/neural-brain-component.html">NeuralBrainComponent</a><a class=" d1" href="../components/agent.html">Agent</a><a class=" d1" href="../components/agent-sl.html">AgentSL</a><a class=" d1" href="../components/agent-rl.html">AgentRL</a></details><details class="grp" data-k="neural-network/index"><summary><a class=" d0" href="../neural-network/index.html">Neural Network</a></summary><details class="grp" data-k="neural-network/learning/index"><summary><a class=" d1" href="../neural-network/learning/index.html">Learning</a></summary><details class="grp" data-k="neural-network/learning/supervised/index"><summary><a class=" d2" href="../neural-network/learning/supervised/index.html">Supervised Learning</a></summary><a class=" d3" href="../neural-network/learning/supervised/imitation-trainer.html">Imitation Trainer</a><a class=" d3" href="../neural-network/learning/supervised/datasets.html">Training from a Dataset</a><a class=" d3" href="../neural-network/learning/supervised/supervised-trainer.html">Supervised Trainer</a><a class=" d3" href="../neural-network/learning/supervised/dataset-round-trainer.html">Dataset Round Trainer</a></details><details class="grp" data-k="neural-network/learning/unsupervised/index"><summary><a class=" d2" href="../neural-network/learning/unsupervised/index.html">Unsupervised Learning</a></summary><a class=" d3" href="../neural-network/learning/unsupervised/autoencoder-trainer.html">Autoencoder Trainer</a></details><details class="grp" data-k="neural-network/learning/reinforcement/index"><summary><a class=" d2" href="../neural-network/learning/reinforcement/index.html">Reinforcement Learning</a></summary><a class=" d3" href="../neural-network/learning/reinforcement/policy-gradient.html">Policy Gradient Trainer</a><a class=" d3" href="../neural-network/learning/reinforcement/a2c.html">A2C Trainer</a><a class=" d3" href="../neural-network/learning/reinforcement/ppo.html">PPO Trainer</a><a class=" d3" href="../neural-network/learning/reinforcement/replay-buffer.html">Replay Buffer Trainer</a><a class=" d3" href="../neural-network/learning/reinforcement/experience-replay.html">Experience Replay Trainer</a><a class=" d3" href="../neural-network/learning/reinforcement/exploration.html">Exploration and Learning Settings</a><a class=" d3" href="../neural-network/learning/reinforcement/memory.html">Memory in Reinforcement Learning</a></details></details><details class="grp" data-k="neural-network/io/index"><summary><a class=" d1" href="../neural-network/io/index.html">Neural I/O</a></summary><a class=" d2" href="../neural-network/io/neural-input.html">Neural Input</a><a class=" d2" href="../neural-network/io/input-images.html">Image Input</a><a class=" d2" href="../neural-network/io/input-rays.html">Ray Sensor Input</a><a class=" d2" href="../neural-network/io/input-sensors.html">Sensor Inputs</a><a class=" d2" href="../neural-network/io/input-text-audio.html">Text and Audio Input</a><a class=" d2" href="../neural-network/io/hidden-layer.html">Hidden Layer</a><a class=" d2" href="../neural-network/io/neural-output.html">Neural Output</a></details><details class="grp" data-k="neural-network/layers/index"><summary><a class=" d1" href="../neural-network/layers/index.html">Neural Layer</a></summary><a class=" d2" href="../neural-network/layers/hidden-layers.html">Hidden Layers</a><a class=" d2" href="../neural-network/layers/sequence-layers.html">Sequence and Memory Layers</a><a class=" d2" href="../neural-network/layers/attention-layers.html">Attention Layers</a><a class=" d2" href="../neural-network/layers/custom-layer.html">Creating a Custom Layer</a><a class=" d2" href="../neural-network/layers/activation-functions.html">Activation Functions</a></details></details><details class="grp" data-k="training/index"><summary><a class=" d0" href="../training/index.html">Training</a></summary><a class=" d1" href="../training/execution.html">Training Execution Mode</a><a class=" d1" href="../training/self-training.html">Self-Training</a><a class=" d1" href="../training/low-level.html">Low-Level Training</a><a class=" d1" href="../training/models.html">Model Files</a><a class=" d1" href="../training/training-monitor.html">Training Monitor</a></details><details class="grp" data-k="advanced-inference/index"><summary><a class=" d0" href="../advanced-inference/index.html">Advanced Inference</a></summary><a class=" d1" href="../advanced-inference/inference-engine.html">Unity Inference Engine</a><a class=" d1" href="../advanced-inference/onnx-models.html">ONNX Models</a><a class=" d1" href="../advanced-inference/hugging-face.html">Hugging Face</a><a class=" d1" href="../advanced-inference/built-in-models.html">Built-in Models</a><a class=" d1" href="../advanced-inference/speech.html">Speech</a></details><details class="grp" data-k="neural-texture/index"><summary><a class=" d0" href="../neural-texture/index.html">Neural Texture Compression <span class="badge">Experimental</span></a></summary><a class=" d1" href="../neural-texture/bake.html">Baking a Neural Texture</a><a class=" d1" href="../neural-texture/rendering.html">Showing a Neural Texture</a></details><a class=" d0" href="../common-problems/index.html">Common Problems</a><details class="grp" data-k="samples/index" open><summary><a class="anc d0" href="index.html">Samples</a></summary><a class=" d1" href="logic-operation.html">Logic Operation</a><a class=" d1" href="diabetes.html">Diabetes Prediction</a><a class=" d1" href="autoencoder.html">Autoencoder</a><a class=" d1" href="path-finding.html">Path Finding</a><a class=" d1" href="balancing.html">Balancing</a><a class=" d1" href="ping-pong.html">Ping Pong</a><a class=" d1" href="shape-recognition.html">Shape Recognition</a><a class="cur d1" href="number-recognition.html">Number Recognition</a><a class=" d1" href="image-autoencoder.html">Image Autoencoder</a><a class=" d1" href="racing-2d.html">Racing 2D</a><a class=" d1" href="attention.html">Attention</a><a class=" d1" href="custom-layer.html">Custom Layer</a><a class=" d1" href="speech-similarity.html">Speech Similarity</a><a class=" d1" href="whisper-speech.html">Whisper Speech</a><a class=" d1" href="neural-texture.html">Neural Texture <span class="badge">Experimental</span></a></details><details class="grp" data-k="reference/index"><summary><a class=" d0" href="../reference/index.html">Reference</a></summary><a class=" d1" href="../reference/api.html">API Cheat Sheet</a><a class=" d1" href="../reference/assemblies.html">Assemblies</a><a class=" d1" href="../reference/faq.html">FAQ</a><a class=" d1" href="../reference/changelog.html">Changelog</a></details>
+          <script>
+(function () {
+  var K = "neuralnet-docs-folds", saved = {};
+  try { saved = JSON.parse(sessionStorage.getItem(K) || "{}"); } catch (e) {}
+  var ds = document.querySelectorAll(".toc.tree details.grp");
+  ds.forEach(function (d) {
+    var k = d.getAttribute("data-k"), forced = d.querySelector("a.cur, a.anc");
+    if (!forced && k in saved) d.open = saved[k];
+    d.addEventListener("toggle", function () {
+      saved[k] = d.open;
+      try { sessionStorage.setItem(K, JSON.stringify(saved)); } catch (e) {}
+    });
+  });
+})();
+</script>
+        </aside>
+        <article class="doc-body">
+<h1>Number Recognition</h1>
+<p class="lead muted">Write a digit with the mouse, a finger or a pen, and a network reads it; write several side by side and it reads the number.</p>
+<p>This is the <a href="shape-recognition.html"><u>Shape Recognition</u></a> sample for the digits 0 to 9. It is image classification with <a href="../getting-started/glossary.html#supervised-learning"><u>supervised learning</u></a>: the network looks at a 28 x 28 picture and gives one probability per digit. The two samples share the drawing pad and the learning code (<code>Sample/Image/Drawing_Dependency/</code>), so this page covers what is different and links to Shape Recognition for the rest.</p>
+<p>The networks learn from digits written in code (<code>DigitTemplates.cs</code>): several writing styles per digit, randomly slanted, stretched and shaky. They ship with trained models and keep learning while you play. Optionally they can also learn from real handwriting, the MNIST digits, which you import yourself (see <a href="#mnist"><u>Real handwriting: MNIST</u></a>).</p>
+
+<h2 id="what-you-see">What you will see</h2>
+<p>The same screen as Shape Recognition, with ten rows (0 to 9) instead of sixteen:</p>
+<ul>
+  <li>the drawing pad with <b>Clear</b> and <b>Undo</b>, and <b>What the network sees (28 x 28)</b>;</li>
+  <li>the answer line with the digit and its probability, and one probability bar per digit (the digits are also the Teach buttons);</li>
+  <li><b>Brain to watch:</b> <b>Dense (MLP)</b> or <b>Conv2D</b>, <b>Restart brain</b> and <b>Forget taught</b>;</li>
+  <li>a training line, the accuracy on drawings the network never learned from, and, when MNIST is imported, the accuracy on real handwriting (MNIST);</li>
+  <li>a <b>Real handwriting (MNIST)</b> line with a slider: the share of MNIST pictures in what the network learns from. Without MNIST it says it is not imported and the slider is off.</li>
+</ul>
+<p>When you write two or more digits side by side, a <b>Reads:</b> line shows the whole number, for example <b>Reads: 2026</b>, and the answer line shows the number and how many digits it found. Each digit is read on its own for this. The probability bars still rate the whole pad as one picture, so with several digits they can point at a digit that is not there, like the 4 in the picture below. Read the <b>Reads:</b> line in that case.</p>
+<img src="img/number-recognition.png" alt="Number Recognition sample: the number 358 written on the pad, the 28 x 28 view, the Reads 358 line, and the probability bars, which rate the whole pad as one digit and show 4 at 100 %" style="cursor:zoom-in;display:block;width:100%;max-width:900px;height:auto;border-radius:4px;margin:10px 0 0">
+
+<h2 id="run-it">Run it</h2>
+<ol>
+  <li>Open <code>Sample/Image/NumberRecognition/NumberRecognition.unity</code> and press Play.</li>
+  <li>Write a digit on the pad and read the answer. <b>Clear</b> and try another.</li>
+  <li>Write several digits side by side, with a small gap between them, to read a number.</li>
+  <li>Teach it your hand: when it reads a digit wrong, press the right digit. Teach one digit at a time; with several digits on the pad it refuses. Taught drawings are saved in the persistent data path (<code>NeuralNetProSamples/NumberRecognition_Taught.json</code>); <b>Forget taught</b> deletes them.</li>
+</ol>
+<p>No extra package is needed, and MNIST is optional: the sample works without it.</p>
+
+<h2 id="how-it-works">How it works</h2>
+<p>Everything in <a href="shape-recognition.html#how-it-works"><u>Shape Recognition: How it works</u></a> applies: the strokes become a 28 x 28 picture (784 numbers between 0 and 1), 64 generated examples a frame go to the <a href="../neural-network/learning/supervised/imitation-trainer.html"><u>Imitation Trainer</u></a> with a one-hot answer (a list with 1 at the right digit and 0 elsewhere), and the accuracy is measured on 500 generated drawings that are never learned from.</p>
+<p>The two brains have the same layers and settings as in Shape Recognition, with 10 outputs instead of 16:</p>
+<table>
+  <tr><th></th><th>Dense (MLP)</th><th>Conv2D</th></tr>
+  <tr><td>Input / output</td><td colspan="2">Float Array <code>Pixels</code> (784) / Float Array <code>Classes</code> (10, Softmax)</td></tr>
+  <tr><td>Hidden layers</td><td>128, 64 (ReLU)</td><td>Conv2D 8 (3 x 3), ReLU, MaxPool 2, Conv2D 16 (3 x 3), ReLU, MaxPool 2, Flatten, Dense 64, ReLU, Dropout 0.2</td></tr>
+  <tr><td><b>Model</b></td><td><code>Models/NumberRecognition_Dense.gnn3</code></td><td><code>Models/NumberRecognition_Conv2D.gnn3</code></td></tr>
+  <tr><td><b>Learning Rate</b>, <b>Batch Size</b>, <b>Epochs</b></td><td colspan="2">0.001, 64, 1</td></tr>
+</table>
+<p>What these settings and layers mean (Learning Rate, Batch Size, Epochs, ReLU, Softmax, convolution) is explained in <a href="shape-recognition.html#how-it-works"><u>Shape Recognition: How it works</u></a>.</p>
+<h3>Reading a number</h3>
+<p>A number is not a new class. <code>NumberRecognitionExample.GroupDigits</code> sorts the strokes from left to right and groups the ones that overlap (plus a small gap), so the two strokes of a 4 or the bar of a 5 stay together. A group too small to be a digit (a dot, a slip of the pen) joins its nearest neighbor. Each group is then turned into its own 28 x 28 picture and read on its own.</p>
+
+<h2 id="mnist">Real handwriting: MNIST</h2>
+<p>MNIST is a classic set of 70,000 handwritten digits (60,000 to learn from and 10,000 to test with), each a 28 x 28 picture. The sample's pictures are prepared the same way, so the networks can learn from both.</p>
+<div class="note"><b>MNIST is not shipped with NeuralNet Pro</b> and is never downloaded for you. Download it yourself and check that its terms suit your use before you import it.</div>
+<h3>Import it</h3>
+<ol>
+  <li>Find the MNIST database (search for "MNIST database"; its official home is Yann LeCun's MNIST page, and copies are hosted elsewhere). Download the four IDX files: <code>train-images</code>, <code>train-labels</code>, <code>t10k-images</code> and <code>t10k-labels</code>. The <code>.gz</code> files are fine; there is no need to unpack them. Put the four in one folder.</li>
+  <li>Stop Play mode. An import made while playing is not kept in the scene, so the button is disabled in Play mode.</li>
+  <li>Open the <code>NumberRecognition</code> scene and select the <b>Number Recognition Example</b> GameObject (it has the <code>NumberRecognitionExample</code> component).</li>
+  <li>In its Inspector, press <b>Import MNIST from a folder...</b> and pick the folder.</li>
+</ol>
+<p>The importer checks the files (picture and label counts must match, every label must be a digit, pictures must be 28 x 28), writes one file, <code>Assets/NeuralNetProUserData/MNIST/MNIST.bytes</code>, and assigns it to the component's <b>Mnist Data</b> field. If a file is missing or is not MNIST, a dialog says which one.</p>
+<h3>What changes</h3>
+<ul>
+  <li><b>Real Share</b> (default 0.7): the share of the examples the network learns from that are MNIST pictures. The rest stay generated. The slider on screen changes it while playing. MNIST pictures are slightly turned, scaled and moved each time, for more variety.</li>
+  <li><b>Real Test Count</b> (default 1000): MNIST test pictures, never learned from, used to measure the accuracy on real handwriting. It appears next to the accuracy on generated drawings.</li>
+</ul>
+<div class="note"><b>Build size.</b> <code>MNIST.bytes</code> is about 55 MB. While it is assigned to <b>Mnist Data</b>, it is part of every build that includes this scene. Clear the field (or delete the file) before you build if you do not want it there.</div>
+
+<h2 id="code">The code that matters</h2>
+<p>The sample class names the classes and adds the MNIST source. When MNIST is loaded, a share of the training examples are MNIST pictures instead of generated ones (<code>NumberRecognitionExample.cs</code>):</p>
+<pre><code>protected override bool NextRealSample(System.Random random, int label, float[] picture)
+{
+    if (mnist == null || byDigit == null || !StrokeAugment.Chance(random, realShare)) return false;
+    var pictures = byDigit[label];
+    if (pictures.Count == 0) return false;
+    mnist.VariedPicture(pictures[random.Next(pictures.Count)], random, picture);
+    return true;
+}</code></pre>
+<p>Reading a number: each group of strokes becomes its own picture and is predicted on its own (<code>ReadNumber</code>, trimmed):</p>
+<pre><code>foreach (var g in GroupDigits(strokes))
+{
+    if (!StrokeRasterizer.Rasterize(g, digitPicture, 1.2f, PadMinExtent)) continue;
+    int d = Predict(digitPicture, digitProbabilities);
+    sb.Append(ClassName(d));
+}</code></pre>
+
+<h2 id="try">Things to try</h2>
+<ul>
+  <li><b>Write a number</b> with digits close together, then far apart, and see when the grouping splits or joins them.</li>
+  <li><b>Write a 1 with and without a base</b>, or a 7 with a bar through it. If it reads them wrong, teach them.</li>
+  <li><b>Import MNIST</b> and compare the two accuracy numbers: generated drawings and real handwriting.</li>
+  <li><b>Move the Real handwriting slider</b> to 0 and to 1 for a while each, and watch how both accuracies change.</li>
+  <li><b>Press Restart brain</b> on the Conv2D network and watch the accuracy climb from zero.</li>
+</ul>
+
+<h2 id="related">Related pages</h2>
+<ul>
+  <li><a href="shape-recognition.html"><u>Shape Recognition</u></a>: the full explanation of the pad, the learning loop and the two networks</li>
+  <li><a href="../neural-network/learning/supervised/imitation-trainer.html"><u>Imitation Trainer</u></a></li>
+  <li><a href="../neural-network/layers/hidden-layers.html"><u>Hidden Layers</u></a></li>
+  <li><a href="../training/models.html"><u>Model Files</u></a></li>
+</ul>
+          <div class="pager"><a href="shape-recognition.html"><small>Previous</small>Shape Recognition</a><a class="next" href="image-autoencoder.html"><small>Next</small>Image Autoencoder</a></div>
+        </article>
+      </div>
+    </div>
+  </section>
+</main>
+<footer>
+  <div class="container">
+    <span>&copy; 2026 Gtion Production</span>
+    <span><a href="https://discord.gg/cDRUHZj9ks">Discord</a> &nbsp;&middot;&nbsp; <a href="#">Privacy Policy</a> &nbsp;&middot;&nbsp; <a href="#">Terms</a></span>
+  </div>
+</footer>
+<script src="../../../../assets/js/mobile-nav.js"></script>
+</body>
+</html>

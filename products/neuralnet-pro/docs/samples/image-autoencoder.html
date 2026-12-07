@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Image Autoencoder &ndash; NeuralNet Pro Documentation</title>
+<link rel="icon" type="image/png" href="../../../../assets/logo/favicon.png">
+<meta name="description" content="A network learns to squeeze 8 x 8 blocks of a photo into 16 numbers and rebuild them, and you watch the picture get sharper.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;700&family=Poppins:wght@600;700&display=optional" rel="stylesheet">
+<link rel="stylesheet" href="../../../../assets/css/product.css">
+<script src="../../../../assets/js/docs-nav.js" defer></script>
+</head>
+<body>
+<header>
+  <div class="container">
+    <a class="logo" href="../../../../index.html" aria-label="GTION Game Studio"><img src="../../../../assets/logo/gtion-logo.png" alt="GTION Game Studio"></a>
+    <nav>
+      <a href="../../../../index.html#home">Home</a>
+      <a href="../../../../index.html#about">About</a>
+      <a class="active" href="../../../../index.html#products">Products</a>
+      <a href="../../../../index.html#news">News</a>
+      <a href="../../../../index.html#contact">Contact Us</a>
+    </nav>
+  </div>
+</header>
+<main>
+  <section>
+    <div class="container wide">
+      <div class="crumbs"><a href="../../../../index.html#products">Products</a> / <a href="../../../../products/neuralnet-pro/index.html">NeuralNet Pro</a> / <a href="../index.html">Documentation</a> / <a href="index.html">Samples</a> / Image Autoencoder</div>
+      <div class="docs">
+        <aside class="toc tree" aria-label="Documentation">
+          <b>Documentation</b>
+          <a class=" d0" href="../index.html">Overview</a><details class="grp" data-k="getting-started/index"><summary><a class=" d0" href="../getting-started/index.html">Getting Started</a></summary><a class=" d1" href="../getting-started/installation.html">Installation</a><a class=" d1" href="../getting-started/quick-start.html">Quick Start</a><a class=" d1" href="../getting-started/core-concepts.html">Core Concepts</a><a class=" d1" href="../getting-started/glossary.html">Glossary</a></details><details class="grp" data-k="benchmark/index"><summary><a class=" d0" href="../benchmark/index.html">Benchmark</a></summary><a class=" d1" href="../benchmark/execution-modes.html">Execution Modes</a><a class=" d1" href="../benchmark/inference.html">Inference Speed</a><a class=" d1" href="../benchmark/training.html">Training Speed</a><a class=" d1" href="../benchmark/compare.html">Compare</a></details><details class="grp" data-k="components/index"><summary><a class=" d0" href="../components/index.html">Unity Components</a></summary><a class=" d1" href="../components/neural-brain.html">NeuralBrain</a><a class=" d1" href="../components/brain-as-function.html">Brain as a Function</a><a class=" d1" href="../components/neural-brain-component.html">NeuralBrainComponent</a><a class=" d1" href="../components/agent.html">Agent</a><a class=" d1" href="../components/agent-sl.html">AgentSL</a><a class=" d1" href="../components/agent-rl.html">AgentRL</a></details><details class="grp" data-k="neural-network/index"><summary><a class=" d0" href="../neural-network/index.html">Neural Network</a></summary><details class="grp" data-k="neural-network/learning/index"><summary><a class=" d1" href="../neural-network/learning/index.html">Learning</a></summary><details class="grp" data-k="neural-network/learning/supervised/index"><summary><a class=" d2" href="../neural-network/learning/supervised/index.html">Supervised Learning</a></summary><a class=" d3" href="../neural-network/learning/supervised/imitation-trainer.html">Imitation Trainer</a><a class=" d3" href="../neural-network/learning/supervised/datasets.html">Training from a Dataset</a><a class=" d3" href="../neural-network/learning/supervised/supervised-trainer.html">Supervised Trainer</a><a class=" d3" href="../neural-network/learning/supervised/dataset-round-trainer.html">Dataset Round Trainer</a></details><details class="grp" data-k="neural-network/learning/unsupervised/index"><summary><a class=" d2" href="../neural-network/learning/unsupervised/index.html">Unsupervised Learning</a></summary><a class=" d3" href="../neural-network/learning/unsupervised/autoencoder-trainer.html">Autoencoder Trainer</a></details><details class="grp" data-k="neural-network/learning/reinforcement/index"><summary><a class=" d2" href="../neural-network/learning/reinforcement/index.html">Reinforcement Learning</a></summary><a class=" d3" href="../neural-network/learning/reinforcement/policy-gradient.html">Policy Gradient Trainer</a><a class=" d3" href="../neural-network/learning/reinforcement/a2c.html">A2C Trainer</a><a class=" d3" href="../neural-network/learning/reinforcement/ppo.html">PPO Trainer</a><a class=" d3" href="../neural-network/learning/reinforcement/replay-buffer.html">Replay Buffer Trainer</a><a class=" d3" href="../neural-network/learning/reinforcement/experience-replay.html">Experience Replay Trainer</a><a class=" d3" href="../neural-network/learning/reinforcement/exploration.html">Exploration and Learning Settings</a><a class=" d3" href="../neural-network/learning/reinforcement/memory.html">Memory in Reinforcement Learning</a></details></details><details class="grp" data-k="neural-network/io/index"><summary><a class=" d1" href="../neural-network/io/index.html">Neural I/O</a></summary><a class=" d2" href="../neural-network/io/neural-input.html">Neural Input</a><a class=" d2" href="../neural-network/io/input-images.html">Image Input</a><a class=" d2" href="../neural-network/io/input-rays.html">Ray Sensor Input</a><a class=" d2" href="../neural-network/io/input-sensors.html">Sensor Inputs</a><a class=" d2" href="../neural-network/io/input-text-audio.html">Text and Audio Input</a><a class=" d2" href="../neural-network/io/hidden-layer.html">Hidden Layer</a><a class=" d2" href="../neural-network/io/neural-output.html">Neural Output</a></details><details class="grp" data-k="neural-network/layers/index"><summary><a class=" d1" href="../neural-network/layers/index.html">Neural Layer</a></summary><a class=" d2" href="../neural-network/layers/hidden-layers.html">Hidden Layers</a><a class=" d2" href="../neural-network/layers/sequence-layers.html">Sequence and Memory Layers</a><a class=" d2" href="../neural-network/layers/attention-layers.html">Attention Layers</a><a class=" d2" href="../neural-network/layers/custom-layer.html">Creating a Custom Layer</a><a class=" d2" href="../neural-network/layers/activation-functions.html">Activation Functions</a></details></details><details class="grp" data-k="training/index"><summary><a class=" d0" href="../training/index.html">Training</a></summary><a class=" d1" href="../training/execution.html">Training Execution Mode</a><a class=" d1" href="../training/self-training.html">Self-Training</a><a class=" d1" href="../training/low-level.html">Low-Level Training</a><a class=" d1" href="../training/models.html">Model Files</a><a class=" d1" href="../training/training-monitor.html">Training Monitor</a></details><details class="grp" data-k="advanced-inference/index"><summary><a class=" d0" href="../advanced-inference/index.html">Advanced Inference</a></summary><a class=" d1" href="../advanced-inference/inference-engine.html">Unity Inference Engine</a><a class=" d1" href="../advanced-inference/onnx-models.html">ONNX Models</a><a class=" d1" href="../advanced-inference/hugging-face.html">Hugging Face</a><a class=" d1" href="../advanced-inference/built-in-models.html">Built-in Models</a><a class=" d1" href="../advanced-inference/speech.html">Speech</a></details><details class="grp" data-k="neural-texture/index"><summary><a class=" d0" href="../neural-texture/index.html">Neural Texture Compression <span class="badge">Experimental</span></a></summary><a class=" d1" href="../neural-texture/bake.html">Baking a Neural Texture</a><a class=" d1" href="../neural-texture/rendering.html">Showing a Neural Texture</a></details><a class=" d0" href="../common-problems/index.html">Common Problems</a><details class="grp" data-k="samples/index" open><summary><a class="anc d0" href="index.html">Samples</a></summary><a class=" d1" href="logic-operation.html">Logic Operation</a><a class=" d1" href="diabetes.html">Diabetes Prediction</a><a class=" d1" href="autoencoder.html">Autoencoder</a><a class=" d1" href="path-finding.html">Path Finding</a><a class=" d1" href="balancing.html">Balancing</a><a class=" d1" href="ping-pong.html">Ping Pong</a><a class=" d1" href="shape-recognition.html">Shape Recognition</a><a class=" d1" href="number-recognition.html">Number Recognition</a><a class="cur d1" href="image-autoencoder.html">Image Autoencoder</a><a class=" d1" href="racing-2d.html">Racing 2D</a><a class=" d1" href="attention.html">Attention</a><a class=" d1" href="custom-layer.html">Custom Layer</a><a class=" d1" href="speech-similarity.html">Speech Similarity</a><a class=" d1" href="whisper-speech.html">Whisper Speech</a><a class=" d1" href="neural-texture.html">Neural Texture <span class="badge">Experimental</span></a></details><details class="grp" data-k="reference/index"><summary><a class=" d0" href="../reference/index.html">Reference</a></summary><a class=" d1" href="../reference/api.html">API Cheat Sheet</a><a class=" d1" href="../reference/assemblies.html">Assemblies</a><a class=" d1" href="../reference/faq.html">FAQ</a><a class=" d1" href="../reference/changelog.html">Changelog</a></details>
+          <script>
+(function () {
+  var K = "neuralnet-docs-folds", saved = {};
+  try { saved = JSON.parse(sessionStorage.getItem(K) || "{}"); } catch (e) {}
+  var ds = document.querySelectorAll(".toc.tree details.grp");
+  ds.forEach(function (d) {
+    var k = d.getAttribute("data-k"), forced = d.querySelector("a.cur, a.anc");
+    if (!forced && k in saved) d.open = saved[k];
+    d.addEventListener("toggle", function () {
+      saved[k] = d.open;
+      try { sessionStorage.setItem(K, JSON.stringify(saved)); } catch (e) {}
+    });
+  });
+})();
+</script>
+        </aside>
+        <article class="doc-body">
+<h1>Image Autoencoder</h1>
+<p class="lead muted">A network learns to squeeze 8 x 8 blocks of a photo into 16 numbers and rebuild them, and you watch the picture get sharper.</p>
+<p>This is the <a href="autoencoder.html"><u>Autoencoder</u></a> sample on real pictures. An <a href="../getting-started/glossary.html#autoencoder"><u>autoencoder</u></a> is trained to give back its own input through a narrow middle. Here the input is a block of 8 x 8 pixels with red, green and blue for each: 192 numbers. The middle holds only 16. To rebuild a block from 16 numbers, the network has to learn what blocks of a photo usually look like. Nobody tells it: this is <a href="../getting-started/glossary.html#unsupervised-learning"><u>unsupervised learning</u></a>.</p>
+<p>The sample also compares two kinds of network on the same task: a plain Dense network (MLP) and one that starts with 2-D convolutions.</p>
+
+<h2 id="what-you-see">What you will see</h2>
+<p>Three pictures side by side:</p>
+<ol>
+  <li><b>Original</b>: the 512 x 512 photo you picked.</li>
+  <li><b>Compressed</b>: the 16 numbers of every block, drawn as small gray squares. This is the middle of the network, all that would have to be stored. The note under it says how much smaller it is (12x).</li>
+  <li><b>Decompressed</b>: the picture the network rebuilt from those numbers alone.</li>
+</ol>
+<p>Below them: <b>Quality of the rebuilt picture</b> in dB with a word (still learning, blurry, good, very good), a line comparing the last quality of both networks, and a training line (blocks seen, rounds, seconds). At the bottom: the six photos to pick from, the network buttons <b>Dense (MLP)</b> and <b>Conv2D encoder</b>, and <b>Restart this network</b>.</p>
+<p>The decompressed picture gets sharper as the network learns.</p>
+<img src="img/image-autoencoder.png" alt="Image Autoencoder sample after about a minute on the Conv2D encoder: Original, Compressed and Decompressed pictures with the quality line (23.8 dB)" style="cursor:zoom-in;display:block;width:100%;max-width:900px;height:auto;border-radius:4px;margin:10px 0 0">
+
+<h2 id="run-it">Run it</h2>
+<ol>
+  <li>Open <code>Sample/Image/ImageAutoencoder/ImageAutoencoder.unity</code> and press Play.</li>
+  <li>Watch the decompressed picture and the quality number.</li>
+  <li>Click another photo. The network was trained on random blocks of all six photos, so it rebuilds each of them.</li>
+  <li>Press <b>Dense (MLP)</b> or <b>Conv2D encoder</b> to switch networks. Only the network you watch keeps learning; the other keeps what it learned.</li>
+  <li><b>Restart this network</b> starts the watched network again from random weights.</li>
+</ol>
+<p>No extra package is needed. The sample writes no model files.</p>
+
+<h2 id="how-it-works">How it works</h2>
+<h3>Feeding the brain</h3>
+<p>There is no agent here. Every frame, <code>ImageAutoencoderExample</code> cuts 128 random 8 x 8 blocks out of random photos (<b>Blocks Per Frame</b>) and hands each to the watched brain with <code>brain.CollectObservation(block)</code>. That is all the learning code there is: the brain's <a href="../neural-network/learning/unsupervised/autoencoder-trainer.html"><u>Autoencoder Trainer</u></a> keeps the blocks and trains the network to rebuild them, in <a href="../getting-started/glossary.html#round"><u>rounds</u></a>.</p>
+<p>Every quarter of a second (<b>Refresh Interval</b> 0.25) the script copies what the brain has learned so far, cuts it at its narrowest layer into an encoder and a decoder, and runs all 4096 blocks of the selected photo through them on the job worker threads (<code>ImageBlockCodec</code>). The encoder output becomes the Compressed picture and the decoder output the Decompressed one, so the frame never waits for it.</p>
+<p>The quality is PSNR (peak signal-to-noise ratio), a standard measure of how close a rebuilt picture is to the original, in decibels. Higher is better; the sample calls 28 dB and up very good.</p>
+
+<h3>The two networks</h3>
+<p>Each network is a <a href="../components/neural-brain-component.html"><u>NeuralBrainComponent</u></a> in the scene with 192 inputs, 192 outputs and an Autoencoder Trainer.</p>
+<table>
+  <tr><th></th><th>Dense (MLP)</th><th>Conv2D</th></tr>
+  <tr><td><b>Layer Type</b></td><td>MLP</td><td>Layer Stack</td></tr>
+  <tr><td>Hidden layers</td><td>64, 16, 64 (Sigmoid)</td><td>Conv2D 16 channels (3 x 3), ReLU, Conv2D 32 channels (3 x 3, stride 2), ReLU, Flatten, Dense 16 (Sigmoid), Dense 64 (Sigmoid)</td></tr>
+  <tr><td>Whole network</td><td>192 &rarr; 64 &rarr; 16 &rarr; 64 &rarr; 192</td><td>3 x 8 x 8 &rarr; convolutions &rarr; 16 &rarr; 64 &rarr; 192</td></tr>
+  <tr><td><b>Learning Rate</b></td><td>0.01</td><td>0.005</td></tr>
+  <tr><td><b>Batch Size</b></td><td>64</td><td>32</td></tr>
+  <tr><td><b>Epochs</b></td><td>2</td><td>1</td></tr>
+  <tr><td><b>Round Interval (observations)</b></td><td>512</td><td>256</td></tr>
+  <tr><td><b>Max Rounds</b></td><td>-1 (never stop)</td><td>-1 (never stop)</td></tr>
+</table>
+<p>A <b>convolution</b> layer slides a small 3 x 3 window over the picture and looks at neighboring pixels together, the same way everywhere in the block. A Dense layer instead connects every pixel to every neuron and has to learn each position on its own. That is why convolutions usually suit pictures. <b>Stride 2</b> moves the window two pixels at a time, so the second convolution gives a picture half as wide and half as high. <b>ReLU</b> is an <a href="../getting-started/glossary.html#activation-function"><u>activation function</u></a> that keeps positive values and turns negative ones into 0. <b>Flatten</b> lays the channels out as one long list, so Dense layers can read them. See <a href="../neural-network/layers/hidden-layers.html"><u>Hidden Layers</u></a>.</p>
+<p>The training settings:</p>
+<ul>
+  <li><a href="../getting-started/glossary.html#learning-rate"><u>Learning Rate</u></a>: the size of each weight change (new brain default: 0.01). Higher learns faster but less steadily.</li>
+  <li><a href="../getting-started/glossary.html#batch"><u>Batch Size</u></a>: blocks looked at before the weights change once (default 32). Larger batches give smoother, fewer updates.</li>
+  <li><a href="../getting-started/glossary.html#epoch"><u>Epochs</u></a>: how many times a round goes through the stored blocks (default 4). With new blocks arriving all the time, 1 or 2 is enough.</li>
+</ul>
+<p>The Conv2D network reads a block as 3 channels of 8 x 8 (all the reds, then all the greens, then all the blues); the Dense one reads it pixel by pixel. The script checks which one the brain is and fills the block in that order.</p>
+
+<h2 id="code">The code that matters</h2>
+<p>The learning code of the sample (<code>ImageAutoencoderExample.cs</code>):</p>
+<pre><code>// hands random blocks of random pictures to the brain; that is all the learning code there is
+private void Learn()
+{
+    var brain = active.component.Brain;
+    for (int n = 0; n &lt; blocksPerFrame; n++)
+    {
+        var px = pixels[Random.Range(0, pixels.Length)];
+        ReadBlock(px, Random.Range(0, Grid) * Block, Random.Range(0, Grid) * Block, active.channelsFirst);
+        brain.CollectObservation(block);
+    }
+}</code></pre>
+<p><code>ReadBlock</code> turns 64 pixels into 192 values between 0 and 1:</p>
+<pre><code>block[At(channelsFirst, 0, x, y)] = c.r * (1f / 255f);
+block[At(channelsFirst, 1, x, y)] = c.g * (1f / 255f);
+block[At(channelsFirst, 2, x, y)] = c.b * (1f / 255f);</code></pre>
+
+<h2 id="try">Things to try</h2>
+<ul>
+  <li><b>Compare the two networks</b>: let each train for the same time and read the <b>Last quality</b> line.</li>
+  <li><b>Widen the middle</b> of the Dense network from 16 to 32 (hidden layers 64, 32, 64). The picture should get sharper, and the compression is only 6x.</li>
+  <li><b>Narrow the middle</b> to 4. The rebuilt picture keeps the colors but loses the detail.</li>
+  <li><b>Raise the Learning Rate</b> of the Dense network to 0.05 and press <b>Restart this network</b>. Watch whether the quality rises faster or gets stuck.</li>
+  <li><b>Add your own photos</b> to <b>Images</b> on <code>ImageAutoencoderExample</code>. They must be 512 x 512 with Read/Write enabled in their import settings.</li>
+</ul>
+
+<h2 id="related">Related pages</h2>
+<ul>
+  <li><a href="autoencoder.html"><u>Autoencoder</u></a>: the idea on four numbers</li>
+  <li><a href="../neural-network/learning/unsupervised/autoencoder-trainer.html"><u>Autoencoder Trainer</u></a></li>
+  <li><a href="../neural-network/layers/hidden-layers.html"><u>Hidden Layers</u></a>: MLP and Layer Stack</li>
+  <li><a href="../components/neural-brain-component.html"><u>NeuralBrainComponent</u></a></li>
+</ul>
+          <div class="pager"><a href="number-recognition.html"><small>Previous</small>Number Recognition</a><a class="next" href="racing-2d.html"><small>Next</small>Racing 2D</a></div>
+        </article>
+      </div>
+    </div>
+  </section>
+</main>
+<footer>
+  <div class="container">
+    <span>&copy; 2026 Gtion Production</span>
+    <span><a href="https://discord.gg/cDRUHZj9ks">Discord</a> &nbsp;&middot;&nbsp; <a href="#">Privacy Policy</a> &nbsp;&middot;&nbsp; <a href="#">Terms</a></span>
+  </div>
+</footer>
+<script src="../../../../assets/js/mobile-nav.js"></script>
+</body>
+</html>

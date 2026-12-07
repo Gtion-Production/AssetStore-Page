@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Logic Operation &ndash; NeuralNet Pro Documentation</title>
+<link rel="icon" type="image/png" href="../../../../assets/logo/favicon.png">
+<meta name="description" content="Small networks learn the logic gates AND, OR, XOR and XNOR, once from the right answers and once from rewards only.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;700&family=Poppins:wght@600;700&display=optional" rel="stylesheet">
+<link rel="stylesheet" href="../../../../assets/css/product.css">
+<script src="../../../../assets/js/docs-nav.js" defer></script>
+</head>
+<body>
+<header>
+  <div class="container">
+    <a class="logo" href="../../../../index.html" aria-label="GTION Game Studio"><img src="../../../../assets/logo/gtion-logo.png" alt="GTION Game Studio"></a>
+    <nav>
+      <a href="../../../../index.html#home">Home</a>
+      <a href="../../../../index.html#about">About</a>
+      <a class="active" href="../../../../index.html#products">Products</a>
+      <a href="../../../../index.html#news">News</a>
+      <a href="../../../../index.html#contact">Contact Us</a>
+    </nav>
+  </div>
+</header>
+<main>
+  <section>
+    <div class="container wide">
+      <div class="crumbs"><a href="../../../../index.html#products">Products</a> / <a href="../../../../products/neuralnet-pro/index.html">NeuralNet Pro</a> / <a href="../index.html">Documentation</a> / <a href="index.html">Samples</a> / Logic Operation</div>
+      <div class="docs">
+        <aside class="toc tree" aria-label="Documentation">
+          <b>Documentation</b>
+          <a class=" d0" href="../index.html">Overview</a><details class="grp" data-k="getting-started/index"><summary><a class=" d0" href="../getting-started/index.html">Getting Started</a></summary><a class=" d1" href="../getting-started/installation.html">Installation</a><a class=" d1" href="../getting-started/quick-start.html">Quick Start</a><a class=" d1" href="../getting-started/core-concepts.html">Core Concepts</a><a class=" d1" href="../getting-started/glossary.html">Glossary</a></details><details class="grp" data-k="benchmark/index"><summary><a class=" d0" href="../benchmark/index.html">Benchmark</a></summary><a class=" d1" href="../benchmark/execution-modes.html">Execution Modes</a><a class=" d1" href="../benchmark/inference.html">Inference Speed</a><a class=" d1" href="../benchmark/training.html">Training Speed</a><a class=" d1" href="../benchmark/compare.html">Compare</a></details><details class="grp" data-k="components/index"><summary><a class=" d0" href="../components/index.html">Unity Components</a></summary><a class=" d1" href="../components/neural-brain.html">NeuralBrain</a><a class=" d1" href="../components/brain-as-function.html">Brain as a Function</a><a class=" d1" href="../components/neural-brain-component.html">NeuralBrainComponent</a><a class=" d1" href="../components/agent.html">Agent</a><a class=" d1" href="../components/agent-sl.html">AgentSL</a><a class=" d1" href="../components/agent-rl.html">AgentRL</a></details><details class="grp" data-k="neural-network/index"><summary><a class=" d0" href="../neural-network/index.html">Neural Network</a></summary><details class="grp" data-k="neural-network/learning/index"><summary><a class=" d1" href="../neural-network/learning/index.html">Learning</a></summary><details class="grp" data-k="neural-network/learning/supervised/index"><summary><a class=" d2" href="../neural-network/learning/supervised/index.html">Supervised Learning</a></summary><a class=" d3" href="../neural-network/learning/supervised/imitation-trainer.html">Imitation Trainer</a><a class=" d3" href="../neural-network/learning/supervised/datasets.html">Training from a Dataset</a><a class=" d3" href="../neural-network/learning/supervised/supervised-trainer.html">Supervised Trainer</a><a class=" d3" href="../neural-network/learning/supervised/dataset-round-trainer.html">Dataset Round Trainer</a></details><details class="grp" data-k="neural-network/learning/unsupervised/index"><summary><a class=" d2" href="../neural-network/learning/unsupervised/index.html">Unsupervised Learning</a></summary><a class=" d3" href="../neural-network/learning/unsupervised/autoencoder-trainer.html">Autoencoder Trainer</a></details><details class="grp" data-k="neural-network/learning/reinforcement/index"><summary><a class=" d2" href="../neural-network/learning/reinforcement/index.html">Reinforcement Learning</a></summary><a class=" d3" href="../neural-network/learning/reinforcement/policy-gradient.html">Policy Gradient Trainer</a><a class=" d3" href="../neural-network/learning/reinforcement/a2c.html">A2C Trainer</a><a class=" d3" href="../neural-network/learning/reinforcement/ppo.html">PPO Trainer</a><a class=" d3" href="../neural-network/learning/reinforcement/replay-buffer.html">Replay Buffer Trainer</a><a class=" d3" href="../neural-network/learning/reinforcement/experience-replay.html">Experience Replay Trainer</a><a class=" d3" href="../neural-network/learning/reinforcement/exploration.html">Exploration and Learning Settings</a><a class=" d3" href="../neural-network/learning/reinforcement/memory.html">Memory in Reinforcement Learning</a></details></details><details class="grp" data-k="neural-network/io/index"><summary><a class=" d1" href="../neural-network/io/index.html">Neural I/O</a></summary><a class=" d2" href="../neural-network/io/neural-input.html">Neural Input</a><a class=" d2" href="../neural-network/io/input-images.html">Image Input</a><a class=" d2" href="../neural-network/io/input-rays.html">Ray Sensor Input</a><a class=" d2" href="../neural-network/io/input-sensors.html">Sensor Inputs</a><a class=" d2" href="../neural-network/io/input-text-audio.html">Text and Audio Input</a><a class=" d2" href="../neural-network/io/hidden-layer.html">Hidden Layer</a><a class=" d2" href="../neural-network/io/neural-output.html">Neural Output</a></details><details class="grp" data-k="neural-network/layers/index"><summary><a class=" d1" href="../neural-network/layers/index.html">Neural Layer</a></summary><a class=" d2" href="../neural-network/layers/hidden-layers.html">Hidden Layers</a><a class=" d2" href="../neural-network/layers/sequence-layers.html">Sequence and Memory Layers</a><a class=" d2" href="../neural-network/layers/attention-layers.html">Attention Layers</a><a class=" d2" href="../neural-network/layers/custom-layer.html">Creating a Custom Layer</a><a class=" d2" href="../neural-network/layers/activation-functions.html">Activation Functions</a></details></details><details class="grp" data-k="training/index"><summary><a class=" d0" href="../training/index.html">Training</a></summary><a class=" d1" href="../training/execution.html">Training Execution Mode</a><a class=" d1" href="../training/self-training.html">Self-Training</a><a class=" d1" href="../training/low-level.html">Low-Level Training</a><a class=" d1" href="../training/models.html">Model Files</a><a class=" d1" href="../training/training-monitor.html">Training Monitor</a></details><details class="grp" data-k="advanced-inference/index"><summary><a class=" d0" href="../advanced-inference/index.html">Advanced Inference</a></summary><a class=" d1" href="../advanced-inference/inference-engine.html">Unity Inference Engine</a><a class=" d1" href="../advanced-inference/onnx-models.html">ONNX Models</a><a class=" d1" href="../advanced-inference/hugging-face.html">Hugging Face</a><a class=" d1" href="../advanced-inference/built-in-models.html">Built-in Models</a><a class=" d1" href="../advanced-inference/speech.html">Speech</a></details><details class="grp" data-k="neural-texture/index"><summary><a class=" d0" href="../neural-texture/index.html">Neural Texture Compression <span class="badge">Experimental</span></a></summary><a class=" d1" href="../neural-texture/bake.html">Baking a Neural Texture</a><a class=" d1" href="../neural-texture/rendering.html">Showing a Neural Texture</a></details><a class=" d0" href="../common-problems/index.html">Common Problems</a><details class="grp" data-k="samples/index" open><summary><a class="anc d0" href="index.html">Samples</a></summary><a class="cur d1" href="logic-operation.html">Logic Operation</a><a class=" d1" href="diabetes.html">Diabetes Prediction</a><a class=" d1" href="autoencoder.html">Autoencoder</a><a class=" d1" href="path-finding.html">Path Finding</a><a class=" d1" href="balancing.html">Balancing</a><a class=" d1" href="ping-pong.html">Ping Pong</a><a class=" d1" href="shape-recognition.html">Shape Recognition</a><a class=" d1" href="number-recognition.html">Number Recognition</a><a class=" d1" href="image-autoencoder.html">Image Autoencoder</a><a class=" d1" href="racing-2d.html">Racing 2D</a><a class=" d1" href="attention.html">Attention</a><a class=" d1" href="custom-layer.html">Custom Layer</a><a class=" d1" href="speech-similarity.html">Speech Similarity</a><a class=" d1" href="whisper-speech.html">Whisper Speech</a><a class=" d1" href="neural-texture.html">Neural Texture <span class="badge">Experimental</span></a></details><details class="grp" data-k="reference/index"><summary><a class=" d0" href="../reference/index.html">Reference</a></summary><a class=" d1" href="../reference/api.html">API Cheat Sheet</a><a class=" d1" href="../reference/assemblies.html">Assemblies</a><a class=" d1" href="../reference/faq.html">FAQ</a><a class=" d1" href="../reference/changelog.html">Changelog</a></details>
+          <script>
+(function () {
+  var K = "neuralnet-docs-folds", saved = {};
+  try { saved = JSON.parse(sessionStorage.getItem(K) || "{}"); } catch (e) {}
+  var ds = document.querySelectorAll(".toc.tree details.grp");
+  ds.forEach(function (d) {
+    var k = d.getAttribute("data-k"), forced = d.querySelector("a.cur, a.anc");
+    if (!forced && k in saved) d.open = saved[k];
+    d.addEventListener("toggle", function () {
+      saved[k] = d.open;
+      try { sessionStorage.setItem(K, JSON.stringify(saved)); } catch (e) {}
+    });
+  });
+})();
+</script>
+        </aside>
+        <article class="doc-body">
+<h1>Logic Operation</h1>
+<p class="lead muted">Small networks learn the logic gates AND, OR, XOR and XNOR, once from the right answers and once from rewards only.</p>
+<p>A logic gate reads two inputs, A and B, each 0 or 1, and answers 0 or 1. There are only four input combinations, so the whole task fits in a four-row table, the <b>truth table</b>. That makes it the smallest useful test of a <a href="../getting-started/glossary.html#neural-network"><u>neural network</u></a>: you can see at a glance whether it learned.</p>
+<p>The sample has two scenes with the same screen. The <b>Regular</b> scene uses <a href="../getting-started/glossary.html#supervised-learning"><u>supervised learning</u></a>: the network is shown the right answer. The <b>DRL</b> scene (deep reinforcement learning) uses <a href="../getting-started/glossary.html#reinforcement-learning"><u>reinforcement learning</u></a>: the network is never told the answer, it only gets a reward when it is right.</p>
+
+<h2 id="what-you-see">What you will see</h2>
+<p>Four cards, one per gate: <b>AND</b> (1 only when A and B are 1), <b>OR</b> (1 when A or B is 1), <b>XNOR</b> (1 when A and B match) and <b>XOR</b> (1 when A and B differ). Each card shows:</p>
+<ul>
+  <li>a status: <b>RUNNING</b> (the network answers but does not learn), <b>TRAINING</b> or <b>TRAINED</b>;</li>
+  <li><b>ROUNDS</b> with a progress bar up to the brain's <b>Max Rounds</b>;</li>
+  <li><b>LOSS</b> (Regular) or <b>AVG REWARD</b> (DRL), and <b>CORRECT ANSWERS</b> out of 4;</li>
+  <li><b>BATCH / EPOCHS</b> (Regular) or <b>EPISODES</b> (DRL), <b>TRAINS ON</b> (Job Burst or Compute Shader), and <b>COLLECTED</b>, <b>DATASET</b> or <b>EXPERIENCE</b>: how much data the gate has to learn from;</li>
+  <li>the truth table, with the columns <b>A</b>, <b>B</b>, <b>SHOULD BE</b> and <b>NETWORK</b>. A row turns green when the network's answer is right and red when it is wrong.</li>
+</ul>
+<p>At the start the answers are random. While a gate trains, its rows turn green one by one until all four are right.</p>
+<img src="img/logic-operation-cards.png" alt="Logic gates sample in Play mode after pressing Train: XNOR and XOR TRAINED with 4 / 4 green rows, AND and OR still TRAINING with red rows" style="cursor:zoom-in;display:block;width:100%;max-width:900px;height:auto;border-radius:4px;margin:10px 0 0">
+
+<h2 id="run-it">Run it</h2>
+<ol>
+  <li>Open <code>Sample/Data/LogicOperationExample/Scenes/OperationPredictionExample_Regular.unity</code> (or <code>OperationPredictionExample_DRL.unity</code>).</li>
+  <li>Press Play.</li>
+  <li>Press <b>Train</b> on a card. The button turns into <b>Stop</b> while it trains and into <b>Retrain</b> when it is done.</li>
+</ol>
+<p>The other buttons on a card:</p>
+<ul>
+  <li><b>Restart</b>: new random <a href="../getting-started/glossary.html#weight"><u>weights</u></a>, the round count back to 0, and training again.</li>
+  <li><b>Save state</b> and <b>Load state</b>: write the network to a model file now, and load the last saved one.</li>
+  <li><b>Method: ...</b> (Regular): switches the learning method in turn: Backpropagation, Hebbian, Evolutionary, Forward-Forward. The gate starts over from random weights.</li>
+  <li><b>Trainer: ...</b> (DRL): switches the reinforcement trainer in turn: Policy Gradient, A2C, PPO, Experience Replay, Replay Buffer. The gate starts over.</li>
+  <li><b>Train from: Agent / Dataset</b> (Regular only): where the examples come from. See below.</li>
+</ul>
+<p>No extra package is needed. The Unity Inference Engine is not used.</p>
+
+<h2 id="how-it-works">How it works</h2>
+<h3>Inputs and outputs</h3>
+<p>Every gate has its own <a href="../components/neural-brain.html"><u>NeuralBrain</u></a> with the same inputs and output:</p>
+<ul>
+  <li><b>Inputs</b>: two Boolean inputs named <code>A</code> and <code>B</code> (see <a href="../neural-network/io/neural-input.html"><u>Neural Input</u></a>).</li>
+  <li><b>Output</b>: one Boolean output named <code>Answer</code> (see <a href="../neural-network/io/neural-output.html"><u>Neural Output</u></a>).</li>
+  <li><b>Hidden layer</b>: one <a href="../getting-started/glossary.html#hidden-layer"><u>hidden layer</u></a> between the inputs and the output. A hidden layer is a row of <a href="../getting-started/glossary.html#neuron"><u>neurons</u></a> that combine the inputs before the answer is made. XOR and XNOR need one: no single straight line separates their 0 answers from their 1 answers, and a network without a hidden layer can only draw one line. See <a href="../neural-network/io/hidden-layer.html"><u>Hidden Layer</u></a>.</li>
+</ul>
+
+<h3 id="regular">Regular scene: learning from the right answers</h3>
+<p>The agent of each gate is an <a href="../components/agent-sl.html"><u>AgentSL</u></a>. Every time it runs, it picks a random A and B, gives them to the brain, and says what the right answer is. The brain's trainer is the <a href="../neural-network/learning/supervised/imitation-trainer.html"><u>Imitation Trainer</u></a>: it keeps these labeled <a href="../getting-started/glossary.html#sample"><u>samples</u></a> and trains on them in <a href="../getting-started/glossary.html#round"><u>rounds</u></a>. A round starts by itself after 32 new samples (<b>Auto Round</b> on, <b>Round Interval (samples)</b> 32).</p>
+<h3>The brain</h3>
+<p>The Regular scene's training settings, on the brain's Training section:</p>
+<table>
+  <tr><th>Setting</th><th>Value</th><th>What it means</th></tr>
+  <tr><td><b>Method</b></td><td>Backpropagation</td><td>How the weights change. <a href="../getting-started/glossary.html#backpropagation"><u>Backpropagation</u></a> measures how much each weight added to the error and moves it the other way.</td></tr>
+  <tr><td><b>Optimizer</b></td><td>Adam</td><td>How a measured error becomes a weight change. See the <a href="../getting-started/glossary.html#optimizer"><u>optimizer</u></a>.</td></tr>
+  <tr><td><b>Learning Rate</b></td><td>0.01</td><td>The size of each weight change (new brain default: 0.01). Higher learns faster but can jump past the answer; lower is steadier but slower. See <a href="../getting-started/glossary.html#learning-rate"><u>learning rate</u></a>.</td></tr>
+  <tr><td><b>Batch Size</b></td><td>3 (XOR, XNOR), 10 (OR), 32 (AND)</td><td>How many samples are looked at before the weights change once (default 32). Smaller means more, noisier updates; larger means fewer, smoother ones. See <a href="../getting-started/glossary.html#batch"><u>batch</u></a>.</td></tr>
+  <tr><td><b>Epochs</b></td><td>1500</td><td>How many times a round goes through all its samples (default 4). The truth table is tiny, so it is repeated many times. More epochs learn more from the same data, but too many can make a network memorize its examples. See <a href="../getting-started/glossary.html#epoch"><u>epoch</u></a>.</td></tr>
+  <tr><td><b>Max Rounds</b></td><td>1</td><td>Training stops after this many rounds (default 1000). One long round is enough here.</td></tr>
+</table>
+<p>The hidden layer has 8 neurons on XOR, XNOR and OR, and 4 on AND.</p>
+<p><b>LOSS</b> on the card is the network's average error on its samples. It falls toward 0 as the gate learns. See <a href="../getting-started/glossary.html#loss"><u>loss</u></a>.</p>
+<p><b>Train from: Dataset</b> skips the agent. The card builds the four rows of the truth table into a <code>NeuralDataset</code> and trains it directly, one round per call, until <b>Max Rounds</b>. The result is the same; it shows the second way to feed a brain, described in <a href="../neural-network/learning/supervised/datasets.html"><u>Training from a Dataset</u></a>.</p>
+<p>The <b>Method</b> button shows that the four learning methods of NeuralNet Pro can all learn these gates, at different speeds. See <a href="../neural-network/learning/index.html"><u>Learning</u></a>.</p>
+
+<h3 id="drl">DRL scene: learning from rewards</h3>
+<p>Here each gate has 10 agents that share one brain. They are <a href="../components/agent-rl.html"><u>AgentRL</u></a> components. Each agent shows A, B and its answer as three small squares (white is 1, black is 0). An <a href="../getting-started/glossary.html#episode"><u>episode</u></a> is a single question:</p>
+<ol>
+  <li>The episode starts with a random A and B.</li>
+  <li>The agent gives them to the brain and reads the answer.</li>
+  <li>A right answer earns a <a href="../getting-started/glossary.html#reward"><u>reward</u></a> of +10, a wrong one -10, and the episode ends.</li>
+</ol>
+<p>The brain's trainer is the <a href="../neural-network/learning/reinforcement/experience-replay.html"><u>Experience Replay Trainer</u></a>. It keeps a table of every state it has met (here, the four input combinations), the best action found in each and the actions that were punished, and trains the network toward the good actions. It suits a task with a few states that come back again and again, like this one.</p>
+<table>
+  <tr><th>Setting</th><th>Value</th><th>What it means</th></tr>
+  <tr><td><b>Discount Factor</b></td><td>0.9 (the default)</td><td>How much a later reward counts for an earlier action. Each episode here is one step, so it has little effect. See <a href="../getting-started/glossary.html#discount-factor"><u>discount factor</u></a>.</td></tr>
+  <tr><td><b>Exploration Rate</b></td><td>Constant, 0.2</td><td>The share of answers picked at random instead of by the network, so it keeps trying the other answer. Higher finds the right answer sooner but makes more deliberate mistakes; 0 can get stuck on a wrong answer. See <a href="../getting-started/glossary.html#exploration"><u>exploration</u></a>.</td></tr>
+  <tr><td><b>Round Interval (experiences)</b></td><td>20</td><td>A round starts after 20 new rewarded steps.</td></tr>
+  <tr><td><b>Learning Rate</b>, <b>Batch Size</b>, <b>Epochs</b>, <b>Max Rounds</b></td><td>0.05, 10, 20, 200</td><td>Same meaning as in the Regular table.</td></tr>
+</table>
+<p>The hidden layer has 4 neurons. <b>AVG REWARD</b> on the card rises toward 10 as the answers become right.</p>
+<p>When you press <b>Trainer</b>, the card also sets <b>Learning Rate</b>, <b>Epochs</b> and <b>Max Rounds</b> to values that suit the new trainer (for example 0.01 and 1000 rounds for the policy trainers: Policy Gradient, A2C and PPO, which train the <a href="../getting-started/glossary.html#policy"><u>policy</u></a>, the network's rule for picking an action, a little at a time). The trainer pages explain these trainers: <a href="../neural-network/learning/reinforcement/policy-gradient.html"><u>Policy Gradient</u></a>, <a href="../neural-network/learning/reinforcement/a2c.html"><u>A2C</u></a>, <a href="../neural-network/learning/reinforcement/ppo.html"><u>PPO</u></a>, <a href="../neural-network/learning/reinforcement/replay-buffer.html"><u>Replay Buffer</u></a>.</p>
+
+<h2 id="code">The code that matters</h2>
+<p>The input and output classes give names to the brain's entries, so the agent can write and read them as plain booleans (<code>Scripts/GateIO.cs</code>):</p>
+<pre><code>public class GateInput : NeuralInput
+{
+    InputRef a, b;
+
+    protected override void OnBind()
+    {
+        a = Input("A");
+        b = Input("B");
+    }
+
+    public void Observe(bool valueA, bool valueB)
+    {
+        SetBool(a, valueA);
+        SetBool(b, valueB);
+    }
+}
+
+public class GateOutput : NeuralOutput
+{
+    OutputRef answer;
+
+    protected override void OnBind() =&gt; answer = Output("Answer");
+
+    public bool Answer { get =&gt; GetBool(answer); set =&gt; SetBool(answer, value); }
+}</code></pre>
+<p>The reinforcement agent observes, acts and is rewarded (<code>Scripts/OperationAgentRL.cs</code>, trimmed):</p>
+<pre><code>protected override void OnStartEpisode()
+{
+    base.OnStartEpisode();
+    activeTestCase = OperationTestCase.GetTestCase(mode); // a random A and B
+}
+
+protected override void OnInput(GateInput neuralInput)
+{
+    neuralInput.Observe(activeTestCase.ConditionA, activeTestCase.ConditionB);
+}
+
+protected override void OnOutput(GateOutput output)
+{
+    SpriteAnswer.color = output.Answer ? Color.white : Color.black;
+}
+
+protected override void EvaluateReward()
+{
+    base.EvaluateReward();
+    var answerIsTrue = SpriteAnswer.color == Color.white;
+    AddRewards(activeTestCase.Result == answerIsTrue ? 10 : -10);
+    EndEpisode(false);
+}</code></pre>
+<p>The supervised agent (<code>OperationAgentRegular</code>) has the same <code>OnInput</code>, and gives the right answer in <code>OnExpectedOutput</code>: <code>expected.Answer = activeTestCase.Result;</code></p>
+
+<h2 id="try">Things to try</h2>
+<ul>
+  <li><b>Remove the hidden layer on all four brains</b> (an empty hidden layer list) and train. AND and OR still learn, XOR and XNOR stay stuck at 2 or 3 correct answers out of 4.</li>
+  <li><b>Raise the Learning Rate</b> of one gate to 0.5. Watch the loss: with steps this large it tends to jump around instead of settling.</li>
+  <li><b>Lower Epochs</b> to 50 in the Regular scene. If one round is no longer enough to reach 4 / 4, raise <b>Max Rounds</b> and see how many rounds it takes.</li>
+  <li><b>Set Exploration Rate to 0</b> in the DRL scene. A gate that starts with a wrong answer for a row may keep it, because it never tries the other answer and never sees that it pays.</li>
+  <li><b>Press Method or Trainer</b> on the same gate several times and compare how many rounds each one needs.</li>
+</ul>
+
+<h2 id="related">Related pages</h2>
+<ul>
+  <li><a href="../components/agent-sl.html"><u>AgentSL</u></a> and <a href="../components/agent-rl.html"><u>AgentRL</u></a></li>
+  <li><a href="../neural-network/learning/supervised/imitation-trainer.html"><u>Imitation Trainer</u></a> and <a href="../neural-network/learning/reinforcement/experience-replay.html"><u>Experience Replay Trainer</u></a></li>
+  <li><a href="../neural-network/learning/supervised/datasets.html"><u>Training from a Dataset</u></a></li>
+  <li><a href="diabetes.html"><u>Diabetes Prediction</u></a>: the next step, supervised learning on real data</li>
+</ul>
+          <div class="pager"><a href="index.html"><small>Previous</small>Samples</a><a class="next" href="diabetes.html"><small>Next</small>Diabetes Prediction</a></div>
+        </article>
+      </div>
+    </div>
+  </section>
+</main>
+<footer>
+  <div class="container">
+    <span>&copy; 2026 Gtion Production</span>
+    <span><a href="https://discord.gg/cDRUHZj9ks">Discord</a> &nbsp;&middot;&nbsp; <a href="#">Privacy Policy</a> &nbsp;&middot;&nbsp; <a href="#">Terms</a></span>
+  </div>
+</footer>
+<script src="../../../../assets/js/mobile-nav.js"></script>
+</body>
+</html>

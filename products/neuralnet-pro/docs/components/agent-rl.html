@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AgentRL &ndash; NeuralNet Pro Documentation</title>
+<link rel="icon" type="image/png" href="../../../../assets/logo/favicon.png">
+<meta name="description" content="An agent that learns by trying actions and being rewarded, one episode at a time.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;700&family=Poppins:wght@600;700&display=optional" rel="stylesheet">
+<link rel="stylesheet" href="../../../../assets/css/product.css">
+<script src="../../../../assets/js/docs-nav.js" defer></script>
+</head>
+<body>
+<header>
+  <div class="container">
+    <a class="logo" href="../../../../index.html" aria-label="GTION Game Studio"><img src="../../../../assets/logo/gtion-logo.png" alt="GTION Game Studio"></a>
+    <nav>
+      <a href="../../../../index.html#home">Home</a>
+      <a href="../../../../index.html#about">About</a>
+      <a class="active" href="../../../../index.html#products">Products</a>
+      <a href="../../../../index.html#news">News</a>
+      <a href="../../../../index.html#contact">Contact Us</a>
+    </nav>
+  </div>
+</header>
+<main>
+  <section>
+    <div class="container wide">
+      <div class="crumbs"><a href="../../../../index.html#products">Products</a> / <a href="../../../../products/neuralnet-pro/index.html">NeuralNet Pro</a> / <a href="../index.html">Documentation</a> / <a href="index.html">Unity Components</a> / AgentRL</div>
+      <div class="docs">
+        <aside class="toc tree" aria-label="Documentation">
+          <b>Documentation</b>
+          <a class=" d0" href="../index.html">Overview</a><details class="grp" data-k="getting-started/index"><summary><a class=" d0" href="../getting-started/index.html">Getting Started</a></summary><a class=" d1" href="../getting-started/installation.html">Installation</a><a class=" d1" href="../getting-started/quick-start.html">Quick Start</a><a class=" d1" href="../getting-started/core-concepts.html">Core Concepts</a><a class=" d1" href="../getting-started/glossary.html">Glossary</a></details><details class="grp" data-k="benchmark/index"><summary><a class=" d0" href="../benchmark/index.html">Benchmark</a></summary><a class=" d1" href="../benchmark/execution-modes.html">Execution Modes</a><a class=" d1" href="../benchmark/inference.html">Inference Speed</a><a class=" d1" href="../benchmark/training.html">Training Speed</a><a class=" d1" href="../benchmark/compare.html">Compare</a></details><details class="grp" data-k="components/index" open><summary><a class="anc d0" href="index.html">Unity Components</a></summary><a class=" d1" href="neural-brain.html">NeuralBrain</a><a class=" d1" href="brain-as-function.html">Brain as a Function</a><a class=" d1" href="neural-brain-component.html">NeuralBrainComponent</a><a class=" d1" href="agent.html">Agent</a><a class=" d1" href="agent-sl.html">AgentSL</a><a class="cur d1" href="agent-rl.html">AgentRL</a></details><details class="grp" data-k="neural-network/index"><summary><a class=" d0" href="../neural-network/index.html">Neural Network</a></summary><details class="grp" data-k="neural-network/learning/index"><summary><a class=" d1" href="../neural-network/learning/index.html">Learning</a></summary><details class="grp" data-k="neural-network/learning/supervised/index"><summary><a class=" d2" href="../neural-network/learning/supervised/index.html">Supervised Learning</a></summary><a class=" d3" href="../neural-network/learning/supervised/imitation-trainer.html">Imitation Trainer</a><a class=" d3" href="../neural-network/learning/supervised/datasets.html">Training from a Dataset</a><a class=" d3" href="../neural-network/learning/supervised/supervised-trainer.html">Supervised Trainer</a><a class=" d3" href="../neural-network/learning/supervised/dataset-round-trainer.html">Dataset Round Trainer</a></details><details class="grp" data-k="neural-network/learning/unsupervised/index"><summary><a class=" d2" href="../neural-network/learning/unsupervised/index.html">Unsupervised Learning</a></summary><a class=" d3" href="../neural-network/learning/unsupervised/autoencoder-trainer.html">Autoencoder Trainer</a></details><details class="grp" data-k="neural-network/learning/reinforcement/index"><summary><a class=" d2" href="../neural-network/learning/reinforcement/index.html">Reinforcement Learning</a></summary><a class=" d3" href="../neural-network/learning/reinforcement/policy-gradient.html">Policy Gradient Trainer</a><a class=" d3" href="../neural-network/learning/reinforcement/a2c.html">A2C Trainer</a><a class=" d3" href="../neural-network/learning/reinforcement/ppo.html">PPO Trainer</a><a class=" d3" href="../neural-network/learning/reinforcement/replay-buffer.html">Replay Buffer Trainer</a><a class=" d3" href="../neural-network/learning/reinforcement/experience-replay.html">Experience Replay Trainer</a><a class=" d3" href="../neural-network/learning/reinforcement/exploration.html">Exploration and Learning Settings</a><a class=" d3" href="../neural-network/learning/reinforcement/memory.html">Memory in Reinforcement Learning</a></details></details><details class="grp" data-k="neural-network/io/index"><summary><a class=" d1" href="../neural-network/io/index.html">Neural I/O</a></summary><a class=" d2" href="../neural-network/io/neural-input.html">Neural Input</a><a class=" d2" href="../neural-network/io/input-images.html">Image Input</a><a class=" d2" href="../neural-network/io/input-rays.html">Ray Sensor Input</a><a class=" d2" href="../neural-network/io/input-sensors.html">Sensor Inputs</a><a class=" d2" href="../neural-network/io/input-text-audio.html">Text and Audio Input</a><a class=" d2" href="../neural-network/io/hidden-layer.html">Hidden Layer</a><a class=" d2" href="../neural-network/io/neural-output.html">Neural Output</a></details><details class="grp" data-k="neural-network/layers/index"><summary><a class=" d1" href="../neural-network/layers/index.html">Neural Layer</a></summary><a class=" d2" href="../neural-network/layers/hidden-layers.html">Hidden Layers</a><a class=" d2" href="../neural-network/layers/sequence-layers.html">Sequence and Memory Layers</a><a class=" d2" href="../neural-network/layers/attention-layers.html">Attention Layers</a><a class=" d2" href="../neural-network/layers/custom-layer.html">Creating a Custom Layer</a><a class=" d2" href="../neural-network/layers/activation-functions.html">Activation Functions</a></details></details><details class="grp" data-k="training/index"><summary><a class=" d0" href="../training/index.html">Training</a></summary><a class=" d1" href="../training/execution.html">Training Execution Mode</a><a class=" d1" href="../training/self-training.html">Self-Training</a><a class=" d1" href="../training/low-level.html">Low-Level Training</a><a class=" d1" href="../training/models.html">Model Files</a><a class=" d1" href="../training/training-monitor.html">Training Monitor</a></details><details class="grp" data-k="advanced-inference/index"><summary><a class=" d0" href="../advanced-inference/index.html">Advanced Inference</a></summary><a class=" d1" href="../advanced-inference/inference-engine.html">Unity Inference Engine</a><a class=" d1" href="../advanced-inference/onnx-models.html">ONNX Models</a><a class=" d1" href="../advanced-inference/hugging-face.html">Hugging Face</a><a class=" d1" href="../advanced-inference/built-in-models.html">Built-in Models</a><a class=" d1" href="../advanced-inference/speech.html">Speech</a></details><details class="grp" data-k="neural-texture/index"><summary><a class=" d0" href="../neural-texture/index.html">Neural Texture Compression <span class="badge">Experimental</span></a></summary><a class=" d1" href="../neural-texture/bake.html">Baking a Neural Texture</a><a class=" d1" href="../neural-texture/rendering.html">Showing a Neural Texture</a></details><a class=" d0" href="../common-problems/index.html">Common Problems</a><details class="grp" data-k="samples/index"><summary><a class=" d0" href="../samples/index.html">Samples</a></summary><a class=" d1" href="../samples/logic-operation.html">Logic Operation</a><a class=" d1" href="../samples/diabetes.html">Diabetes Prediction</a><a class=" d1" href="../samples/autoencoder.html">Autoencoder</a><a class=" d1" href="../samples/path-finding.html">Path Finding</a><a class=" d1" href="../samples/balancing.html">Balancing</a><a class=" d1" href="../samples/ping-pong.html">Ping Pong</a><a class=" d1" href="../samples/shape-recognition.html">Shape Recognition</a><a class=" d1" href="../samples/number-recognition.html">Number Recognition</a><a class=" d1" href="../samples/image-autoencoder.html">Image Autoencoder</a><a class=" d1" href="../samples/racing-2d.html">Racing 2D</a><a class=" d1" href="../samples/attention.html">Attention</a><a class=" d1" href="../samples/custom-layer.html">Custom Layer</a><a class=" d1" href="../samples/speech-similarity.html">Speech Similarity</a><a class=" d1" href="../samples/whisper-speech.html">Whisper Speech</a><a class=" d1" href="../samples/neural-texture.html">Neural Texture <span class="badge">Experimental</span></a></details><details class="grp" data-k="reference/index"><summary><a class=" d0" href="../reference/index.html">Reference</a></summary><a class=" d1" href="../reference/api.html">API Cheat Sheet</a><a class=" d1" href="../reference/assemblies.html">Assemblies</a><a class=" d1" href="../reference/faq.html">FAQ</a><a class=" d1" href="../reference/changelog.html">Changelog</a></details>
+          <script>
+(function () {
+  var K = "neuralnet-docs-folds", saved = {};
+  try { saved = JSON.parse(sessionStorage.getItem(K) || "{}"); } catch (e) {}
+  var ds = document.querySelectorAll(".toc.tree details.grp");
+  ds.forEach(function (d) {
+    var k = d.getAttribute("data-k"), forced = d.querySelector("a.cur, a.anc");
+    if (!forced && k in saved) d.open = saved[k];
+    d.addEventListener("toggle", function () {
+      saved[k] = d.open;
+      try { sessionStorage.setItem(K, JSON.stringify(saved)); } catch (e) {}
+    });
+  });
+})();
+</script>
+        </aside>
+        <article class="doc-body">
+<h1>AgentRL</h1>
+<p class="lead muted">An agent that learns by trying actions and being rewarded, one episode at a time.</p>
+<p><code>AgentRL</code> is the agent for <a href="../getting-started/glossary.html#reinforcement-learning"><u>reinforcement learning</u></a>. Nobody tells it the right answer. Instead it acts, and your code scores what happened with a <a href="../getting-started/glossary.html#reward"><u>reward</u></a>: a positive number for something good, a negative one for something bad. Over many tries the brain learns a <a href="../getting-started/glossary.html#policy"><u>policy</u></a>, a way of choosing actions that collects the most reward.</p>
+<p>The tries are cut into <a href="../getting-started/glossary.html#episode"><u>episodes</u></a>: one attempt from start to end, like one life in a game or one lap of a race. The agent keeps every step of its episode and hands the episode to the brain's reinforcement trainer when it ends (or in pieces while it runs, see <a href="#settings"><u>Piece Steps</u></a>). It does everything an <a href="agent.html"><u>Agent</u></a> does, plus the episode and reward calls below.</p>
+
+<h2 id="methods">Methods you override</h2>
+<table>
+  <tr><th>Method</th><th>Required</th><th>What to do in it</th></tr>
+  <tr><td><code>OnInput(TInput input)</code></td><td>Yes</td><td>Set every input: what the agent sees now.</td></tr>
+  <tr><td><code>OnOutput(TOutput output)</code></td><td>Yes</td><td>Perform the chosen action.</td></tr>
+  <tr><td><code>EvaluateReward()</code></td><td>No</td><td>Score the action of the previous step with <code>AddRewards</code>, and end the episode when it is over. Called while training, right after <code>OnInput</code>, from the second step of an episode on (not on the first step, and not after an end from outside). The usual place for reward code.</td></tr>
+  <tr><td><code>OnStartEpisode()</code></td><td>No</td><td>Put the world back to a start state: respawn, reset the ball, pick a new goal.</td></tr>
+  <tr><td><code>OnEndEpisode()</code></td><td>No</td><td>Called after the episode was handed to the trainer: count results, play an effect.</td></tr>
+  <tr><td><code>CanStartEpisode</code> (property)</td><td>No</td><td>Return false to hold the next episode back, for example to show the result of the last one for a moment. Default true.</td></tr>
+  <tr><td><code>TracksSuccess</code> (property)</td><td>No</td><td>Return true when the task has a goal the agent can reach. The Training Monitor then charts the Win Rate. Default false.</td></tr>
+</table>
+<p>All of them are <code>protected override</code>. For the plain classes derive from <code>AgentRL</code>; for your own typed classes, from <code>AgentRL&lt;TInput, TOutput&gt;</code>.</p>
+
+<h2 id="calls">Methods you call</h2>
+<table>
+  <tr><th>Call</th><th>What it does</th></tr>
+  <tr><td><code>AddRewards(float reward)</code></td><td>Adds to the reward of the current step and of the episode. Call it from anywhere (<code>EvaluateReward</code>, a collision callback, a trigger); all reward added since the last action counts for that action.</td></tr>
+  <tr><td><code>EndEpisode(bool isForce)</code></td><td>Ends the episode. Called in <code>EvaluateReward</code>, the episode is handed to the trainer at the end of that same <code>Run()</code>; called from elsewhere (a collision), at the next <code>Run()</code>. <code>isForce</code> is only a label kept with the episode (<code>EndedByForce</code>) for your own code: no trainer reads it, and it changes neither learning nor the charts. For an episode you cut while it was still going, use <code>EndEpisodeTruncated()</code>.</td></tr>
+  <tr><td><code>EndEpisodeTruncated()</code></td><td>Ends the episode as cut, not failed: the task was still going (your own time limit, a mode switch). A trainer with a critic (A2C, PPO, Policy Gradient with a value-network baseline) then estimates what the rest would have been worth, instead of treating the end as final. The other trainers treat it as an end, but it does not count as a loss in the charts.</td></tr>
+  <tr><td><code>MarkSuccess()</code></td><td>The goal was reached in this episode. Call it before <code>EndEpisode</code>. Only counts when <code>TracksSuccess</code> is true.</td></tr>
+</table>
+<p>State you can read: <code>EpisodeReward</code> (reward of the episode so far), <code>IsEpisodeRunning</code>, <code>IsEnded</code> (an end was asked for), <code>TotalStep</code> and <code>StepReward</code> (protected), and <code>MaxEpisodeLength</code> (from the trainer).</p>
+
+<h2 id="step">One training step, in order</h2>
+<p>While the brain trains, each <code>Run()</code> of an AgentRL does this:</p>
+<ol>
+  <li><b>No episode running?</b> If the trainer allows it and <code>CanStartEpisode</code> is true, a new episode starts: the rewards go to 0, the inputs and any network memory are cleared, and <code>OnStartEpisode()</code> is called. This call ends here; the first action comes on the next <code>Run()</code>.</li>
+  <li><b>Ended from outside?</b> If <code>EndEpisode</code> was called since the last step (from a collision, say), the reward added since the last action goes to that action, the episode is handed over, <code>OnEndEpisode()</code> is called, and this call ends.</li>
+  <li><b>Too long?</b> When the episode has more steps than the trainer's <b>Max Episode Length</b>, the agent observes once more, calls <code>EvaluateReward()</code>, and the episode is cut. It counts as truncated unless that last step ended it naturally.</li>
+  <li><b>Observe.</b> <code>OnInput</code> fills the inputs.</li>
+  <li><b>Score the last action.</b> From the second step on, <code>EvaluateReward()</code> is called. The reward added counts for the previous action, because only now can you see its result. If it calls <code>EndEpisode</code>, the episode is handed over here.</li>
+  <li><b>Act.</b> The trainer picks the action from the policy, sometimes trying something new (<a href="../getting-started/glossary.html#exploration"><u>exploration</u></a>), and <code>OnOutput</code> performs it.</li>
+</ol>
+<p>Reward is about the action that was taken. Give it when you can see the result: in <code>EvaluateReward</code>, or in a callback that happens between two steps.</p>
+
+<h2 id="example">Example: reach the goal</h2>
+<p>The brain has a Vector2 input <code>ToGoal</code> and an Enum output <code>Move</code> with four options (right, up, left, down). Its Learning Type is Reinforcement, for example with the PPO trainer.</p>
+<pre><code>using Gtion.NeuralNetwork;
+using UnityEngine;
+
+public class GoalSeeker : AgentRL
+{
+    [SerializeField] Transform goal;
+    [SerializeField] float arena = 5f;
+    Vector2 position;
+
+    protected override bool TracksSuccess =&gt; true;   // chart the Win Rate
+
+    protected override void OnStartEpisode()
+    {
+        position = Vector2.zero;
+        goal.localPosition = Random.insideUnitCircle * arena;
+    }
+
+    protected override void OnInput(NeuralInput input)
+    {
+        input.SetVector2("ToGoal", ((Vector2)goal.localPosition - position) / arena);
+        if (position.x &gt;= arena) input.AddDiscreteMask(0, 0);   // no "right" at the edge
+    }
+
+    protected override void OnOutput(NeuralOutput output)
+    {
+        switch (output.GetChoice("Move"))
+        {
+            case 0: position.x += 0.5f; break;
+            case 1: position.y += 0.5f; break;
+            case 2: position.x -= 0.5f; break;
+            default: position.y -= 0.5f; break;
+        }
+        transform.localPosition = position;
+    }
+
+    protected override void EvaluateReward()
+    {
+        if (Vector2.Distance(position, goal.localPosition) &lt; 0.5f)
+        {
+            AddRewards(1f);
+            MarkSuccess();
+            EndEpisode(false);
+        }
+        else if (position.magnitude &gt; arena * 1.5f)
+        {
+            AddRewards(-1f);
+            EndEpisode(true);      // left the arena
+        }
+        else AddRewards(-0.01f);   // a small cost per step: hurry up
+    }
+}</code></pre>
+<p>The small negative reward per step teaches the agent to reach the goal quickly. Without it, wandering forever costs nothing. More on designing rewards in <a href="../neural-network/learning/reinforcement/exploration.html"><u>Exploration and Rewards</u></a>.</p>
+
+<h2 id="win-lose">Win and lose in the Training Monitor</h2>
+<p>For every finished episode the trainer adds a point to the <b>Environment</b> charts of the <a href="../training/training-monitor.html"><u>Training Monitor</u></a>: <b>Cumulative Reward</b>, <b>Episode Length</b> and <b>Experience Count</b>. Two rates are counted over the last 100 episodes:</p>
+<ul>
+  <li><b>Win Rate</b>: the share of episodes where <code>MarkSuccess()</code> was called. Only charted when <code>TracksSuccess</code> returns true.</li>
+  <li><b>Lose Rate</b>: the share that were not won and were not truncated. An episode cut by <b>Max Episode Length</b> or <code>EndEpisodeTruncated()</code> is neither a win nor a loss.</li>
+</ul>
+<p>So for a clear chart: call <code>MarkSuccess()</code> on a win, <code>EndEpisode</code> on a fail, and <code>EndEpisodeTruncated()</code> when you stop an episode that was still going fine.</p>
+
+<h2 id="settings">Settings on the trainer, not the agent</h2>
+<p>The episode settings live on the brain's reinforcement trainer, in the trainer section of the brain's Inspector, so every agent of the brain shares them:</p>
+<ul>
+  <li><b>Max Episode Length</b>: an episode with more than this many agent steps is cut. Default 10000; 0 = no limit.</li>
+  <li><b>Discount Factor</b>: how much a later reward counts for the actions before it. Default 0.9. 0 = only the reward of the step itself; closer to 1 = rewards further ahead count more, so the agent plans further but learns slower. See <a href="../getting-started/glossary.html#discount-factor"><u>discount factor</u></a>.</li>
+  <li>Policy Gradient, A2C and PPO also have <b>Piece Steps</b>: a long episode hands its steps over in pieces of this many steps while it goes on. Default 0 = off (whole episodes only). A policy with memory (a GRU layer) ignores it.</li>
+</ul>
+<p>Each trainer's page under <a href="../neural-network/learning/reinforcement/index.html"><u>Reinforcement Learning</u></a> lists the rest.</p>
+
+<h2 id="not-training">When the brain is not training</h2>
+<p>An AgentRL then behaves like a plain Agent: <code>OnInput</code>, the network answers with its best action (no exploration), <code>OnOutput</code>. <code>EvaluateReward</code>, <code>OnStartEpisode</code> and <code>OnEndEpisode</code> are not called. If your game resets the level in <code>OnStartEpisode</code>, also reset it from your own code when you run a trained model.</p>
+<div class="note">Many AgentRL on one brain all feed the same trainer, so experience is collected that many times faster. A brain with memory (a GRU layer) needs a trainer that learns from whole episodes; see <a href="../neural-network/learning/reinforcement/memory.html"><u>Memory in Reinforcement Learning</u></a>.</div>
+          <div class="pager"><a href="agent-sl.html"><small>Previous</small>AgentSL</a><a class="next" href="../neural-network/index.html"><small>Next</small>Neural Network</a></div>
+        </article>
+      </div>
+    </div>
+  </section>
+</main>
+<footer>
+  <div class="container">
+    <span>&copy; 2026 Gtion Production</span>
+    <span><a href="https://discord.gg/cDRUHZj9ks">Discord</a> &nbsp;&middot;&nbsp; <a href="#">Privacy Policy</a> &nbsp;&middot;&nbsp; <a href="#">Terms</a></span>
+  </div>
+</footer>
+<script src="../../../../assets/js/mobile-nav.js"></script>
+</body>
+</html>

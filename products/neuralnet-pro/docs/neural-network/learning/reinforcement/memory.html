@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Memory in Reinforcement Learning &ndash; NeuralNet Pro Documentation</title>
+<link rel="icon" type="image/png" href="../../../../../../assets/logo/favicon.png">
+<meta name="description" content="Give an agent a memory layer (GRU or Context Attention) when what it sees right now is not enough to choose well.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;700&family=Poppins:wght@600;700&display=optional" rel="stylesheet">
+<link rel="stylesheet" href="../../../../../../assets/css/product.css">
+<script src="../../../../../../assets/js/docs-nav.js" defer></script>
+</head>
+<body>
+<header>
+  <div class="container">
+    <a class="logo" href="../../../../../../index.html" aria-label="GTION Game Studio"><img src="../../../../../../assets/logo/gtion-logo.png" alt="GTION Game Studio"></a>
+    <nav>
+      <a href="../../../../../../index.html#home">Home</a>
+      <a href="../../../../../../index.html#about">About</a>
+      <a class="active" href="../../../../../../index.html#products">Products</a>
+      <a href="../../../../../../index.html#news">News</a>
+      <a href="../../../../../../index.html#contact">Contact Us</a>
+    </nav>
+  </div>
+</header>
+<main>
+  <section>
+    <div class="container wide">
+      <div class="crumbs"><a href="../../../../../../index.html#products">Products</a> / <a href="../../../../../../products/neuralnet-pro/index.html">NeuralNet Pro</a> / <a href="../../../index.html">Documentation</a> / <a href="../../index.html">Neural Network</a> / <a href="../index.html">Learning</a> / <a href="index.html">Reinforcement Learning</a> / Memory in Reinforcement Learning</div>
+      <div class="docs">
+        <aside class="toc tree" aria-label="Documentation">
+          <b>Documentation</b>
+          <a class=" d0" href="../../../index.html">Overview</a><details class="grp" data-k="getting-started/index"><summary><a class=" d0" href="../../../getting-started/index.html">Getting Started</a></summary><a class=" d1" href="../../../getting-started/installation.html">Installation</a><a class=" d1" href="../../../getting-started/quick-start.html">Quick Start</a><a class=" d1" href="../../../getting-started/core-concepts.html">Core Concepts</a><a class=" d1" href="../../../getting-started/glossary.html">Glossary</a></details><details class="grp" data-k="benchmark/index"><summary><a class=" d0" href="../../../benchmark/index.html">Benchmark</a></summary><a class=" d1" href="../../../benchmark/execution-modes.html">Execution Modes</a><a class=" d1" href="../../../benchmark/inference.html">Inference Speed</a><a class=" d1" href="../../../benchmark/training.html">Training Speed</a><a class=" d1" href="../../../benchmark/compare.html">Compare</a></details><details class="grp" data-k="components/index"><summary><a class=" d0" href="../../../components/index.html">Unity Components</a></summary><a class=" d1" href="../../../components/neural-brain.html">NeuralBrain</a><a class=" d1" href="../../../components/brain-as-function.html">Brain as a Function</a><a class=" d1" href="../../../components/neural-brain-component.html">NeuralBrainComponent</a><a class=" d1" href="../../../components/agent.html">Agent</a><a class=" d1" href="../../../components/agent-sl.html">AgentSL</a><a class=" d1" href="../../../components/agent-rl.html">AgentRL</a></details><details class="grp" data-k="neural-network/index" open><summary><a class="anc d0" href="../../index.html">Neural Network</a></summary><details class="grp" data-k="neural-network/learning/index" open><summary><a class="anc d1" href="../index.html">Learning</a></summary><details class="grp" data-k="neural-network/learning/supervised/index"><summary><a class=" d2" href="../supervised/index.html">Supervised Learning</a></summary><a class=" d3" href="../supervised/imitation-trainer.html">Imitation Trainer</a><a class=" d3" href="../supervised/datasets.html">Training from a Dataset</a><a class=" d3" href="../supervised/supervised-trainer.html">Supervised Trainer</a><a class=" d3" href="../supervised/dataset-round-trainer.html">Dataset Round Trainer</a></details><details class="grp" data-k="neural-network/learning/unsupervised/index"><summary><a class=" d2" href="../unsupervised/index.html">Unsupervised Learning</a></summary><a class=" d3" href="../unsupervised/autoencoder-trainer.html">Autoencoder Trainer</a></details><details class="grp" data-k="neural-network/learning/reinforcement/index" open><summary><a class="anc d2" href="index.html">Reinforcement Learning</a></summary><a class=" d3" href="policy-gradient.html">Policy Gradient Trainer</a><a class=" d3" href="a2c.html">A2C Trainer</a><a class=" d3" href="ppo.html">PPO Trainer</a><a class=" d3" href="replay-buffer.html">Replay Buffer Trainer</a><a class=" d3" href="experience-replay.html">Experience Replay Trainer</a><a class=" d3" href="exploration.html">Exploration and Learning Settings</a><a class="cur d3" href="memory.html">Memory in Reinforcement Learning</a></details></details><details class="grp" data-k="neural-network/io/index"><summary><a class=" d1" href="../../io/index.html">Neural I/O</a></summary><a class=" d2" href="../../io/neural-input.html">Neural Input</a><a class=" d2" href="../../io/input-images.html">Image Input</a><a class=" d2" href="../../io/input-rays.html">Ray Sensor Input</a><a class=" d2" href="../../io/input-sensors.html">Sensor Inputs</a><a class=" d2" href="../../io/input-text-audio.html">Text and Audio Input</a><a class=" d2" href="../../io/hidden-layer.html">Hidden Layer</a><a class=" d2" href="../../io/neural-output.html">Neural Output</a></details><details class="grp" data-k="neural-network/layers/index"><summary><a class=" d1" href="../../layers/index.html">Neural Layer</a></summary><a class=" d2" href="../../layers/hidden-layers.html">Hidden Layers</a><a class=" d2" href="../../layers/sequence-layers.html">Sequence and Memory Layers</a><a class=" d2" href="../../layers/attention-layers.html">Attention Layers</a><a class=" d2" href="../../layers/custom-layer.html">Creating a Custom Layer</a><a class=" d2" href="../../layers/activation-functions.html">Activation Functions</a></details></details><details class="grp" data-k="training/index"><summary><a class=" d0" href="../../../training/index.html">Training</a></summary><a class=" d1" href="../../../training/execution.html">Training Execution Mode</a><a class=" d1" href="../../../training/self-training.html">Self-Training</a><a class=" d1" href="../../../training/low-level.html">Low-Level Training</a><a class=" d1" href="../../../training/models.html">Model Files</a><a class=" d1" href="../../../training/training-monitor.html">Training Monitor</a></details><details class="grp" data-k="advanced-inference/index"><summary><a class=" d0" href="../../../advanced-inference/index.html">Advanced Inference</a></summary><a class=" d1" href="../../../advanced-inference/inference-engine.html">Unity Inference Engine</a><a class=" d1" href="../../../advanced-inference/onnx-models.html">ONNX Models</a><a class=" d1" href="../../../advanced-inference/hugging-face.html">Hugging Face</a><a class=" d1" href="../../../advanced-inference/built-in-models.html">Built-in Models</a><a class=" d1" href="../../../advanced-inference/speech.html">Speech</a></details><details class="grp" data-k="neural-texture/index"><summary><a class=" d0" href="../../../neural-texture/index.html">Neural Texture Compression <span class="badge">Experimental</span></a></summary><a class=" d1" href="../../../neural-texture/bake.html">Baking a Neural Texture</a><a class=" d1" href="../../../neural-texture/rendering.html">Showing a Neural Texture</a></details><a class=" d0" href="../../../common-problems/index.html">Common Problems</a><details class="grp" data-k="samples/index"><summary><a class=" d0" href="../../../samples/index.html">Samples</a></summary><a class=" d1" href="../../../samples/logic-operation.html">Logic Operation</a><a class=" d1" href="../../../samples/diabetes.html">Diabetes Prediction</a><a class=" d1" href="../../../samples/autoencoder.html">Autoencoder</a><a class=" d1" href="../../../samples/path-finding.html">Path Finding</a><a class=" d1" href="../../../samples/balancing.html">Balancing</a><a class=" d1" href="../../../samples/ping-pong.html">Ping Pong</a><a class=" d1" href="../../../samples/shape-recognition.html">Shape Recognition</a><a class=" d1" href="../../../samples/number-recognition.html">Number Recognition</a><a class=" d1" href="../../../samples/image-autoencoder.html">Image Autoencoder</a><a class=" d1" href="../../../samples/racing-2d.html">Racing 2D</a><a class=" d1" href="../../../samples/attention.html">Attention</a><a class=" d1" href="../../../samples/custom-layer.html">Custom Layer</a><a class=" d1" href="../../../samples/speech-similarity.html">Speech Similarity</a><a class=" d1" href="../../../samples/whisper-speech.html">Whisper Speech</a><a class=" d1" href="../../../samples/neural-texture.html">Neural Texture <span class="badge">Experimental</span></a></details><details class="grp" data-k="reference/index"><summary><a class=" d0" href="../../../reference/index.html">Reference</a></summary><a class=" d1" href="../../../reference/api.html">API Cheat Sheet</a><a class=" d1" href="../../../reference/assemblies.html">Assemblies</a><a class=" d1" href="../../../reference/faq.html">FAQ</a><a class=" d1" href="../../../reference/changelog.html">Changelog</a></details>
+          <script>
+(function () {
+  var K = "neuralnet-docs-folds", saved = {};
+  try { saved = JSON.parse(sessionStorage.getItem(K) || "{}"); } catch (e) {}
+  var ds = document.querySelectorAll(".toc.tree details.grp");
+  ds.forEach(function (d) {
+    var k = d.getAttribute("data-k"), forced = d.querySelector("a.cur, a.anc");
+    if (!forced && k in saved) d.open = saved[k];
+    d.addEventListener("toggle", function () {
+      saved[k] = d.open;
+      try { sessionStorage.setItem(K, JSON.stringify(saved)); } catch (e) {}
+    });
+  });
+})();
+</script>
+        </aside>
+        <article class="doc-body">
+<h1>Memory in Reinforcement Learning</h1>
+<p class="lead muted">Give an agent a memory layer (GRU or Context Attention) when what it sees right now is not enough to choose well.</p>
+<p>A normal network has no memory: it answers each step only from that step's inputs. For many tasks that is enough. This page explains when an agent needs to remember earlier steps, how to give its brain a memory, and what changes in training.</p>
+
+<h2 id="when">When does an agent need memory?</h2>
+<p>Ask: "If I froze the game and showed the agent only its current inputs, could it still pick the right action?" If yes, it needs no memory. If no, it does. Typical cases:</p>
+<ul>
+  <li><b>Something it saw is now hidden.</b> A target went behind a wall, a door code was shown earlier, the ball left the camera.</li>
+  <li><b>The order of events matters.</b> Which switch was pressed first, how many times something happened.</li>
+  <li><b>Motion it can not see in one frame.</b> If the inputs hold only positions, one step does not tell which way things are moving.</li>
+</ul>
+<p>Try the cheap fix first: put the missing information into the inputs. Add the velocity next to the position, the last action the agent took, a timer, or a flag that says "the target was last seen here". A plain network with good inputs trains faster and more reliably than a network with memory. Use a memory layer when the past is too complex to summarize by hand.</p>
+
+<h2 id="memory-layers">The two memory layers</h2>
+<p>Both are layers you add to a <b>Layer Stack</b>. The agent carries its own memory from step to step, and the memory starts empty at the beginning of every episode. Each agent on the brain has a memory of its own.</p>
+<table>
+  <tr><th>Layer</th><th>How it remembers</th><th>Settings</th><th>Good for</th></tr>
+  <tr><td><b>GRU (memory)</b></td><td>A <a href="../../../getting-started/glossary.html#gru"><u>GRU</u></a> keeps a small set of numbers that it updates every step, deciding by itself what to keep and what to forget. It can hold on to something for a long time.</td><td><b>Memory</b>: how many numbers the memory holds.</td><td>General memory: hidden targets, counting, anything that must last many steps.</td></tr>
+  <tr><td><b>Context Attention (memory)</b></td><td>Keeps the inputs of the last <b>Window</b> steps and, every step, uses <a href="../../../getting-started/glossary.html#attention"><u>attention</u></a> to look back at the ones that matter now.</td><td><b>Heads</b> (default 1; the layer's input size must divide by it) and <b>Window</b> (steps looked back at, with the current one; default 8).</td><td>Recent history: what happened a few steps ago, short patterns.</td></tr>
+</table>
+<p>More about these layers: <a href="../../layers/sequence-layers.html"><u>Sequence and Memory Layers</u></a> and <a href="../../layers/attention-layers.html"><u>Attention Layers</u></a>.</p>
+
+<h2 id="setup">Giving a brain a memory</h2>
+<ol>
+  <li>In the brain inspector, open <b>Neural Hidden Layers</b> and set <b>Layer Type</b> to <b>Layer Stack</b>.</li>
+  <li>Press <b>+ Add Layer</b> and pick <b>GRU (memory)</b> or <b>Context Attention (memory)</b> from the <b>Processing</b> group.</li>
+  <li>The brain adds the output layer after your last layer by itself.</li>
+  <li>Choose a trainer that learns from episodes: <a href="policy-gradient.html"><u>Policy Gradient</u></a>, <a href="a2c.html"><u>A2C</u></a>, <a href="ppo.html"><u>PPO</u></a> or <a href="replay-buffer.html"><u>Replay Buffer</u></a>.</li>
+</ol>
+<img src="img/rl-layer-stack-gru.png" alt="Neural Hidden Layers with Layer Type Layer Stack and two rows: MLP: Dense 32 and GRU (memory) 32. The brain in the picture uses the Imitation Trainer; for reinforcement learning, pick one of the trainers listed above" style="cursor:zoom-in;display:block;width:100%;max-width:560px;height:auto;border-radius:4px;margin:10px 0 0">
+<div class="note"><b>Experience Replay can not train a memory.</b> Its table keeps single states with no order. With a memory layer and the Experience Replay trainer, the brain logs an error and switches training off.</div>
+
+<h2 id="training">What changes in training</h2>
+<ul>
+  <li><b>Episodes are trained in order.</b> A network with memory has to learn from the steps of an episode one after the other, so the error can flow back through time to the step that should have remembered something. The trainer cuts long episodes into windows of 64 steps (a fixed size, not a setting), and each window starts from the memory the agent really had at that point.</li>
+  <li><b>Replay Buffer replays windows,</b> not single steps: a few steps of one episode in order.</li>
+  <li><b>The critic gets a memory too.</b> With A2C, PPO, or the Value Network baseline, the trainer gives the critic a GRU by itself (sized by <b>Value Network Size</b>), because a state alone does not say how good it is when what matters was seen earlier. Nothing to set.</li>
+  <li><b>Piece Steps is not used.</b> An episode of a policy with memory must stay whole.</li>
+  <li><b>PPO's Self-Imitation is not used</b> with a memory.</li>
+  <li><b>It is slower.</b> Training through time costs more than training single steps. A smaller memory trains faster.</li>
+</ul>
+
+<h2 id="tips">Tips</h2>
+<ul>
+  <li>Get the task working without memory first, if you can (for example by adding the hidden information to the inputs for a test). Then add the memory. A memory makes it harder to tell whether a failure comes from the rewards or from the network.</li>
+  <li>Keep episodes short enough that what must be remembered falls within a few windows. A clue seen 1000 steps before it matters is very hard to learn.</li>
+  <li>Use the <a href="exploration.html#discount-factor"><u>Discount Factor</u></a> to match the time span: if the reward for remembering comes many steps later, the discount must be high enough for it to reach back.</li>
+  <li>A network with a memory runs as a layer stack on the CPU while it acts, not on Unity's Inference Engine, which has no per-agent memory.</li>
+</ul>
+
+<h2 id="related">Related pages</h2>
+<ul>
+  <li><a href="../../layers/sequence-layers.html"><u>Sequence and Memory Layers</u></a>: the GRU layer in detail.</li>
+  <li><a href="../../layers/attention-layers.html"><u>Attention Layers</u></a>: Context Attention and the other attention layers.</li>
+  <li><a href="ppo.html"><u>PPO Trainer</u></a>, <a href="a2c.html"><u>A2C Trainer</u></a>.</li>
+  <li><a href="../../../training/execution.html"><u>Training Execution Mode</u></a>: where the training runs.</li>
+</ul>
+          <div class="pager"><a href="exploration.html"><small>Previous</small>Exploration and Learning Settings</a><a class="next" href="../../io/index.html"><small>Next</small>Neural I/O</a></div>
+        </article>
+      </div>
+    </div>
+  </section>
+</main>
+<footer>
+  <div class="container">
+    <span>&copy; 2026 Gtion Production</span>
+    <span><a href="https://discord.gg/cDRUHZj9ks">Discord</a> &nbsp;&middot;&nbsp; <a href="#">Privacy Policy</a> &nbsp;&middot;&nbsp; <a href="#">Terms</a></span>
+  </div>
+</footer>
+<script src="../../../../../../assets/js/mobile-nav.js"></script>
+</body>
+</html>

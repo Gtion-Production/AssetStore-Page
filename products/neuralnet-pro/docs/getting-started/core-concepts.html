@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Core Concepts &ndash; NeuralNet Pro Documentation</title>
+<link rel="icon" type="image/png" href="../../../../assets/logo/favicon.png">
+<meta name="description" content="The few ideas every NeuralNet Pro page builds on: brain, agent, inputs and outputs, mode, learning types, rounds and model files.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;700&family=Poppins:wght@600;700&display=optional" rel="stylesheet">
+<link rel="stylesheet" href="../../../../assets/css/product.css">
+<script src="../../../../assets/js/docs-nav.js" defer></script>
+</head>
+<body>
+<header>
+  <div class="container">
+    <a class="logo" href="../../../../index.html" aria-label="GTION Game Studio"><img src="../../../../assets/logo/gtion-logo.png" alt="GTION Game Studio"></a>
+    <nav>
+      <a href="../../../../index.html#home">Home</a>
+      <a href="../../../../index.html#about">About</a>
+      <a class="active" href="../../../../index.html#products">Products</a>
+      <a href="../../../../index.html#news">News</a>
+      <a href="../../../../index.html#contact">Contact Us</a>
+    </nav>
+  </div>
+</header>
+<main>
+  <section>
+    <div class="container wide">
+      <div class="crumbs"><a href="../../../../index.html#products">Products</a> / <a href="../../../../products/neuralnet-pro/index.html">NeuralNet Pro</a> / <a href="../index.html">Documentation</a> / <a href="index.html">Getting Started</a> / Core Concepts</div>
+      <div class="docs">
+        <aside class="toc tree" aria-label="Documentation">
+          <b>Documentation</b>
+          <a class=" d0" href="../index.html">Overview</a><details class="grp" data-k="getting-started/index" open><summary><a class="anc d0" href="index.html">Getting Started</a></summary><a class=" d1" href="installation.html">Installation</a><a class=" d1" href="quick-start.html">Quick Start</a><a class="cur d1" href="core-concepts.html">Core Concepts</a><a class=" d1" href="glossary.html">Glossary</a></details><details class="grp" data-k="benchmark/index"><summary><a class=" d0" href="../benchmark/index.html">Benchmark</a></summary><a class=" d1" href="../benchmark/execution-modes.html">Execution Modes</a><a class=" d1" href="../benchmark/inference.html">Inference Speed</a><a class=" d1" href="../benchmark/training.html">Training Speed</a><a class=" d1" href="../benchmark/compare.html">Compare</a></details><details class="grp" data-k="components/index"><summary><a class=" d0" href="../components/index.html">Unity Components</a></summary><a class=" d1" href="../components/neural-brain.html">NeuralBrain</a><a class=" d1" href="../components/brain-as-function.html">Brain as a Function</a><a class=" d1" href="../components/neural-brain-component.html">NeuralBrainComponent</a><a class=" d1" href="../components/agent.html">Agent</a><a class=" d1" href="../components/agent-sl.html">AgentSL</a><a class=" d1" href="../components/agent-rl.html">AgentRL</a></details><details class="grp" data-k="neural-network/index"><summary><a class=" d0" href="../neural-network/index.html">Neural Network</a></summary><details class="grp" data-k="neural-network/learning/index"><summary><a class=" d1" href="../neural-network/learning/index.html">Learning</a></summary><details class="grp" data-k="neural-network/learning/supervised/index"><summary><a class=" d2" href="../neural-network/learning/supervised/index.html">Supervised Learning</a></summary><a class=" d3" href="../neural-network/learning/supervised/imitation-trainer.html">Imitation Trainer</a><a class=" d3" href="../neural-network/learning/supervised/datasets.html">Training from a Dataset</a><a class=" d3" href="../neural-network/learning/supervised/supervised-trainer.html">Supervised Trainer</a><a class=" d3" href="../neural-network/learning/supervised/dataset-round-trainer.html">Dataset Round Trainer</a></details><details class="grp" data-k="neural-network/learning/unsupervised/index"><summary><a class=" d2" href="../neural-network/learning/unsupervised/index.html">Unsupervised Learning</a></summary><a class=" d3" href="../neural-network/learning/unsupervised/autoencoder-trainer.html">Autoencoder Trainer</a></details><details class="grp" data-k="neural-network/learning/reinforcement/index"><summary><a class=" d2" href="../neural-network/learning/reinforcement/index.html">Reinforcement Learning</a></summary><a class=" d3" href="../neural-network/learning/reinforcement/policy-gradient.html">Policy Gradient Trainer</a><a class=" d3" href="../neural-network/learning/reinforcement/a2c.html">A2C Trainer</a><a class=" d3" href="../neural-network/learning/reinforcement/ppo.html">PPO Trainer</a><a class=" d3" href="../neural-network/learning/reinforcement/replay-buffer.html">Replay Buffer Trainer</a><a class=" d3" href="../neural-network/learning/reinforcement/experience-replay.html">Experience Replay Trainer</a><a class=" d3" href="../neural-network/learning/reinforcement/exploration.html">Exploration and Learning Settings</a><a class=" d3" href="../neural-network/learning/reinforcement/memory.html">Memory in Reinforcement Learning</a></details></details><details class="grp" data-k="neural-network/io/index"><summary><a class=" d1" href="../neural-network/io/index.html">Neural I/O</a></summary><a class=" d2" href="../neural-network/io/neural-input.html">Neural Input</a><a class=" d2" href="../neural-network/io/input-images.html">Image Input</a><a class=" d2" href="../neural-network/io/input-rays.html">Ray Sensor Input</a><a class=" d2" href="../neural-network/io/input-sensors.html">Sensor Inputs</a><a class=" d2" href="../neural-network/io/input-text-audio.html">Text and Audio Input</a><a class=" d2" href="../neural-network/io/hidden-layer.html">Hidden Layer</a><a class=" d2" href="../neural-network/io/neural-output.html">Neural Output</a></details><details class="grp" data-k="neural-network/layers/index"><summary><a class=" d1" href="../neural-network/layers/index.html">Neural Layer</a></summary><a class=" d2" href="../neural-network/layers/hidden-layers.html">Hidden Layers</a><a class=" d2" href="../neural-network/layers/sequence-layers.html">Sequence and Memory Layers</a><a class=" d2" href="../neural-network/layers/attention-layers.html">Attention Layers</a><a class=" d2" href="../neural-network/layers/custom-layer.html">Creating a Custom Layer</a><a class=" d2" href="../neural-network/layers/activation-functions.html">Activation Functions</a></details></details><details class="grp" data-k="training/index"><summary><a class=" d0" href="../training/index.html">Training</a></summary><a class=" d1" href="../training/execution.html">Training Execution Mode</a><a class=" d1" href="../training/self-training.html">Self-Training</a><a class=" d1" href="../training/low-level.html">Low-Level Training</a><a class=" d1" href="../training/models.html">Model Files</a><a class=" d1" href="../training/training-monitor.html">Training Monitor</a></details><details class="grp" data-k="advanced-inference/index"><summary><a class=" d0" href="../advanced-inference/index.html">Advanced Inference</a></summary><a class=" d1" href="../advanced-inference/inference-engine.html">Unity Inference Engine</a><a class=" d1" href="../advanced-inference/onnx-models.html">ONNX Models</a><a class=" d1" href="../advanced-inference/hugging-face.html">Hugging Face</a><a class=" d1" href="../advanced-inference/built-in-models.html">Built-in Models</a><a class=" d1" href="../advanced-inference/speech.html">Speech</a></details><details class="grp" data-k="neural-texture/index"><summary><a class=" d0" href="../neural-texture/index.html">Neural Texture Compression <span class="badge">Experimental</span></a></summary><a class=" d1" href="../neural-texture/bake.html">Baking a Neural Texture</a><a class=" d1" href="../neural-texture/rendering.html">Showing a Neural Texture</a></details><a class=" d0" href="../common-problems/index.html">Common Problems</a><details class="grp" data-k="samples/index"><summary><a class=" d0" href="../samples/index.html">Samples</a></summary><a class=" d1" href="../samples/logic-operation.html">Logic Operation</a><a class=" d1" href="../samples/diabetes.html">Diabetes Prediction</a><a class=" d1" href="../samples/autoencoder.html">Autoencoder</a><a class=" d1" href="../samples/path-finding.html">Path Finding</a><a class=" d1" href="../samples/balancing.html">Balancing</a><a class=" d1" href="../samples/ping-pong.html">Ping Pong</a><a class=" d1" href="../samples/shape-recognition.html">Shape Recognition</a><a class=" d1" href="../samples/number-recognition.html">Number Recognition</a><a class=" d1" href="../samples/image-autoencoder.html">Image Autoencoder</a><a class=" d1" href="../samples/racing-2d.html">Racing 2D</a><a class=" d1" href="../samples/attention.html">Attention</a><a class=" d1" href="../samples/custom-layer.html">Custom Layer</a><a class=" d1" href="../samples/speech-similarity.html">Speech Similarity</a><a class=" d1" href="../samples/whisper-speech.html">Whisper Speech</a><a class=" d1" href="../samples/neural-texture.html">Neural Texture <span class="badge">Experimental</span></a></details><details class="grp" data-k="reference/index"><summary><a class=" d0" href="../reference/index.html">Reference</a></summary><a class=" d1" href="../reference/api.html">API Cheat Sheet</a><a class=" d1" href="../reference/assemblies.html">Assemblies</a><a class=" d1" href="../reference/faq.html">FAQ</a><a class=" d1" href="../reference/changelog.html">Changelog</a></details>
+          <script>
+(function () {
+  var K = "neuralnet-docs-folds", saved = {};
+  try { saved = JSON.parse(sessionStorage.getItem(K) || "{}"); } catch (e) {}
+  var ds = document.querySelectorAll(".toc.tree details.grp");
+  ds.forEach(function (d) {
+    var k = d.getAttribute("data-k"), forced = d.querySelector("a.cur, a.anc");
+    if (!forced && k in saved) d.open = saved[k];
+    d.addEventListener("toggle", function () {
+      saved[k] = d.open;
+      try { sessionStorage.setItem(K, JSON.stringify(saved)); } catch (e) {}
+    });
+  });
+})();
+</script>
+        </aside>
+        <article class="doc-body">
+<h1>Core Concepts</h1>
+<p class="lead muted">The few ideas every NeuralNet Pro page builds on: brain, agent, inputs and outputs, mode, learning types, rounds and model files.</p>
+<p>Each section below says what a thing is and where you meet it in the Inspector or in code. The linked pages go into detail. For single words, see the <a href="glossary.html"><u>Glossary</u></a>.</p>
+
+<h2 id="brain">Brain</h2>
+<p>A <a href="glossary.html#brain"><u>brain</u></a> is a <a href="glossary.html#neural-network"><u>neural network</u></a> together with everything around it: the layout of its inputs and outputs, how it learns, where it runs and which saved model it starts from. In code it is the <code>NeuralBrain</code> class.</p>
+<p>Most of the time you use it through the <code>NeuralBrainComponent</code> (<code>Add Component &rsaquo; NeuralNet Pro &rsaquo; NeuralBrain</code>). The component keeps the settings in the scene, builds the brain in <code>Start</code> and frees it when destroyed. Its Inspector has these sections:</p>
+<ul>
+  <li><b>SETUP</b>: the <b>Mode</b>, the <b>Execution Mode</b> (where the network runs), the <b>Model</b> to start from, and the <b>Learning Type</b> and <b>Trainer</b>.</li>
+  <li><b>NETWORK</b>: <b>Neural Input</b>, <b>Neural Hidden Layers</b>, <b>Neural Output</b> and <b>Activation</b>. This is the shape of the network.</li>
+  <li><b>ARCHITECTURE</b>: a read-only view of the network, layer by layer.</li>
+  <li><b>TRAINING</b>: on or off (the checkbox in the header), the <b>Low-Level Learning</b> method and its <a href="glossary.html#optimizer"><u>optimizer</u></a>, the <b>General Settings</b> (Batch Size, Epochs, Max Rounds and more), progress and saving.</li>
+  <li>A section named after the trainer (for example <b>IMITATION TRAINER</b>) with that trainer's own settings.</li>
+</ul>
+<img src="img/core-concepts-brain-sections.png" alt="NeuralBrainComponent Inspector with all sections folded: the SETUP, NETWORK, ARCHITECTURE, TRAINING and IMITATION TRAINER headers and their tags" style="cursor:zoom-in;display:block;width:100%;max-width:480px;height:auto;border-radius:4px;margin:10px 0 0">
+<p>A brain has no update loop of its own. It does something only when an agent runs it, or when your code calls it. You can also make a brain in code without a component: <code>new NeuralBrain(setup, network, training)</code>, then <code>Initialize()</code>, and <code>Dispose()</code> when done. See <a href="../components/neural-brain.html"><u>NeuralBrain</u></a> and <a href="../components/neural-brain-component.html"><u>NeuralBrainComponent</u></a>.</p>
+
+<h2 id="agent">Agent</h2>
+<p>An <a href="glossary.html#agent"><u>agent</u></a> is a script on a GameObject that uses a brain in the game. On every run it:</p>
+<ol>
+  <li>gives the brain what it observes (<code>OnInput</code>),</li>
+  <li>lets the brain run the network,</li>
+  <li>acts on the answer (<code>OnOutput</code>).</li>
+</ol>
+<p>Pick the base class by how the brain learns:</p>
+<table>
+  <tr><th>Base class</th><th>Adds</th><th>Use it for</th></tr>
+  <tr><td><code>Agent</code></td><td>Nothing: observe and act.</td><td>Running a brain without teaching it from this agent.</td></tr>
+  <tr><td><code>AgentSL</code></td><td><code>OnExpectedOutput</code>: the right answer for what was observed.</td><td><a href="glossary.html#supervised-learning"><u>Supervised learning</u></a>.</td></tr>
+  <tr><td><code>AgentRL</code></td><td><a href="glossary.html#reward"><u>Rewards</u></a> (<code>AddRewards</code>) and <a href="glossary.html#episode"><u>episodes</u></a> (<code>EndEpisode</code>).</td><td><a href="glossary.html#reinforcement-learning"><u>Reinforcement learning</u></a>.</td></tr>
+</table>
+<p>In the Inspector an agent has a <b>Brain Component</b> field (the brain it uses) and an <b>Interval</b>: when it runs by itself (<code>Update</code>, <code>Fixed Update</code>, <code>Late Update</code>, or every <b>Fixed Time</b> seconds), or <code>Manual</code> when your code calls <code>Run</code>. The default is <code>Fixed Update</code>.</p>
+<p>Many agents can share one brain, for example 40 cars that all learn to drive. The agents of a brain that are due in the same update are answered together in one batched run of the network. If a big crowd makes frames slow, <b>Max Agents Per Frame</b> in SETUP (0 = no limit) lets only that many decide per update and the rest take turns. See <a href="../components/agent.html"><u>Agent</u></a>.</p>
+
+<h2 id="inputs-and-outputs">Inputs and outputs</h2>
+<p>A network only sees numbers. Input and output <b>entries</b> let you describe them with types and names instead of counting numbers by hand. You add them in the NETWORK section with <b>+ Add Input</b> and <b>+ Add Output</b>.</p>
+<ul>
+  <li><b>Input entries</b>: values (Float, Int, Boolean, One-Hot, Vector3...), transforms and physics, sensors (Raycast, Target, Nearby, Grid), image, text and audio. Each has a <b>Name</b> you use in code (<code>input.SetBool("A", true)</code>) and a <b>Normalize</b> setting that maps raw values into the range 0 to 1 the network works best with (see <a href="glossary.html#normalization"><u>normalization</u></a>). The network's input size is the sum of all entries.</li>
+  <li><b>Output entries</b>: continuous numbers (Float, Vector2, Vector3, Float Array) or choices among options (Enum, Boolean). You read them by name: <code>output.GetBool("Answer")</code>, <code>output.GetVector3("Direction")</code>.</li>
+</ul>
+<p>You can use the plain <code>NeuralInput</code> and <code>NeuralOutput</code> classes, or derive your own to give the values properties and look up each entry once. See <a href="../neural-network/io/neural-input.html"><u>Neural Input</u></a> and <a href="../neural-network/io/neural-output.html"><u>Neural Output</u></a>.</p>
+
+<h2 id="mode">Mode: Generic or Advanced Inference</h2>
+<p>The <b>Mode</b> in SETUP says what the brain is for:</p>
+<table>
+  <tr><th>Mode</th><th>What it runs</th><th>Trains?</th></tr>
+  <tr><td><b>Generic</b> (default)</td><td>A network you set up in the Inspector (an <a href="glossary.html#mlp"><u>MLP</u></a> or a <a href="glossary.html#layer-stack"><u>Layer Stack</u></a>), or a <code>.gnn3</code> it saved before. Used by agents or called like a function.</td><td>Yes</td></tr>
+  <tr><td><b>Advanced Inference</b></td><td>A model made elsewhere, an <code>.onnx</code> file in the <b>Model</b> field, called like a function. Needs the <a href="installation.html#inference-engine"><u>Unity Inference Engine</u></a>.</td><td>No</td></tr>
+</table>
+<p>Both modes use the same calls: <code>brain.Input()</code>, <code>brain.Run</code> and <code>brain.RunAsync</code>. Use Generic when you can (an <code>.onnx</code> made only of layers NeuralNet Pro understands can be converted, see <a href="#model-files"><u>Model files</u></a>), because only Generic can train. See <a href="../advanced-inference/index.html"><u>Advanced Inference</u></a>.</p>
+
+<h2 id="execution-mode">Execution Mode</h2>
+<p>The <b>Execution Mode</b> in SETUP says where the network runs: <code>Main Thread</code>, <code>Parallel Thread</code>, <code>Job Burst</code> (the default), <code>Compute Shader</code> (the GPU), or the two Inference Engine modes. Training has its own <b>Execution Mode</b> under TRAINING &rsaquo; General Settings (<code>Automatic</code> by default). See <a href="../benchmark/execution-modes.html"><u>Execution Modes</u></a> and <a href="../training/execution.html"><u>Training Execution Mode</u></a>.</p>
+
+<h2 id="learning-types">The three learning types</h2>
+<p>The <b>Learning Type</b> says what kind of data the brain learns from. The <b>Trainer</b> (both in SETUP) handles that data: where it comes from, how it is collected and when it is fed to the network.</p>
+<table>
+  <tr><th>Learning Type</th><th>Learns from</th><th>Trainers</th></tr>
+  <tr><td><a href="glossary.html#supervised-learning"><u>Supervised</u></a></td><td>Examples that come with the right answer.</td><td>Imitation Trainer</td></tr>
+  <tr><td><a href="glossary.html#unsupervised-learning"><u>Unsupervised</u></a></td><td>Data with no answer: it finds the structure in it.</td><td>Autoencoder Trainer</td></tr>
+  <tr><td><a href="glossary.html#reinforcement-learning"><u>Reinforcement</u></a></td><td>Trying actions and getting rewards.</td><td>Policy Gradient (REINFORCE), Advantage Actor-Critic (A2C), Proximal Policy Optimization (PPO), Experience Replay, Replay Buffer</td></tr>
+</table>
+<p>A separate choice, <b>Low-Level Learning</b> in the TRAINING section, says how one example changes the <a href="glossary.html#weight"><u>weights</u></a>. The default is <code>Backpropagation</code>; you rarely need to change it. In short: the trainer decides which examples the network sees and when; the Low-Level Learning method decides how each example changes the weights. See <a href="../neural-network/learning/index.html"><u>Learning</u></a> and <a href="../training/low-level.html"><u>Low-Level Training</u></a>.</p>
+
+<h2 id="rounds">Rounds, epochs and batch steps</h2>
+<p>Training is counted at three sizes. From biggest to smallest:</p>
+<ul>
+  <li>A <a href="glossary.html#round"><u>round</u></a> is one cycle of the trainer: collect data, build a <a href="glossary.html#dataset"><u>dataset</u></a> from it, and train on that dataset. The trainer's <b>Round Interval</b> says how much new data starts a round (samples, episodes, steps or experiences, depending on the trainer). A <code>TrainDataset</code> call of your own also counts as one round.</li>
+  <li>An <a href="glossary.html#epoch"><u>epoch</u></a> is one pass over the whole dataset of a round. <b>Epochs</b> (default 4) is how many passes each round makes.</li>
+  <li>A <a href="glossary.html#batch-steps"><u>batch step</u></a> is one change of the weights. The network looks at <b>Batch Size</b> samples (default 32), then changes its weights once.</li>
+</ul>
+<p>An example: a round's dataset holds 320 samples, Batch Size is 32 and Epochs is 4. Each epoch makes 320 / 32 = 10 batch steps, so the round makes 40 batch steps.</p>
+<p>Rounds drive the rest of the training settings: training stops when a round ends and <b>Max Rounds</b> (default 1000, negative = never) is reached, and the brain saves a model every <b>Save Every</b> rounds (default 100). The work of a round is spread over frames so the game keeps running: each frame trains for at most <b>Frame Budget (ms)</b> (default 2, 0 = no limit). See <a href="../training/index.html"><u>Training</u></a>.</p>
+
+<h2 id="model-files">Model files</h2>
+<p>A trained network is saved as a file you can load later, ship with your game or train further.</p>
+<table>
+  <tr><th>File</th><th>What it holds</th><th>Used by</th></tr>
+  <tr><td><code>.gnn3</code></td><td>An ONNX network plus the game setup around it: the input layout, the outputs and the input normalization.</td><td>Generic mode. This is what a brain saves.</td></tr>
+  <tr><td><code>.onnx</code></td><td>The standard <a href="glossary.html#onnx"><u>ONNX</u></a> file used by many machine learning tools.</td><td>Advanced Inference mode.</td></tr>
+</table>
+<p>Drag either one into the <b>Model</b> field in SETUP. When the file suits the other mode better, a dialog offers to switch. An <code>.onnx</code> made only of layers NeuralNet Pro understands can also be converted to a <code>.gnn3</code>, so it can be trained in Generic mode. Older <code>.gnn</code> and <code>.gnn2</code> files are no longer read. See <a href="../training/models.html"><u>Model Files</u></a>.</p>
+          <div class="pager"><a href="quick-start.html"><small>Previous</small>Quick Start</a><a class="next" href="glossary.html"><small>Next</small>Glossary</a></div>
+        </article>
+      </div>
+    </div>
+  </section>
+</main>
+<footer>
+  <div class="container">
+    <span>&copy; 2026 Gtion Production</span>
+    <span><a href="https://discord.gg/cDRUHZj9ks">Discord</a> &nbsp;&middot;&nbsp; <a href="#">Privacy Policy</a> &nbsp;&middot;&nbsp; <a href="#">Terms</a></span>
+  </div>
+</footer>
+<script src="../../../../assets/js/mobile-nav.js"></script>
+</body>
+</html>

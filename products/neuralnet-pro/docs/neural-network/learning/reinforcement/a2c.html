@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A2C Trainer &ndash; NeuralNet Pro Documentation</title>
+<link rel="icon" type="image/png" href="../../../../../../assets/logo/favicon.png">
+<meta name="description" content="Policy Gradient with a critic: a second network predicts how good each situation is, and every step is judged by how much better or worse it turned out than expected.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;700&family=Poppins:wght@600;700&display=optional" rel="stylesheet">
+<link rel="stylesheet" href="../../../../../../assets/css/product.css">
+<script src="../../../../../../assets/js/docs-nav.js" defer></script>
+</head>
+<body>
+<header>
+  <div class="container">
+    <a class="logo" href="../../../../../../index.html" aria-label="GTION Game Studio"><img src="../../../../../../assets/logo/gtion-logo.png" alt="GTION Game Studio"></a>
+    <nav>
+      <a href="../../../../../../index.html#home">Home</a>
+      <a href="../../../../../../index.html#about">About</a>
+      <a class="active" href="../../../../../../index.html#products">Products</a>
+      <a href="../../../../../../index.html#news">News</a>
+      <a href="../../../../../../index.html#contact">Contact Us</a>
+    </nav>
+  </div>
+</header>
+<main>
+  <section>
+    <div class="container wide">
+      <div class="crumbs"><a href="../../../../../../index.html#products">Products</a> / <a href="../../../../../../products/neuralnet-pro/index.html">NeuralNet Pro</a> / <a href="../../../index.html">Documentation</a> / <a href="../../index.html">Neural Network</a> / <a href="../index.html">Learning</a> / <a href="index.html">Reinforcement Learning</a> / A2C Trainer</div>
+      <div class="docs">
+        <aside class="toc tree" aria-label="Documentation">
+          <b>Documentation</b>
+          <a class=" d0" href="../../../index.html">Overview</a><details class="grp" data-k="getting-started/index"><summary><a class=" d0" href="../../../getting-started/index.html">Getting Started</a></summary><a class=" d1" href="../../../getting-started/installation.html">Installation</a><a class=" d1" href="../../../getting-started/quick-start.html">Quick Start</a><a class=" d1" href="../../../getting-started/core-concepts.html">Core Concepts</a><a class=" d1" href="../../../getting-started/glossary.html">Glossary</a></details><details class="grp" data-k="benchmark/index"><summary><a class=" d0" href="../../../benchmark/index.html">Benchmark</a></summary><a class=" d1" href="../../../benchmark/execution-modes.html">Execution Modes</a><a class=" d1" href="../../../benchmark/inference.html">Inference Speed</a><a class=" d1" href="../../../benchmark/training.html">Training Speed</a><a class=" d1" href="../../../benchmark/compare.html">Compare</a></details><details class="grp" data-k="components/index"><summary><a class=" d0" href="../../../components/index.html">Unity Components</a></summary><a class=" d1" href="../../../components/neural-brain.html">NeuralBrain</a><a class=" d1" href="../../../components/brain-as-function.html">Brain as a Function</a><a class=" d1" href="../../../components/neural-brain-component.html">NeuralBrainComponent</a><a class=" d1" href="../../../components/agent.html">Agent</a><a class=" d1" href="../../../components/agent-sl.html">AgentSL</a><a class=" d1" href="../../../components/agent-rl.html">AgentRL</a></details><details class="grp" data-k="neural-network/index" open><summary><a class="anc d0" href="../../index.html">Neural Network</a></summary><details class="grp" data-k="neural-network/learning/index" open><summary><a class="anc d1" href="../index.html">Learning</a></summary><details class="grp" data-k="neural-network/learning/supervised/index"><summary><a class=" d2" href="../supervised/index.html">Supervised Learning</a></summary><a class=" d3" href="../supervised/imitation-trainer.html">Imitation Trainer</a><a class=" d3" href="../supervised/datasets.html">Training from a Dataset</a><a class=" d3" href="../supervised/supervised-trainer.html">Supervised Trainer</a><a class=" d3" href="../supervised/dataset-round-trainer.html">Dataset Round Trainer</a></details><details class="grp" data-k="neural-network/learning/unsupervised/index"><summary><a class=" d2" href="../unsupervised/index.html">Unsupervised Learning</a></summary><a class=" d3" href="../unsupervised/autoencoder-trainer.html">Autoencoder Trainer</a></details><details class="grp" data-k="neural-network/learning/reinforcement/index" open><summary><a class="anc d2" href="index.html">Reinforcement Learning</a></summary><a class=" d3" href="policy-gradient.html">Policy Gradient Trainer</a><a class="cur d3" href="a2c.html">A2C Trainer</a><a class=" d3" href="ppo.html">PPO Trainer</a><a class=" d3" href="replay-buffer.html">Replay Buffer Trainer</a><a class=" d3" href="experience-replay.html">Experience Replay Trainer</a><a class=" d3" href="exploration.html">Exploration and Learning Settings</a><a class=" d3" href="memory.html">Memory in Reinforcement Learning</a></details></details><details class="grp" data-k="neural-network/io/index"><summary><a class=" d1" href="../../io/index.html">Neural I/O</a></summary><a class=" d2" href="../../io/neural-input.html">Neural Input</a><a class=" d2" href="../../io/input-images.html">Image Input</a><a class=" d2" href="../../io/input-rays.html">Ray Sensor Input</a><a class=" d2" href="../../io/input-sensors.html">Sensor Inputs</a><a class=" d2" href="../../io/input-text-audio.html">Text and Audio Input</a><a class=" d2" href="../../io/hidden-layer.html">Hidden Layer</a><a class=" d2" href="../../io/neural-output.html">Neural Output</a></details><details class="grp" data-k="neural-network/layers/index"><summary><a class=" d1" href="../../layers/index.html">Neural Layer</a></summary><a class=" d2" href="../../layers/hidden-layers.html">Hidden Layers</a><a class=" d2" href="../../layers/sequence-layers.html">Sequence and Memory Layers</a><a class=" d2" href="../../layers/attention-layers.html">Attention Layers</a><a class=" d2" href="../../layers/custom-layer.html">Creating a Custom Layer</a><a class=" d2" href="../../layers/activation-functions.html">Activation Functions</a></details></details><details class="grp" data-k="training/index"><summary><a class=" d0" href="../../../training/index.html">Training</a></summary><a class=" d1" href="../../../training/execution.html">Training Execution Mode</a><a class=" d1" href="../../../training/self-training.html">Self-Training</a><a class=" d1" href="../../../training/low-level.html">Low-Level Training</a><a class=" d1" href="../../../training/models.html">Model Files</a><a class=" d1" href="../../../training/training-monitor.html">Training Monitor</a></details><details class="grp" data-k="advanced-inference/index"><summary><a class=" d0" href="../../../advanced-inference/index.html">Advanced Inference</a></summary><a class=" d1" href="../../../advanced-inference/inference-engine.html">Unity Inference Engine</a><a class=" d1" href="../../../advanced-inference/onnx-models.html">ONNX Models</a><a class=" d1" href="../../../advanced-inference/hugging-face.html">Hugging Face</a><a class=" d1" href="../../../advanced-inference/built-in-models.html">Built-in Models</a><a class=" d1" href="../../../advanced-inference/speech.html">Speech</a></details><details class="grp" data-k="neural-texture/index"><summary><a class=" d0" href="../../../neural-texture/index.html">Neural Texture Compression <span class="badge">Experimental</span></a></summary><a class=" d1" href="../../../neural-texture/bake.html">Baking a Neural Texture</a><a class=" d1" href="../../../neural-texture/rendering.html">Showing a Neural Texture</a></details><a class=" d0" href="../../../common-problems/index.html">Common Problems</a><details class="grp" data-k="samples/index"><summary><a class=" d0" href="../../../samples/index.html">Samples</a></summary><a class=" d1" href="../../../samples/logic-operation.html">Logic Operation</a><a class=" d1" href="../../../samples/diabetes.html">Diabetes Prediction</a><a class=" d1" href="../../../samples/autoencoder.html">Autoencoder</a><a class=" d1" href="../../../samples/path-finding.html">Path Finding</a><a class=" d1" href="../../../samples/balancing.html">Balancing</a><a class=" d1" href="../../../samples/ping-pong.html">Ping Pong</a><a class=" d1" href="../../../samples/shape-recognition.html">Shape Recognition</a><a class=" d1" href="../../../samples/number-recognition.html">Number Recognition</a><a class=" d1" href="../../../samples/image-autoencoder.html">Image Autoencoder</a><a class=" d1" href="../../../samples/racing-2d.html">Racing 2D</a><a class=" d1" href="../../../samples/attention.html">Attention</a><a class=" d1" href="../../../samples/custom-layer.html">Custom Layer</a><a class=" d1" href="../../../samples/speech-similarity.html">Speech Similarity</a><a class=" d1" href="../../../samples/whisper-speech.html">Whisper Speech</a><a class=" d1" href="../../../samples/neural-texture.html">Neural Texture <span class="badge">Experimental</span></a></details><details class="grp" data-k="reference/index"><summary><a class=" d0" href="../../../reference/index.html">Reference</a></summary><a class=" d1" href="../../../reference/api.html">API Cheat Sheet</a><a class=" d1" href="../../../reference/assemblies.html">Assemblies</a><a class=" d1" href="../../../reference/faq.html">FAQ</a><a class=" d1" href="../../../reference/changelog.html">Changelog</a></details>
+          <script>
+(function () {
+  var K = "neuralnet-docs-folds", saved = {};
+  try { saved = JSON.parse(sessionStorage.getItem(K) || "{}"); } catch (e) {}
+  var ds = document.querySelectorAll(".toc.tree details.grp");
+  ds.forEach(function (d) {
+    var k = d.getAttribute("data-k"), forced = d.querySelector("a.cur, a.anc");
+    if (!forced && k in saved) d.open = saved[k];
+    d.addEventListener("toggle", function () {
+      saved[k] = d.open;
+      try { sessionStorage.setItem(K, JSON.stringify(saved)); } catch (e) {}
+    });
+  });
+})();
+</script>
+        </aside>
+        <article class="doc-body">
+<h1>A2C Trainer</h1>
+<p class="lead muted">Policy Gradient with a critic: a second network predicts how good each situation is, and every step is judged by how much better or worse it turned out than expected.</p>
+<p>In the <b>Trainer</b> dropdown this trainer is called <b>Advantage Actor-Critic (A2C)</b>. It learns like the <a href="policy-gradient.html"><u>Policy Gradient Trainer</u></a>, but it judges each step more fairly, so it usually needs fewer episodes.</p>
+
+<h2 id="what-it-does">What it does</h2>
+<p>A2C uses two networks:</p>
+<ul>
+  <li>The <b>actor</b> is your brain's network. It is the <a href="../../../getting-started/glossary.html#policy"><u>policy</u></a>: it answers how likely each action is, and the agents act with it, exactly as with Policy Gradient.</li>
+  <li>The <b>critic</b> is a second small network the trainer makes for you. It learns to predict the <a href="../../../getting-started/glossary.html#value"><u>value</u></a> of a state: how much reward the agent can still expect from there.</li>
+</ul>
+<p>When a round starts, every step gets an <a href="../../../getting-started/glossary.html#advantage"><u>advantage</u></a>: the reward the step got, plus what the critic expects from the next state, minus what it expected from this one. A positive advantage means "better than expected", a negative one "worse than expected". <b>Gae Lambda</b> (default 0.95) blends in the later steps of the episode as well, so a step is not judged by its next state alone. The actions of better-than-expected steps become more likely, the others less likely (bad steps count less: see <a href="exploration.html#ignorance-rate"><u>Ignorance rate</u></a>). The critic is then trained to predict better next time.</p>
+<p>A big reward earned from an easy position counts for little, and a small one from a hard position counts for a lot. That removes most of the luck from the feedback. Like Policy Gradient, A2C uses every episode once and then throws it away.</p>
+<p>When the time limit (<b>Max Episode Length</b>) cuts an episode, the critic's guess for the last state stands in for the rewards that would have followed, so a cut run is not treated as a failure.</p>
+
+<h2 id="analogy">Analogy</h2>
+<p>Imagine throwing darts blindfolded with a coach beside you. After every throw, the coach, who has watched many throws from every position, tells you whether it was better or worse than he expected from that position. A great throw from an easy position earns little praise; an average one from a very hard position earns a lot. Luck is taken out of the feedback, so you improve after far fewer games. The coach is the critic, and he gets better at predicting as he watches.</p>
+
+<h2 id="when">When to use it</h2>
+<ul>
+  <li><b>Use it</b> when situations differ a lot (positions, speeds, angles) and rewards are spread over long episodes: balancing, movement, driving, a guard that patrols and chases.</li>
+  <li><b>Do not use it</b> for tiny tasks such as the logic gates, where plain Policy Gradient is as good, or when episodes are slow to play (each one is used once: try <a href="replay-buffer.html"><u>Replay Buffer</u></a>).</li>
+  <li>If A2C learns but stays unsteady, <a href="ppo.html"><u>PPO</u></a> uses the same critic and goes through every batch several times, safely.</li>
+</ul>
+
+<h2 id="settings">Settings</h2>
+<p><b>Rounds</b>, <b>Rewards</b>, <b>Exploration</b> and <b>Evaluation</b>: as for <a href="policy-gradient.html#settings"><u>Policy Gradient</u></a> (same defaults). A2C has no <b>Baseline</b> to choose, because the critic is always the baseline. Its <b>Judging Actions</b> group holds:</p>
+<img src="img/a2c-settings.png" alt="ADVANTAGE ACTOR-CRITIC (A2C) trainer section with the Judging Actions group expanded (Value Network Size, Gae Lambda) and the other groups folded with their summaries" style="cursor:zoom-in;display:block;width:100%;max-width:520px;height:auto;border-radius:4px;margin:10px 0 0">
+<table>
+  <tr><th>Setting</th><th>Default</th><th>What it does</th><th>Raise / lower</th></tr>
+  <tr><td><b>Value Network Size</b></td><td>16</td><td>Nodes of the hidden layer of the critic.</td><td>Raise it when there are many different situations to tell apart (the Racing sample's PPO brain uses 64).</td></tr>
+  <tr><td><b>Gae Lambda</b></td><td>0.95</td><td>Generalized advantage estimation: how far a step looks ahead when it is judged. 0 = only the next step, judged with the critic's guess. 1 = the whole rest of the episode (what really happened).</td><td>Low: trust the critic's guess. High: trust what really happened. 0.9 to 0.97 is the usual range.</td></tr>
+</table>
+<p>How much bad steps count is set by the <a href="exploration.html#ignorance-rate"><u>Ignorance Rate</u></a>.</p>
+
+<h2 id="tips">Tips</h2>
+<ul>
+  <li>Keep the brain's <b>Epochs</b> at 1 to 4 and the <b>Learning Rate</b> low (see <a href="exploration.html#trainer-config"><u>Learning settings</u></a>).</li>
+  <li>The critic needs a few rounds to learn before its judgments help. Early rounds are noisier than later ones.</li>
+  <li>The <a href="../../../training/training-monitor.html"><u>Training Monitor</u></a> charts <b>Value Loss</b> (how wrong the critic's predictions are) and <b>Value Estimate</b> (what it expects on average). A Value Loss that keeps rising means the critic cannot follow: raise <b>Value Network Size</b> or check the reward sizes.</li>
+</ul>
+
+<h2 id="samples">Samples</h2>
+<p>No sample scene is set to A2C. The <a href="../../../samples/balancing.html"><u>Balancing</u></a> sample is a good place to try it: switch one of its brains to A2C and compare with Policy Gradient and PPO.</p>
+
+<h2 id="related">Related pages</h2>
+<ul>
+  <li><a href="policy-gradient.html"><u>Policy Gradient Trainer</u></a>: the same without a critic.</li>
+  <li><a href="ppo.html"><u>PPO Trainer</u></a>: A2C with several safe passes per batch.</li>
+  <li><a href="exploration.html"><u>Exploration and Learning Settings</u></a>.</li>
+</ul>
+          <div class="pager"><a href="policy-gradient.html"><small>Previous</small>Policy Gradient Trainer</a><a class="next" href="ppo.html"><small>Next</small>PPO Trainer</a></div>
+        </article>
+      </div>
+    </div>
+  </section>
+</main>
+<footer>
+  <div class="container">
+    <span>&copy; 2026 Gtion Production</span>
+    <span><a href="https://discord.gg/cDRUHZj9ks">Discord</a> &nbsp;&middot;&nbsp; <a href="#">Privacy Policy</a> &nbsp;&middot;&nbsp; <a href="#">Terms</a></span>
+  </div>
+</footer>
+<script src="../../../../../../assets/js/mobile-nav.js"></script>
+</body>
+</html>

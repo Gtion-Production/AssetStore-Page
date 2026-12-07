@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Neural Input &ndash; NeuralNet Pro Documentation</title>
+<link rel="icon" type="image/png" href="../../../../../assets/logo/favicon.png">
+<meta name="description" content="The typed inputs of a brain: what the network sees and how your code gives it.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;700&family=Poppins:wght@600;700&display=optional" rel="stylesheet">
+<link rel="stylesheet" href="../../../../../assets/css/product.css">
+<script src="../../../../../assets/js/docs-nav.js" defer></script>
+</head>
+<body>
+<header>
+  <div class="container">
+    <a class="logo" href="../../../../../index.html" aria-label="GTION Game Studio"><img src="../../../../../assets/logo/gtion-logo.png" alt="GTION Game Studio"></a>
+    <nav>
+      <a href="../../../../../index.html#home">Home</a>
+      <a href="../../../../../index.html#about">About</a>
+      <a class="active" href="../../../../../index.html#products">Products</a>
+      <a href="../../../../../index.html#news">News</a>
+      <a href="../../../../../index.html#contact">Contact Us</a>
+    </nav>
+  </div>
+</header>
+<main>
+  <section>
+    <div class="container wide">
+      <div class="crumbs"><a href="../../../../../index.html#products">Products</a> / <a href="../../../../../products/neuralnet-pro/index.html">NeuralNet Pro</a> / <a href="../../index.html">Documentation</a> / <a href="../index.html">Neural Network</a> / <a href="index.html">Neural I/O</a> / Neural Input</div>
+      <div class="docs">
+        <aside class="toc tree" aria-label="Documentation">
+          <b>Documentation</b>
+          <a class=" d0" href="../../index.html">Overview</a><details class="grp" data-k="getting-started/index"><summary><a class=" d0" href="../../getting-started/index.html">Getting Started</a></summary><a class=" d1" href="../../getting-started/installation.html">Installation</a><a class=" d1" href="../../getting-started/quick-start.html">Quick Start</a><a class=" d1" href="../../getting-started/core-concepts.html">Core Concepts</a><a class=" d1" href="../../getting-started/glossary.html">Glossary</a></details><details class="grp" data-k="benchmark/index"><summary><a class=" d0" href="../../benchmark/index.html">Benchmark</a></summary><a class=" d1" href="../../benchmark/execution-modes.html">Execution Modes</a><a class=" d1" href="../../benchmark/inference.html">Inference Speed</a><a class=" d1" href="../../benchmark/training.html">Training Speed</a><a class=" d1" href="../../benchmark/compare.html">Compare</a></details><details class="grp" data-k="components/index"><summary><a class=" d0" href="../../components/index.html">Unity Components</a></summary><a class=" d1" href="../../components/neural-brain.html">NeuralBrain</a><a class=" d1" href="../../components/brain-as-function.html">Brain as a Function</a><a class=" d1" href="../../components/neural-brain-component.html">NeuralBrainComponent</a><a class=" d1" href="../../components/agent.html">Agent</a><a class=" d1" href="../../components/agent-sl.html">AgentSL</a><a class=" d1" href="../../components/agent-rl.html">AgentRL</a></details><details class="grp" data-k="neural-network/index" open><summary><a class="anc d0" href="../index.html">Neural Network</a></summary><details class="grp" data-k="neural-network/learning/index"><summary><a class=" d1" href="../learning/index.html">Learning</a></summary><details class="grp" data-k="neural-network/learning/supervised/index"><summary><a class=" d2" href="../learning/supervised/index.html">Supervised Learning</a></summary><a class=" d3" href="../learning/supervised/imitation-trainer.html">Imitation Trainer</a><a class=" d3" href="../learning/supervised/datasets.html">Training from a Dataset</a><a class=" d3" href="../learning/supervised/supervised-trainer.html">Supervised Trainer</a><a class=" d3" href="../learning/supervised/dataset-round-trainer.html">Dataset Round Trainer</a></details><details class="grp" data-k="neural-network/learning/unsupervised/index"><summary><a class=" d2" href="../learning/unsupervised/index.html">Unsupervised Learning</a></summary><a class=" d3" href="../learning/unsupervised/autoencoder-trainer.html">Autoencoder Trainer</a></details><details class="grp" data-k="neural-network/learning/reinforcement/index"><summary><a class=" d2" href="../learning/reinforcement/index.html">Reinforcement Learning</a></summary><a class=" d3" href="../learning/reinforcement/policy-gradient.html">Policy Gradient Trainer</a><a class=" d3" href="../learning/reinforcement/a2c.html">A2C Trainer</a><a class=" d3" href="../learning/reinforcement/ppo.html">PPO Trainer</a><a class=" d3" href="../learning/reinforcement/replay-buffer.html">Replay Buffer Trainer</a><a class=" d3" href="../learning/reinforcement/experience-replay.html">Experience Replay Trainer</a><a class=" d3" href="../learning/reinforcement/exploration.html">Exploration and Learning Settings</a><a class=" d3" href="../learning/reinforcement/memory.html">Memory in Reinforcement Learning</a></details></details><details class="grp" data-k="neural-network/io/index" open><summary><a class="anc d1" href="index.html">Neural I/O</a></summary><a class="cur d2" href="neural-input.html">Neural Input</a><a class=" d2" href="input-images.html">Image Input</a><a class=" d2" href="input-rays.html">Ray Sensor Input</a><a class=" d2" href="input-sensors.html">Sensor Inputs</a><a class=" d2" href="input-text-audio.html">Text and Audio Input</a><a class=" d2" href="hidden-layer.html">Hidden Layer</a><a class=" d2" href="neural-output.html">Neural Output</a></details><details class="grp" data-k="neural-network/layers/index"><summary><a class=" d1" href="../layers/index.html">Neural Layer</a></summary><a class=" d2" href="../layers/hidden-layers.html">Hidden Layers</a><a class=" d2" href="../layers/sequence-layers.html">Sequence and Memory Layers</a><a class=" d2" href="../layers/attention-layers.html">Attention Layers</a><a class=" d2" href="../layers/custom-layer.html">Creating a Custom Layer</a><a class=" d2" href="../layers/activation-functions.html">Activation Functions</a></details></details><details class="grp" data-k="training/index"><summary><a class=" d0" href="../../training/index.html">Training</a></summary><a class=" d1" href="../../training/execution.html">Training Execution Mode</a><a class=" d1" href="../../training/self-training.html">Self-Training</a><a class=" d1" href="../../training/low-level.html">Low-Level Training</a><a class=" d1" href="../../training/models.html">Model Files</a><a class=" d1" href="../../training/training-monitor.html">Training Monitor</a></details><details class="grp" data-k="advanced-inference/index"><summary><a class=" d0" href="../../advanced-inference/index.html">Advanced Inference</a></summary><a class=" d1" href="../../advanced-inference/inference-engine.html">Unity Inference Engine</a><a class=" d1" href="../../advanced-inference/onnx-models.html">ONNX Models</a><a class=" d1" href="../../advanced-inference/hugging-face.html">Hugging Face</a><a class=" d1" href="../../advanced-inference/built-in-models.html">Built-in Models</a><a class=" d1" href="../../advanced-inference/speech.html">Speech</a></details><details class="grp" data-k="neural-texture/index"><summary><a class=" d0" href="../../neural-texture/index.html">Neural Texture Compression <span class="badge">Experimental</span></a></summary><a class=" d1" href="../../neural-texture/bake.html">Baking a Neural Texture</a><a class=" d1" href="../../neural-texture/rendering.html">Showing a Neural Texture</a></details><a class=" d0" href="../../common-problems/index.html">Common Problems</a><details class="grp" data-k="samples/index"><summary><a class=" d0" href="../../samples/index.html">Samples</a></summary><a class=" d1" href="../../samples/logic-operation.html">Logic Operation</a><a class=" d1" href="../../samples/diabetes.html">Diabetes Prediction</a><a class=" d1" href="../../samples/autoencoder.html">Autoencoder</a><a class=" d1" href="../../samples/path-finding.html">Path Finding</a><a class=" d1" href="../../samples/balancing.html">Balancing</a><a class=" d1" href="../../samples/ping-pong.html">Ping Pong</a><a class=" d1" href="../../samples/shape-recognition.html">Shape Recognition</a><a class=" d1" href="../../samples/number-recognition.html">Number Recognition</a><a class=" d1" href="../../samples/image-autoencoder.html">Image Autoencoder</a><a class=" d1" href="../../samples/racing-2d.html">Racing 2D</a><a class=" d1" href="../../samples/attention.html">Attention</a><a class=" d1" href="../../samples/custom-layer.html">Custom Layer</a><a class=" d1" href="../../samples/speech-similarity.html">Speech Similarity</a><a class=" d1" href="../../samples/whisper-speech.html">Whisper Speech</a><a class=" d1" href="../../samples/neural-texture.html">Neural Texture <span class="badge">Experimental</span></a></details><details class="grp" data-k="reference/index"><summary><a class=" d0" href="../../reference/index.html">Reference</a></summary><a class=" d1" href="../../reference/api.html">API Cheat Sheet</a><a class=" d1" href="../../reference/assemblies.html">Assemblies</a><a class=" d1" href="../../reference/faq.html">FAQ</a><a class=" d1" href="../../reference/changelog.html">Changelog</a></details>
+          <script>
+(function () {
+  var K = "neuralnet-docs-folds", saved = {};
+  try { saved = JSON.parse(sessionStorage.getItem(K) || "{}"); } catch (e) {}
+  var ds = document.querySelectorAll(".toc.tree details.grp");
+  ds.forEach(function (d) {
+    var k = d.getAttribute("data-k"), forced = d.querySelector("a.cur, a.anc");
+    if (!forced && k in saved) d.open = saved[k];
+    d.addEventListener("toggle", function () {
+      saved[k] = d.open;
+      try { sessionStorage.setItem(K, JSON.stringify(saved)); } catch (e) {}
+    });
+  });
+})();
+</script>
+        </aside>
+        <article class="doc-body">
+<h1>Neural Input</h1>
+<p class="lead muted">The typed inputs of a brain: what the network sees and how your code gives it.</p>
+<p>A <a href="../../getting-started/glossary.html#neural-network"><u>neural network</u></a> reads a fixed list of numbers, its <a href="../../getting-started/glossary.html#input"><u>input</u></a>. <b>Neural Input</b> builds that list from <b>typed inputs</b>: each one is a game value with a name and a type (a float, a position, a ray sensor...), and it turns into one or more network numbers. The list of typed inputs <i>is</i> the input layout. The network input size is the sum of how many values each one uses, and the section header shows it (for example <b>7 values</b>).</p>
+<img src="img/neural-input-inspector.png" alt="Neural Input section of the Balancing brain: Stack Count and three input cards, the first (Ball, Position) unfolded to show Type settings and Normalize settings" style="cursor:zoom-in;display:block;width:100%;max-width:620px;height:auto;border-radius:4px;margin:10px 0 0">
+
+<h2 id="adding">Adding inputs</h2>
+<p>Press <b>+ Add Input</b> and pick a type from the menu (type in its search box to filter). Each input is a card with three columns:</p>
+<ul>
+  <li><b>Name:</b> what your code uses to give the value. Two inputs never share a name: a new one gets a free name such as <code>Vector2 2</code>. Renaming an input breaks code that uses the old name.</li>
+  <li><b>Type:</b> the type and how many network values it uses, for example <b>Position (Vector3) &middot; 3</b>. Press it to change the type.</li>
+  <li><b>Normalize:</b> how the raw values are brought into 0 to 1 (see <a href="#normalize"><u>Normalization</u></a>).</li>
+</ul>
+<p>Unfold a card with its arrow to see its <b>Type settings</b> (an array length, a ray count...) and its <b>Normalize settings</b>. The <b>&times;</b> button removes the input. A brain needs at least one input.</p>
+
+<h2 id="types">Input types</h2>
+<p>The simple types are below. The sensor, image, text and audio types have pages of their own.</p>
+<table>
+  <tr><th>Menu path</th><th>Values</th><th>Give it with</th></tr>
+  <tr><td><code>Primitive &rsaquo; Float</code></td><td>1</td><td><code>SetFloat(name, value)</code></td></tr>
+  <tr><td><code>Primitive &rsaquo; Int</code></td><td>1</td><td><code>SetInt(name, value)</code></td></tr>
+  <tr><td><code>Primitive &rsaquo; Boolean</code></td><td>1 (0 or 1)</td><td><code>SetBool(name, value)</code></td></tr>
+  <tr><td><code>Primitive &rsaquo; One-Hot (choice)</code></td><td><b>Options</b> (default 3): one per option, 1 for the chosen one</td><td><code>SetChoice(name, option)</code>, option counted from 0</td></tr>
+  <tr><td><code>Primitive &rsaquo; Float Array</code></td><td><b>Length</b> (default 4)</td><td><code>SetFloats(name, values)</code> with exactly that many values</td></tr>
+  <tr><td><code>Primitive &rsaquo; Vector2</code> / <code>Vector3</code></td><td>2 / 3</td><td><code>SetVector2</code> / <code>SetVector3</code></td></tr>
+  <tr><td><code>Primitive &rsaquo; Time Cycle</code></td><td>2 or 3</td><td><code>SetTime(name)</code>, see <a href="input-sensors.html#time-cycle"><u>Sensor Inputs</u></a></td></tr>
+  <tr><td><code>Transform &rsaquo; Position (Vector2)</code> / <code>(Vector3)</code></td><td>2 / 3</td><td><code>SetTransform(name, transform)</code> or <code>SetVector2</code> / <code>SetVector3</code></td></tr>
+  <tr><td><code>Transform &rsaquo; Scale (Vector3)</code></td><td>3</td><td><code>SetTransform</code> (world gives the lossy scale) or <code>SetVector3</code></td></tr>
+  <tr><td><code>Transform &rsaquo; Rotation (Quaternion)</code></td><td>4 (x, y, z, w)</td><td><code>SetTransform</code> or <code>SetQuaternion</code></td></tr>
+  <tr><td><code>Transform &rsaquo; Rotation (Angle, 2D)</code></td><td>2</td><td><code>SetTransform</code> (the angle around Z) or <code>SetFloat</code> with an angle in degrees</td></tr>
+  <tr><td><code>Physics &rsaquo; Velocity (Vector2)</code> / <code>(Vector3)</code></td><td>2 / 3</td><td><code>SetVector2</code> / <code>SetVector3</code></td></tr>
+  <tr><td><code>Physics &rsaquo; Body 3D</code> / <code>Body 2D</code></td><td>depends on the ticks</td><td><code>SetBody(name, rigidbody)</code>, see <a href="input-sensors.html#body"><u>Sensor Inputs</u></a></td></tr>
+  <tr><td><code>Sensors &rsaquo; ...</code></td><td>depends on the settings</td><td><a href="input-rays.html"><u>Ray Sensor Input</u></a>, <a href="input-sensors.html"><u>Sensor Inputs</u></a></td></tr>
+  <tr><td><code>Image &rsaquo; ...</code></td><td>depends on the settings</td><td><a href="input-images.html"><u>Image Input</u></a></td></tr>
+  <tr><td><code>Text &rsaquo; ...</code>, <code>Audio &rsaquo; ...</code></td><td>depends on the settings</td><td><a href="input-text-audio.html"><u>Text and Audio Input</u></a></td></tr>
+</table>
+<p>The <b>Transform</b> inputs have a <b>Space</b> setting. <b>World</b> reads the world value. <b>Local</b> reads it relative to the parent, so several copies of one training arena see the same numbers wherever they stand. <code>SetTransform</code> reads the right part of the transform for the input's type and Space.</p>
+<p><b>Rotation (Angle, 2D)</b> takes one angle and gives the network its sine and cosine. That way 359&deg; and 1&deg; are close to each other, which a plain angle is not.</p>
+<div class="note"><b>Give relative values, not absolute ones.</b> An agent at (0, 0) chasing an apple at (2, 0) learns well. Move the scene to (100, -50) and the apple is at (102, -50), numbers the network has never seen. Give the apple's position relative to the agent (or use a <a href="input-sensors.html#target"><u>Target</u></a> input) and it always sees (2, 0).</div>
+
+<h2 id="set">Giving the values from code</h2>
+<p>The agent gives every input its value in <code>OnInput</code>, by name. The order you set them in does not matter.</p>
+<pre><code>protected override void OnInput(NeuralInput input)
+{
+    input.SetVector3("Ball", ball.position);        // Vector3 input: 3 values
+    input.SetTransform("Box Rotation", box);        // Rotation (Quaternion) input, read from a Transform
+    input.SetFloats("Patient", values);             // Float Array input with values.Length numbers
+    input.SetChoice("Position", cell);              // One-Hot input: the chosen option
+    input.SetBool("Grounded", isGrounded);
+}</code></pre>
+<p>The setters are <code>SetFloat</code>, <code>SetInt</code>, <code>SetBool</code>, <code>SetVector2</code>, <code>SetVector3</code>, <code>SetQuaternion</code>, <code>SetFloats</code>, <code>SetChoice</code> and <code>SetTransform</code>, plus the special ones on the sensor, image, text and audio pages. A setter throws a clear error when the name is unknown or the value has the wrong size.</p>
+<p>An input keeps the last value you gave it. An input that never got a value is fed zeros, and the Console warns about it once.</p>
+
+<h3 id="typed-classes">Typed classes: no name lookups</h3>
+<p>A setter with a name looks the input up each call. To skip that, find the input once and keep its <code>InputRef</code>. The easy place is a class of your own derived from <code>NeuralInput</code>: the agent makes it for you when you derive from <code>Agent&lt;TInput, TOutput&gt;</code> (also <code>AgentSL&lt;TInput, TOutput&gt;</code> and <code>AgentRL&lt;TInput, TOutput&gt;</code>), and <code>OnBind</code> runs once it is ready. This is the Balancing sample's input class:</p>
+<pre><code>public class BalanceInput : NeuralInput
+{
+    InputRef ball, velocity, rotation;
+
+    protected override void OnBind()
+    {
+        ball = Input("Ball");
+        velocity = Input("Ball Velocity");
+        rotation = Input("Box Rotation");
+    }
+
+    public void Observe(Transform ballTransform, Vector3 ballVelocity, Transform boxTransform)
+    {
+        SetTransform(ball, ballTransform);
+        SetVector3(velocity, ballVelocity);
+        SetTransform(rotation, boxTransform);
+    }
+}</code></pre>
+<p>The output side works the same way with <code>NeuralOutput</code> and <code>OutputRef</code> (see <a href="neural-output.html#reading"><u>Neural Output</u></a>). The plain <code>Agent</code>, <code>AgentSL</code> and <code>AgentRL</code> use <code>NeuralInput</code> and <code>NeuralOutput</code> as they are. When you run a brain like a function, <code>brain.Input()</code> gives you an input to fill (see <a href="../../components/brain-as-function.html"><u>Brain as a Function</u></a>).</p>
+
+<h2 id="stack-count">Stack Count</h2>
+<p><b>Stack Count</b> (default 1) is how many of the latest observations the network sees at once. One position tells the network where a ball is. Three positions in a row also tell it where the ball is heading and how fast. With a Stack Count of 3 the network input is three times the values of one observation, and the info box under the field shows the total.</p>
+<p>Raise it when one snapshot hides movement (speed, direction). Leave it at 1 when the inputs already say everything, for example when you give a velocity. A brain with a memory layer (<a href="../layers/sequence-layers.html"><u>GRU</u></a>) usually needs no stacking.</p>
+
+<h2 id="normalize">Normalization</h2>
+<p>A network learns best when every input is in a similar small range. <a href="../../getting-started/glossary.html#normalization"><u>Normalization</u></a> maps each raw value into 0 to 1 for you, so you can give raw game values: a health of 0 to 100, a speed of 0 to 30 and a flag of 0 or 1 all reach the network on the same scale. Without it, the biggest numbers drown out the small ones and training is slow or unstable.</p>
+<p>The <b>Normalize</b> column picks the mode per input. A new input starts on <b>Auto</b>, which the column shows as the mode it resolves to: <b>None (as is)</b> for Boolean, One-Hot, rotations, sensors, text, audio and images, <b>Percentile</b> for everything else. Types whose values are already in range show the column greyed out.</p>
+<table>
+  <tr><th>Mode</th><th>Range used</th><th>Settings (default)</th><th>Use it when</th></tr>
+  <tr><td><b>Percentile</b></td><td>The recent values without the rarest ones on each side. A rare abnormal value (28 in a stream of 0 to 10) is clamped to 0 or 1 instead of stretching the range.</td><td><b>Outlier Fraction</b> (0.02 = the 2nd to 98th percentile), <b>Window</b> (512 recent values)</td><td>Most values are normal with occasional spikes. The usual choice.</td></tr>
+  <tr><td><b>Min Max</b></td><td>The smallest and largest value ever seen. One abnormal value stretches the range for good.</td><td>none</td><td>The data has hard limits and no outliers.</td></tr>
+  <tr><td><b>Mean Std</b></td><td>The average plus and minus a number of standard deviations (how spread out the values are). Values outside are clamped.</td><td><b>Deviations</b> (3), <b>Window</b> (512)</td><td>Bell-shaped data without big outliers.</td></tr>
+  <tr><td><b>Fixed range</b></td><td>The range you type. Nothing is learned; values outside are clamped.</td><td><b>Min</b> (0), <b>Max</b> (1)</td><td>You know the real limits, for example an angle of -180 to 180.</td></tr>
+  <tr><td><b>None (as is)</b></td><td>The value is passed through.</td><td>none</td><td>The value is already 0 to 1.</td></tr>
+</table>
+<p><b>Outlier Fraction</b> is the share of values ignored on each side. Keep it at about twice the share of abnormal values you expect (1% abnormal values: 0.02). Lower than that, the abnormal values themselves set the edges of the range, so the range jumps each time one enters or leaves the window. For its first 32 values Percentile behaves like Min Max, and it needs about <code>1 / Outlier Fraction</code> values before its range settles.</p>
+<ul>
+  <li><b>Saved with the model.</b> The learned ranges are saved in the model file and restored when it loads, so a trained brain sees the same mapping it was trained with.</li>
+  <li><b>Frozen when not training.</b> A brain that is not training and whose ranges came from a saved model stops learning them and clamps to 0 to 1.</li>
+  <li><b>Stacked frames</b> share the range of their input.</li>
+  <li><b>Category ids</b> that feed an <a href="../layers/sequence-layers.html#embedding"><u>Embedding</u></a> layer are never normalized, whatever the column says.</li>
+</ul>
+
+<h2 id="precision">Input precision</h2>
+<p><code>NeuralInput</code> can also round every network input to a step, so near-identical states become the same input. It has no Inspector field. It is off for supervised agents (set <code>AdjustInputPrecision = true</code> on the brain's <code>NeuralInput</code> in code to use it). <code>AgentRL</code> always switches it on, so the <b>Precision</b> field also sets how finely an RL agent sees its inputs. The step is <code>ContinuousPrecision</code>, the same value as the <b>Precision</b> field of <a href="neural-output.html#precision"><u>Neural Output</u></a> (default 0.01). Rounding has a small cost per value.</p>
+
+<h2 id="custom">Your own input type</h2>
+<p>An input type is a class derived from <code>InputEntry</code>. Mark it <code>[Serializable]</code> and give it an <code>[InputEntry("Folder/Name", "description")]</code> attribute to place it in the <b>Add Input</b> menu (without the attribute it is listed under <b>Custom</b>). Override <code>Count</code> (network values), and optionally <code>GivenCount</code> (values your code gives), <code>Write</code> (turns the given values into the network values, as Rotation (Angle, 2D) does with sine and cosine) and <code>DefaultNormalize</code>. Public fields show as its Type settings.</p>
+<pre><code>[Serializable, InputEntry("Primitive/Health and Armor", "Two numbers: health and armor.")]
+public class HealthArmorInput : InputEntry
+{
+    public override int Count =&gt; 2;
+}
+
+// in OnInput: input.SetVector2("Health and Armor", new Vector2(health, armor));</code></pre>
+          <div class="pager"><a href="index.html"><small>Previous</small>Neural I/O</a><a class="next" href="input-images.html"><small>Next</small>Image Input</a></div>
+        </article>
+      </div>
+    </div>
+  </section>
+</main>
+<footer>
+  <div class="container">
+    <span>&copy; 2026 Gtion Production</span>
+    <span><a href="https://discord.gg/cDRUHZj9ks">Discord</a> &nbsp;&middot;&nbsp; <a href="#">Privacy Policy</a> &nbsp;&middot;&nbsp; <a href="#">Terms</a></span>
+  </div>
+</footer>
+<script src="../../../../../assets/js/mobile-nav.js"></script>
+</body>
+</html>

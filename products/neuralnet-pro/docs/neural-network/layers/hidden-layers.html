@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hidden Layers &ndash; NeuralNet Pro Documentation</title>
+<link rel="icon" type="image/png" href="../../../../../assets/logo/favicon.png">
+<meta name="description" content="The core layers of a Layer Stack: Dense, convolution, pooling, normalization, activations and the Utility layers.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;700&family=Poppins:wght@600;700&display=optional" rel="stylesheet">
+<link rel="stylesheet" href="../../../../../assets/css/product.css">
+<script src="../../../../../assets/js/docs-nav.js" defer></script>
+</head>
+<body>
+<header>
+  <div class="container">
+    <a class="logo" href="../../../../../index.html" aria-label="GTION Game Studio"><img src="../../../../../assets/logo/gtion-logo.png" alt="GTION Game Studio"></a>
+    <nav>
+      <a href="../../../../../index.html#home">Home</a>
+      <a href="../../../../../index.html#about">About</a>
+      <a class="active" href="../../../../../index.html#products">Products</a>
+      <a href="../../../../../index.html#news">News</a>
+      <a href="../../../../../index.html#contact">Contact Us</a>
+    </nav>
+  </div>
+</header>
+<main>
+  <section>
+    <div class="container wide">
+      <div class="crumbs"><a href="../../../../../index.html#products">Products</a> / <a href="../../../../../products/neuralnet-pro/index.html">NeuralNet Pro</a> / <a href="../../index.html">Documentation</a> / <a href="../index.html">Neural Network</a> / <a href="index.html">Neural Layer</a> / Hidden Layers</div>
+      <div class="docs">
+        <aside class="toc tree" aria-label="Documentation">
+          <b>Documentation</b>
+          <a class=" d0" href="../../index.html">Overview</a><details class="grp" data-k="getting-started/index"><summary><a class=" d0" href="../../getting-started/index.html">Getting Started</a></summary><a class=" d1" href="../../getting-started/installation.html">Installation</a><a class=" d1" href="../../getting-started/quick-start.html">Quick Start</a><a class=" d1" href="../../getting-started/core-concepts.html">Core Concepts</a><a class=" d1" href="../../getting-started/glossary.html">Glossary</a></details><details class="grp" data-k="benchmark/index"><summary><a class=" d0" href="../../benchmark/index.html">Benchmark</a></summary><a class=" d1" href="../../benchmark/execution-modes.html">Execution Modes</a><a class=" d1" href="../../benchmark/inference.html">Inference Speed</a><a class=" d1" href="../../benchmark/training.html">Training Speed</a><a class=" d1" href="../../benchmark/compare.html">Compare</a></details><details class="grp" data-k="components/index"><summary><a class=" d0" href="../../components/index.html">Unity Components</a></summary><a class=" d1" href="../../components/neural-brain.html">NeuralBrain</a><a class=" d1" href="../../components/brain-as-function.html">Brain as a Function</a><a class=" d1" href="../../components/neural-brain-component.html">NeuralBrainComponent</a><a class=" d1" href="../../components/agent.html">Agent</a><a class=" d1" href="../../components/agent-sl.html">AgentSL</a><a class=" d1" href="../../components/agent-rl.html">AgentRL</a></details><details class="grp" data-k="neural-network/index" open><summary><a class="anc d0" href="../index.html">Neural Network</a></summary><details class="grp" data-k="neural-network/learning/index"><summary><a class=" d1" href="../learning/index.html">Learning</a></summary><details class="grp" data-k="neural-network/learning/supervised/index"><summary><a class=" d2" href="../learning/supervised/index.html">Supervised Learning</a></summary><a class=" d3" href="../learning/supervised/imitation-trainer.html">Imitation Trainer</a><a class=" d3" href="../learning/supervised/datasets.html">Training from a Dataset</a><a class=" d3" href="../learning/supervised/supervised-trainer.html">Supervised Trainer</a><a class=" d3" href="../learning/supervised/dataset-round-trainer.html">Dataset Round Trainer</a></details><details class="grp" data-k="neural-network/learning/unsupervised/index"><summary><a class=" d2" href="../learning/unsupervised/index.html">Unsupervised Learning</a></summary><a class=" d3" href="../learning/unsupervised/autoencoder-trainer.html">Autoencoder Trainer</a></details><details class="grp" data-k="neural-network/learning/reinforcement/index"><summary><a class=" d2" href="../learning/reinforcement/index.html">Reinforcement Learning</a></summary><a class=" d3" href="../learning/reinforcement/policy-gradient.html">Policy Gradient Trainer</a><a class=" d3" href="../learning/reinforcement/a2c.html">A2C Trainer</a><a class=" d3" href="../learning/reinforcement/ppo.html">PPO Trainer</a><a class=" d3" href="../learning/reinforcement/replay-buffer.html">Replay Buffer Trainer</a><a class=" d3" href="../learning/reinforcement/experience-replay.html">Experience Replay Trainer</a><a class=" d3" href="../learning/reinforcement/exploration.html">Exploration and Learning Settings</a><a class=" d3" href="../learning/reinforcement/memory.html">Memory in Reinforcement Learning</a></details></details><details class="grp" data-k="neural-network/io/index"><summary><a class=" d1" href="../io/index.html">Neural I/O</a></summary><a class=" d2" href="../io/neural-input.html">Neural Input</a><a class=" d2" href="../io/input-images.html">Image Input</a><a class=" d2" href="../io/input-rays.html">Ray Sensor Input</a><a class=" d2" href="../io/input-sensors.html">Sensor Inputs</a><a class=" d2" href="../io/input-text-audio.html">Text and Audio Input</a><a class=" d2" href="../io/hidden-layer.html">Hidden Layer</a><a class=" d2" href="../io/neural-output.html">Neural Output</a></details><details class="grp" data-k="neural-network/layers/index" open><summary><a class="anc d1" href="index.html">Neural Layer</a></summary><a class="cur d2" href="hidden-layers.html">Hidden Layers</a><a class=" d2" href="sequence-layers.html">Sequence and Memory Layers</a><a class=" d2" href="attention-layers.html">Attention Layers</a><a class=" d2" href="custom-layer.html">Creating a Custom Layer</a><a class=" d2" href="activation-functions.html">Activation Functions</a></details></details><details class="grp" data-k="training/index"><summary><a class=" d0" href="../../training/index.html">Training</a></summary><a class=" d1" href="../../training/execution.html">Training Execution Mode</a><a class=" d1" href="../../training/self-training.html">Self-Training</a><a class=" d1" href="../../training/low-level.html">Low-Level Training</a><a class=" d1" href="../../training/models.html">Model Files</a><a class=" d1" href="../../training/training-monitor.html">Training Monitor</a></details><details class="grp" data-k="advanced-inference/index"><summary><a class=" d0" href="../../advanced-inference/index.html">Advanced Inference</a></summary><a class=" d1" href="../../advanced-inference/inference-engine.html">Unity Inference Engine</a><a class=" d1" href="../../advanced-inference/onnx-models.html">ONNX Models</a><a class=" d1" href="../../advanced-inference/hugging-face.html">Hugging Face</a><a class=" d1" href="../../advanced-inference/built-in-models.html">Built-in Models</a><a class=" d1" href="../../advanced-inference/speech.html">Speech</a></details><details class="grp" data-k="neural-texture/index"><summary><a class=" d0" href="../../neural-texture/index.html">Neural Texture Compression <span class="badge">Experimental</span></a></summary><a class=" d1" href="../../neural-texture/bake.html">Baking a Neural Texture</a><a class=" d1" href="../../neural-texture/rendering.html">Showing a Neural Texture</a></details><a class=" d0" href="../../common-problems/index.html">Common Problems</a><details class="grp" data-k="samples/index"><summary><a class=" d0" href="../../samples/index.html">Samples</a></summary><a class=" d1" href="../../samples/logic-operation.html">Logic Operation</a><a class=" d1" href="../../samples/diabetes.html">Diabetes Prediction</a><a class=" d1" href="../../samples/autoencoder.html">Autoencoder</a><a class=" d1" href="../../samples/path-finding.html">Path Finding</a><a class=" d1" href="../../samples/balancing.html">Balancing</a><a class=" d1" href="../../samples/ping-pong.html">Ping Pong</a><a class=" d1" href="../../samples/shape-recognition.html">Shape Recognition</a><a class=" d1" href="../../samples/number-recognition.html">Number Recognition</a><a class=" d1" href="../../samples/image-autoencoder.html">Image Autoencoder</a><a class=" d1" href="../../samples/racing-2d.html">Racing 2D</a><a class=" d1" href="../../samples/attention.html">Attention</a><a class=" d1" href="../../samples/custom-layer.html">Custom Layer</a><a class=" d1" href="../../samples/speech-similarity.html">Speech Similarity</a><a class=" d1" href="../../samples/whisper-speech.html">Whisper Speech</a><a class=" d1" href="../../samples/neural-texture.html">Neural Texture <span class="badge">Experimental</span></a></details><details class="grp" data-k="reference/index"><summary><a class=" d0" href="../../reference/index.html">Reference</a></summary><a class=" d1" href="../../reference/api.html">API Cheat Sheet</a><a class=" d1" href="../../reference/assemblies.html">Assemblies</a><a class=" d1" href="../../reference/faq.html">FAQ</a><a class=" d1" href="../../reference/changelog.html">Changelog</a></details>
+          <script>
+(function () {
+  var K = "neuralnet-docs-folds", saved = {};
+  try { saved = JSON.parse(sessionStorage.getItem(K) || "{}"); } catch (e) {}
+  var ds = document.querySelectorAll(".toc.tree details.grp");
+  ds.forEach(function (d) {
+    var k = d.getAttribute("data-k"), forced = d.querySelector("a.cur, a.anc");
+    if (!forced && k in saved) d.open = saved[k];
+    d.addEventListener("toggle", function () {
+      saved[k] = d.open;
+      try { sessionStorage.setItem(K, JSON.stringify(saved)); } catch (e) {}
+    });
+  });
+})();
+</script>
+        </aside>
+        <article class="doc-body">
+<h1>Hidden Layers</h1>
+<p class="lead muted">The core layers of a Layer Stack: Dense, convolution, pooling, normalization, activations and the Utility layers.</p>
+<p>These are the layers you pick with <b>+ Add Layer</b> when a brain's <b>Layer Type</b> is <b>Layer Stack</b> (see <a href="../io/hidden-layer.html#layer-stack"><u>Hidden Layer</u></a>). Each row reads the output of the row above it, unless it says otherwise. The settings below use the labels the row shows; a new row gets the defaults in brackets.</p>
+
+<h2 id="support">Training, GPU and export</h2>
+<p>Everything on this page works the same way:</p>
+<ul>
+  <li><b>CPU training:</b> yes, on worker threads (Batch Norm on one thread).</li>
+  <li><b>GPU training:</b> yes, when the <a href="../../training/execution.html"><u>Training Execution Mode</u></a> trains on the GPU.</li>
+  <li><b>Saved as ONNX:</b> yes, as standard <a href="../../getting-started/glossary.html#onnx"><u>ONNX</u></a> nodes inside the <code>.gnn3</code> model, so other tools can read them.</li>
+  <li><b>Inference Engine execution modes:</b> a stack made only of these layers can run on Unity Inference Engine (CPU or GPU).</li>
+</ul>
+
+<h2 id="dense">MLP: Dense</h2>
+<p><code>Processing &rsaquo; MLP: Dense</code>. A fully connected layer: every neuron reads every value of the layer before it, multiplies each by a learned <a href="../../getting-started/glossary.html#weight"><u>weight</u></a>, adds them up with a bias (a learned number added to the sum, so the neuron can shift its answer) and passes the sum through an activation. It is the layer an MLP is made of.</p>
+<table>
+  <tr><th>Setting</th><th>What it does</th></tr>
+  <tr><td><b>Neurons</b> (the size of the layer above)</td><td>How many values the layer gives.</td></tr>
+  <tr><td><b>Activation</b> (Sigmoid)</td><td>The activation built into the layer: None, ReLU, Leaky ReLU, Elu, Tanh, Sigmoid or Softmax. None gives the raw sums. See <a href="activation-functions.html"><u>Activation Functions</u></a>.</td></tr>
+</table>
+<p>A Dense layer after a convolution or a token layer flattens its input by itself. Use it for any plain numbers; it is the default first row of a new stack.</p>
+
+<h2 id="conv">Conv 1D and Conv 2D</h2>
+<p><code>Processing &rsaquo; Conv 1D</code> / <code>Conv 2D</code>. A <b>convolution</b> slides a small window (the kernel) over a signal (1D) or a picture (2D) and uses the same learned weights at every position, so it finds a pattern wherever it is, with far fewer weights than a Dense layer.</p>
+<table>
+  <tr><th>Setting</th><th>What it does</th></tr>
+  <tr><td><b>Channels</b> (8)</td><td>How many patterns the layer learns to look for. Each gives one output channel: a full-size map of where its pattern was found (like the red, green or blue plane of a picture).</td></tr>
+  <tr><td><b>Kernel</b> (3)</td><td>The window size (a square for 2D).</td></tr>
+  <tr><td><b>Stride</b> (1)</td><td>How far the window moves each step. 2 halves the size of the output.</td></tr>
+  <tr><td><b>Padding</b> (1)</td><td>Zeros added around the edge. With a kernel of 3, a padding of 1 keeps the size.</td></tr>
+</table>
+<p><b>What it reads.</b> When it is the <b>first</b> row, Conv 1D reads the inputs as one channel of a signal, and Conv 2D reads them as a square picture: 3 x n x n values (red, green, blue planes, the layout of an <a href="../io/input-images.html"><u>Image &rsaquo; Raw Pixels</u></a> input) or n x n values (one channel). Later in the stack a convolution needs the output of another convolution or pooling layer. There is no dilation or groups.</p>
+<p>Use Conv 2D for pictures and maps, Conv 1D for signals over time or along a line.</p>
+
+<h2 id="pool">Max Pool and Average Pool</h2>
+<p><code>Processing &rsaquo; Max Pool</code> / <code>Average Pool</code>. Pooling shrinks a signal or picture by summing up each window into one value: <b>Max Pool</b> keeps the largest value of the window, <b>Average Pool</b> the average. It has nothing to learn.</p>
+<table>
+  <tr><th>Setting</th><th>What it does</th></tr>
+  <tr><td><b>Kernel</b> (2)</td><td>The window size.</td></tr>
+  <tr><td><b>Stride</b> (0)</td><td>How far the window moves. 0 = the same as Kernel, so windows do not overlap.</td></tr>
+</table>
+<p>No padding. It reads the output of a convolution (channels first). Put one after a convolution to make the picture smaller and the network faster.</p>
+
+<h2 id="norm">Layer Norm and Batch Norm</h2>
+<p><code>Processing &rsaquo; Layer Norm</code>. For each sample, shifts and scales the values (along the last dimension) so they average 0 and have a spread of 1, then applies a learned scale and shift. It keeps the values in a steady range as they pass through many layers, which makes deep stacks and transformers train more reliably. No settings.</p>
+<p><code>Processing &rsaquo; Batch Norm</code>. Normalizes each channel with a <b>fixed</b> average and variance and a learned scale and shift. The average and variance are never updated by training: they come from an imported model (in a new stack they are 0 and 1, so the layer is only the scale and shift). It is meant for fine-tuning imported models; for your own stacks prefer Layer Norm. No settings. A stack with Batch Norm trains on one CPU thread.</p>
+
+<h2 id="activations">Activations</h2>
+<p><code>Processing &rsaquo; Activation &rsaquo; ...</code>. An activation layer applies a function to every value on its own. A Dense layer has one built in; use these rows after other layers, such as a convolution.</p>
+<table>
+  <tr><th>Layer</th><th>Settings</th><th>What it does</th></tr>
+  <tr><td><b>ReLU</b></td><td>none</td><td>Negative values become 0, positive values pass.</td></tr>
+  <tr><td><b>Leaky ReLU</b></td><td><b>Alpha</b> (0 = 0.01)</td><td>Like ReLU, but negative values are multiplied by Alpha instead of becoming 0.</td></tr>
+  <tr><td><b>Elu</b></td><td><b>Alpha</b> (0 = 1)</td><td>Like ReLU, but negative values curve smoothly down to -Alpha.</td></tr>
+  <tr><td><b>Tanh</b></td><td>none</td><td>Squeezes every value into -1 to 1.</td></tr>
+  <tr><td><b>Sigmoid</b></td><td>none</td><td>Squeezes every value into 0 to 1.</td></tr>
+  <tr><td><b>Softmax</b></td><td>none</td><td>Turns all the values into probabilities that add up to 1. Needs a flat input.</td></tr>
+</table>
+<p>The <b>Output</b> activation of the brain is added after the stack for you; do not add it again. See <a href="activation-functions.html"><u>Activation Functions</u></a> for when to pick which.</p>
+
+<h2 id="utility">Utility layers</h2>
+<h3 id="flatten">Flatten</h3>
+<p><code>Utility &rsaquo; Flatten</code>. Turns a picture or a list of tokens into one flat list of values. The values do not change. Dense, GRU and Softmax flatten by themselves, so you rarely need it.</p>
+
+<h3 id="dropout">Dropout</h3>
+<p><code>Utility &rsaquo; Dropout</code>, setting <b>Rate</b> (0.1). While training, that share of the values is set to 0 at random and the rest are scaled up; when the brain only runs, it does nothing. The network cannot rely on any single value, which reduces <a href="../../getting-started/glossary.html#overfitting"><u>overfitting</u></a> (learning the training examples by heart). The rate must be below 1. Raise it when the brain does well on its training data and badly on new data.</p>
+
+<h3 id="residual">Residual (add)</h3>
+<p><code>Utility &rsaquo; Residual (add)</code>, setting <b>From row</b>. Adds the output of an earlier row to the output of the row above. Both must have the same shape. This "skip connection" lets a deep stack pass information around layers, so it trains more easily.</p>
+
+<h3 id="concat">Concat</h3>
+<p><code>Utility &rsaquo; Concat</code>, setting <b>From row</b>. Joins the output of the row above and the output of the From row into one, one after the other (along the first axis; the other axes must match).</p>
+
+<h3 id="slice">Slice</h3>
+<p><code>Utility &rsaquo; Slice</code>, settings <b>Start</b> and <b>Count</b> (1). Keeps <b>Count</b> values of the row above, starting at <b>Start</b>. With it one input list can feed several branches, for example the first 16 values through a convolution and the last 4 through a Dense layer.</p>
+
+<h3 id="branch">Branch</h3>
+<p><code>Utility &rsaquo; Branch</code>, setting <b>From row</b>. Adds no layer: the next row reads the output of the From row instead of the row above. Use it to start a second branch.</p>
+
+<h3 id="from-row">Rows that read another row</h3>
+<p><b>From row</b> counts from the input: <b>0 = the network input</b>, 1 = the first row, 2 = the second, and so on. It must be a row above. This stack sends the first 6 inputs and the last 4 inputs (of 10) through branches of their own and joins them:</p>
+<table>
+  <tr><th>Row</th><th>Layer</th><th>Settings</th><th>Reads</th></tr>
+  <tr><td>1</td><td>Slice</td><td>Start 0, Count 6</td><td>the input</td></tr>
+  <tr><td>2</td><td>MLP: Dense</td><td>8 neurons, Tanh</td><td>row 1</td></tr>
+  <tr><td>3</td><td>Branch</td><td>From row 0</td><td>(the next row reads the input)</td></tr>
+  <tr><td>4</td><td>Slice</td><td>Start 6, Count 4</td><td>the input</td></tr>
+  <tr><td>5</td><td>MLP: Dense</td><td>4 neurons, Tanh</td><td>row 4</td></tr>
+  <tr><td>6</td><td>Concat</td><td>From row 2</td><td>rows 5 and 2</td></tr>
+</table>
+<p>The output layer comes after row 6. In code the same is <code>From(k)</code>, <code>AddSlice(start, count)</code>, <code>AddResidual(k)</code> and <code>AddConcat(a, b)</code> on a <code>NeuralGraph</code>, where <code>graph.Head</code> is the tensor the next layer reads.</p>
+          <div class="pager"><a href="index.html"><small>Previous</small>Neural Layer</a><a class="next" href="sequence-layers.html"><small>Next</small>Sequence and Memory Layers</a></div>
+        </article>
+      </div>
+    </div>
+  </section>
+</main>
+<footer>
+  <div class="container">
+    <span>&copy; 2026 Gtion Production</span>
+    <span><a href="https://discord.gg/cDRUHZj9ks">Discord</a> &nbsp;&middot;&nbsp; <a href="#">Privacy Policy</a> &nbsp;&middot;&nbsp; <a href="#">Terms</a></span>
+  </div>
+</footer>
+<script src="../../../../../assets/js/mobile-nav.js"></script>
+</body>
+</html>

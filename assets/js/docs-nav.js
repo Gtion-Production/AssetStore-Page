@@ -6,7 +6,9 @@
 
   function sameDocs(a) {
     if (a.target || a.hasAttribute("download") || a.origin !== location.origin) return false;
-    if (!/\/products\/vectoria\/docs\//.test(a.pathname) || !/\.html$/.test(a.pathname)) return false;
+    // stay inside the current product's docs (products/<name>/docs/)
+    var root = location.pathname.match(/^.*\/products\/[^/]+\/docs\//);
+    if (!root || a.pathname.indexOf(root[0]) !== 0 || !/\.html$/.test(a.pathname)) return false;
     return !(a.pathname === location.pathname && a.hash);
   }
   function load(url) {

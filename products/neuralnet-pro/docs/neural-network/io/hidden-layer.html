@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hidden Layer &ndash; NeuralNet Pro Documentation</title>
+<link rel="icon" type="image/png" href="../../../../../assets/logo/favicon.png">
+<meta name="description" content="The layers between the input and the output, where the network does its work.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;700&family=Poppins:wght@600;700&display=optional" rel="stylesheet">
+<link rel="stylesheet" href="../../../../../assets/css/product.css">
+<script src="../../../../../assets/js/docs-nav.js" defer></script>
+</head>
+<body>
+<header>
+  <div class="container">
+    <a class="logo" href="../../../../../index.html" aria-label="GTION Game Studio"><img src="../../../../../assets/logo/gtion-logo.png" alt="GTION Game Studio"></a>
+    <nav>
+      <a href="../../../../../index.html#home">Home</a>
+      <a href="../../../../../index.html#about">About</a>
+      <a class="active" href="../../../../../index.html#products">Products</a>
+      <a href="../../../../../index.html#news">News</a>
+      <a href="../../../../../index.html#contact">Contact Us</a>
+    </nav>
+  </div>
+</header>
+<main>
+  <section>
+    <div class="container wide">
+      <div class="crumbs"><a href="../../../../../index.html#products">Products</a> / <a href="../../../../../products/neuralnet-pro/index.html">NeuralNet Pro</a> / <a href="../../index.html">Documentation</a> / <a href="../index.html">Neural Network</a> / <a href="index.html">Neural I/O</a> / Hidden Layer</div>
+      <div class="docs">
+        <aside class="toc tree" aria-label="Documentation">
+          <b>Documentation</b>
+          <a class=" d0" href="../../index.html">Overview</a><details class="grp" data-k="getting-started/index"><summary><a class=" d0" href="../../getting-started/index.html">Getting Started</a></summary><a class=" d1" href="../../getting-started/installation.html">Installation</a><a class=" d1" href="../../getting-started/quick-start.html">Quick Start</a><a class=" d1" href="../../getting-started/core-concepts.html">Core Concepts</a><a class=" d1" href="../../getting-started/glossary.html">Glossary</a></details><details class="grp" data-k="benchmark/index"><summary><a class=" d0" href="../../benchmark/index.html">Benchmark</a></summary><a class=" d1" href="../../benchmark/execution-modes.html">Execution Modes</a><a class=" d1" href="../../benchmark/inference.html">Inference Speed</a><a class=" d1" href="../../benchmark/training.html">Training Speed</a><a class=" d1" href="../../benchmark/compare.html">Compare</a></details><details class="grp" data-k="components/index"><summary><a class=" d0" href="../../components/index.html">Unity Components</a></summary><a class=" d1" href="../../components/neural-brain.html">NeuralBrain</a><a class=" d1" href="../../components/brain-as-function.html">Brain as a Function</a><a class=" d1" href="../../components/neural-brain-component.html">NeuralBrainComponent</a><a class=" d1" href="../../components/agent.html">Agent</a><a class=" d1" href="../../components/agent-sl.html">AgentSL</a><a class=" d1" href="../../components/agent-rl.html">AgentRL</a></details><details class="grp" data-k="neural-network/index" open><summary><a class="anc d0" href="../index.html">Neural Network</a></summary><details class="grp" data-k="neural-network/learning/index"><summary><a class=" d1" href="../learning/index.html">Learning</a></summary><details class="grp" data-k="neural-network/learning/supervised/index"><summary><a class=" d2" href="../learning/supervised/index.html">Supervised Learning</a></summary><a class=" d3" href="../learning/supervised/imitation-trainer.html">Imitation Trainer</a><a class=" d3" href="../learning/supervised/datasets.html">Training from a Dataset</a><a class=" d3" href="../learning/supervised/supervised-trainer.html">Supervised Trainer</a><a class=" d3" href="../learning/supervised/dataset-round-trainer.html">Dataset Round Trainer</a></details><details class="grp" data-k="neural-network/learning/unsupervised/index"><summary><a class=" d2" href="../learning/unsupervised/index.html">Unsupervised Learning</a></summary><a class=" d3" href="../learning/unsupervised/autoencoder-trainer.html">Autoencoder Trainer</a></details><details class="grp" data-k="neural-network/learning/reinforcement/index"><summary><a class=" d2" href="../learning/reinforcement/index.html">Reinforcement Learning</a></summary><a class=" d3" href="../learning/reinforcement/policy-gradient.html">Policy Gradient Trainer</a><a class=" d3" href="../learning/reinforcement/a2c.html">A2C Trainer</a><a class=" d3" href="../learning/reinforcement/ppo.html">PPO Trainer</a><a class=" d3" href="../learning/reinforcement/replay-buffer.html">Replay Buffer Trainer</a><a class=" d3" href="../learning/reinforcement/experience-replay.html">Experience Replay Trainer</a><a class=" d3" href="../learning/reinforcement/exploration.html">Exploration and Learning Settings</a><a class=" d3" href="../learning/reinforcement/memory.html">Memory in Reinforcement Learning</a></details></details><details class="grp" data-k="neural-network/io/index" open><summary><a class="anc d1" href="index.html">Neural I/O</a></summary><a class=" d2" href="neural-input.html">Neural Input</a><a class=" d2" href="input-images.html">Image Input</a><a class=" d2" href="input-rays.html">Ray Sensor Input</a><a class=" d2" href="input-sensors.html">Sensor Inputs</a><a class=" d2" href="input-text-audio.html">Text and Audio Input</a><a class="cur d2" href="hidden-layer.html">Hidden Layer</a><a class=" d2" href="neural-output.html">Neural Output</a></details><details class="grp" data-k="neural-network/layers/index"><summary><a class=" d1" href="../layers/index.html">Neural Layer</a></summary><a class=" d2" href="../layers/hidden-layers.html">Hidden Layers</a><a class=" d2" href="../layers/sequence-layers.html">Sequence and Memory Layers</a><a class=" d2" href="../layers/attention-layers.html">Attention Layers</a><a class=" d2" href="../layers/custom-layer.html">Creating a Custom Layer</a><a class=" d2" href="../layers/activation-functions.html">Activation Functions</a></details></details><details class="grp" data-k="training/index"><summary><a class=" d0" href="../../training/index.html">Training</a></summary><a class=" d1" href="../../training/execution.html">Training Execution Mode</a><a class=" d1" href="../../training/self-training.html">Self-Training</a><a class=" d1" href="../../training/low-level.html">Low-Level Training</a><a class=" d1" href="../../training/models.html">Model Files</a><a class=" d1" href="../../training/training-monitor.html">Training Monitor</a></details><details class="grp" data-k="advanced-inference/index"><summary><a class=" d0" href="../../advanced-inference/index.html">Advanced Inference</a></summary><a class=" d1" href="../../advanced-inference/inference-engine.html">Unity Inference Engine</a><a class=" d1" href="../../advanced-inference/onnx-models.html">ONNX Models</a><a class=" d1" href="../../advanced-inference/hugging-face.html">Hugging Face</a><a class=" d1" href="../../advanced-inference/built-in-models.html">Built-in Models</a><a class=" d1" href="../../advanced-inference/speech.html">Speech</a></details><details class="grp" data-k="neural-texture/index"><summary><a class=" d0" href="../../neural-texture/index.html">Neural Texture Compression <span class="badge">Experimental</span></a></summary><a class=" d1" href="../../neural-texture/bake.html">Baking a Neural Texture</a><a class=" d1" href="../../neural-texture/rendering.html">Showing a Neural Texture</a></details><a class=" d0" href="../../common-problems/index.html">Common Problems</a><details class="grp" data-k="samples/index"><summary><a class=" d0" href="../../samples/index.html">Samples</a></summary><a class=" d1" href="../../samples/logic-operation.html">Logic Operation</a><a class=" d1" href="../../samples/diabetes.html">Diabetes Prediction</a><a class=" d1" href="../../samples/autoencoder.html">Autoencoder</a><a class=" d1" href="../../samples/path-finding.html">Path Finding</a><a class=" d1" href="../../samples/balancing.html">Balancing</a><a class=" d1" href="../../samples/ping-pong.html">Ping Pong</a><a class=" d1" href="../../samples/shape-recognition.html">Shape Recognition</a><a class=" d1" href="../../samples/number-recognition.html">Number Recognition</a><a class=" d1" href="../../samples/image-autoencoder.html">Image Autoencoder</a><a class=" d1" href="../../samples/racing-2d.html">Racing 2D</a><a class=" d1" href="../../samples/attention.html">Attention</a><a class=" d1" href="../../samples/custom-layer.html">Custom Layer</a><a class=" d1" href="../../samples/speech-similarity.html">Speech Similarity</a><a class=" d1" href="../../samples/whisper-speech.html">Whisper Speech</a><a class=" d1" href="../../samples/neural-texture.html">Neural Texture <span class="badge">Experimental</span></a></details><details class="grp" data-k="reference/index"><summary><a class=" d0" href="../../reference/index.html">Reference</a></summary><a class=" d1" href="../../reference/api.html">API Cheat Sheet</a><a class=" d1" href="../../reference/assemblies.html">Assemblies</a><a class=" d1" href="../../reference/faq.html">FAQ</a><a class=" d1" href="../../reference/changelog.html">Changelog</a></details>
+          <script>
+(function () {
+  var K = "neuralnet-docs-folds", saved = {};
+  try { saved = JSON.parse(sessionStorage.getItem(K) || "{}"); } catch (e) {}
+  var ds = document.querySelectorAll(".toc.tree details.grp");
+  ds.forEach(function (d) {
+    var k = d.getAttribute("data-k"), forced = d.querySelector("a.cur, a.anc");
+    if (!forced && k in saved) d.open = saved[k];
+    d.addEventListener("toggle", function () {
+      saved[k] = d.open;
+      try { sessionStorage.setItem(K, JSON.stringify(saved)); } catch (e) {}
+    });
+  });
+})();
+</script>
+        </aside>
+        <article class="doc-body">
+<h1>Hidden Layer</h1>
+<p class="lead muted">The layers between the input and the output, where the network does its work.</p>
+<h2 id="hidden-layers">Hidden layers</h2>
+<p>A <a href="../../getting-started/glossary.html#hidden-layer"><u>hidden layer</u></a> sits between the input and the output. Its <a href="../../getting-started/glossary.html#neuron"><u>neurons</u></a> (also called nodes) are "hidden" because you never give or read their values yourself, but they let the network learn patterns that no single input shows. The <b>Neural Hidden Layers</b> section of a brain sets them up; its header shows the current choice, for example <b>Small (1 &times; 8)</b>.</p>
+<img src="img/hidden-layer-inspector.png" alt="Neural Hidden Layers section with Layer Type MLP and Preset Custom: three Layer rows (16, 12, 8) with their neuron bars and the + Add Layer button" style="cursor:zoom-in;display:block;width:100%;max-width:560px;height:auto;border-radius:4px;margin:10px 0 0">
+
+<h2 id="layer-type">Layer Type</h2>
+<p><b>Layer Type</b> picks how the hidden layers are described:</p>
+<table>
+  <tr><th>Layer Type</th><th>What you set</th><th>Use it when</th></tr>
+  <tr><td><b>MLP</b> (default)</td><td>A multi-layer perceptron: a list of neuron counts. Every layer is fully connected (each neuron reads every value of the layer before it) and uses the <b>Hidden</b> activation of the <a href="../layers/activation-functions.html"><u>Activation</u></a> section.</td><td>Most games: numbers, sensors, choices. Simple and fast, and the dense Backpropagation method, the fastest one, trains it (see <a href="../learning/index.html"><u>Learning</u></a>).</td></tr>
+  <tr><td><b>Layer Stack</b></td><td>A list of layers of any kind: Dense, Conv, GRU memory, Embedding, attention, Residual and more, each with its own settings.</td><td>Pictures (Conv 2D), memory (GRU), category ids (Embedding), sets of things (attention), or your own layers.</td></tr>
+</table>
+<p>In both cases the brain adds the output layer for you, sized by <a href="neural-output.html"><u>Neural Output</u></a>, with the <b>Output</b> activation.</p>
+
+<h3 id="mlp">MLP: Preset</h3>
+<p><b>Preset</b> sizes the network in one click: layers x neurons per layer. Bigger learns more complex things but trains and runs slower.</p>
+<table>
+  <tr><th>Preset</th><th>Layers</th><th>Neurons per layer</th></tr>
+  <tr><td><b>Tiny (1 &times; 4)</b></td><td>1</td><td>4</td></tr>
+  <tr><td><b>Small (1 &times; 8)</b> (default)</td><td>1</td><td>8</td></tr>
+  <tr><td><b>Compact (1 &times; 16)</b></td><td>1</td><td>16</td></tr>
+  <tr><td><b>Medium (2 &times; 16)</b></td><td>2</td><td>16</td></tr>
+  <tr><td><b>Wide (2 &times; 32)</b></td><td>2</td><td>32</td></tr>
+  <tr><td><b>Large (3 &times; 32)</b></td><td>3</td><td>32</td></tr>
+  <tr><td><b>Deep (3 &times; 64)</b></td><td>3</td><td>64</td></tr>
+  <tr><td><b>Huge (4 &times; 128)</b></td><td>4</td><td>128</td></tr>
+</table>
+<p><b>Custom</b> lets you write every layer: one row per layer with its neuron count (1 to 4096) and a bar that shows the shape of the network. <b>+ Add Layer</b> adds a row with the size of the last one.</p>
+
+<h3 id="layer-stack">Layer Stack</h3>
+<p>Switching to <b>Layer Stack</b> starts with one <b>MLP: Dense</b> layer of 16 neurons. <b>+ Add Layer</b> opens the layer picker with two groups: <b>Processing</b> (layers that learn or transform the data, and the activations) and <b>Utility</b> (layers that only shape, route or protect it). Each row shows its main value next to the layer name; the other values are on a second line. When the stack does not fit the inputs or outputs, an error box under it says which layer and why. Stacks with attention layers also show how many multiply-adds one sample costs.</p>
+<p>The layers are explained one by one in <a href="../layers/index.html"><u>Neural Layer</u></a>.</p>
+
+<h2 id="how-many-nodes">How many nodes?</h2>
+<p>Short answer: it depends on how complex your problem is. Long answer: think of <b>one node as one line</b> that splits the space of inputs in two. One node can separate two groups that a single straight line can split:</p>
+<figure>
+<img src="img/hidden-one-node-split.png" alt="Blue points on the left and red points on the right, separated by one vertical line" style="cursor:zoom-in;display:block;width:100%;max-width:420px;height:auto;border-radius:4px;margin:10px 0 0">
+<figcaption>1 node: one line, two regions.</figcaption>
+</figure>
+<p>Two nodes draw two lines and can carve out more regions, such as green points sitting in two opposite corners:</p>
+<figure>
+<img src="img/hidden-two-node-split.png" alt="Blue, red and green points separated by two crossing lines into four regions" style="cursor:zoom-in;display:block;width:100%;max-width:420px;height:auto;border-radius:4px;margin:10px 0 0">
+<figcaption>2 nodes: two lines. The output layer then joins the regions.</figcaption>
+</figure>
+<p>Three nodes can make a triangle, and so on. Too few nodes and the network cannot draw the shape your data needs. Too many and it trains slower and can learn the training examples by heart instead of the rule behind them (<a href="../../getting-started/glossary.html#overfitting"><u>overfitting</u></a>: it does well on what it saw and badly on anything new). Start small, for example <b>Small (1 &times; 8)</b>, and grow only when the network cannot learn the task.</p>
+
+<h2 id="how-many-layers">How many layers?</h2>
+<p>Short answer: it depends on the accuracy you need. Each extra layer combines the lines of the layer before it into more complex shapes, so deeper networks can learn harder rules (hence "deep learning"). The cost is time: every layer adds work for every run and every training step. In games that time matters, so measure it: see <a href="../../benchmark/inference.html"><u>Inference Speed</u></a>.</p>
+<p>One or two hidden layers handle most game tasks. Add layers when a wider layer no longer helps.</p>
+
+<div class="note">When a trained model is loaded, the network sections are read-only, because a different network would not fit the trained weights. Press <b>Modify</b> to change it; <b>Confirm</b> then creates a new model file. See <a href="../../components/neural-brain.html"><u>NeuralBrain</u></a>.</div>
+          <div class="pager"><a href="input-text-audio.html"><small>Previous</small>Text and Audio Input</a><a class="next" href="neural-output.html"><small>Next</small>Neural Output</a></div>
+        </article>
+      </div>
+    </div>
+  </section>
+</main>
+<footer>
+  <div class="container">
+    <span>&copy; 2026 Gtion Production</span>
+    <span><a href="https://discord.gg/cDRUHZj9ks">Discord</a> &nbsp;&middot;&nbsp; <a href="#">Privacy Policy</a> &nbsp;&middot;&nbsp; <a href="#">Terms</a></span>
+  </div>
+</footer>
+<script src="../../../../../assets/js/mobile-nav.js"></script>
+</body>
+</html>

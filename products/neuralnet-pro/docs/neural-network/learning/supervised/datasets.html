@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Training from a Dataset &ndash; NeuralNet Pro Documentation</title>
+<link rel="icon" type="image/png" href="../../../../../../assets/logo/favicon.png">
+<meta name="description" content="Build labeled samples yourself, from code or a CSV file, and train the brain on them without an agent.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;700&family=Poppins:wght@600;700&display=optional" rel="stylesheet">
+<link rel="stylesheet" href="../../../../../../assets/css/product.css">
+<script src="../../../../../../assets/js/docs-nav.js" defer></script>
+</head>
+<body>
+<header>
+  <div class="container">
+    <a class="logo" href="../../../../../../index.html" aria-label="GTION Game Studio"><img src="../../../../../../assets/logo/gtion-logo.png" alt="GTION Game Studio"></a>
+    <nav>
+      <a href="../../../../../../index.html#home">Home</a>
+      <a href="../../../../../../index.html#about">About</a>
+      <a class="active" href="../../../../../../index.html#products">Products</a>
+      <a href="../../../../../../index.html#news">News</a>
+      <a href="../../../../../../index.html#contact">Contact Us</a>
+    </nav>
+  </div>
+</header>
+<main>
+  <section>
+    <div class="container wide">
+      <div class="crumbs"><a href="../../../../../../index.html#products">Products</a> / <a href="../../../../../../products/neuralnet-pro/index.html">NeuralNet Pro</a> / <a href="../../../index.html">Documentation</a> / <a href="../../index.html">Neural Network</a> / <a href="../index.html">Learning</a> / <a href="index.html">Supervised Learning</a> / Training from a Dataset</div>
+      <div class="docs">
+        <aside class="toc tree" aria-label="Documentation">
+          <b>Documentation</b>
+          <a class=" d0" href="../../../index.html">Overview</a><details class="grp" data-k="getting-started/index"><summary><a class=" d0" href="../../../getting-started/index.html">Getting Started</a></summary><a class=" d1" href="../../../getting-started/installation.html">Installation</a><a class=" d1" href="../../../getting-started/quick-start.html">Quick Start</a><a class=" d1" href="../../../getting-started/core-concepts.html">Core Concepts</a><a class=" d1" href="../../../getting-started/glossary.html">Glossary</a></details><details class="grp" data-k="benchmark/index"><summary><a class=" d0" href="../../../benchmark/index.html">Benchmark</a></summary><a class=" d1" href="../../../benchmark/execution-modes.html">Execution Modes</a><a class=" d1" href="../../../benchmark/inference.html">Inference Speed</a><a class=" d1" href="../../../benchmark/training.html">Training Speed</a><a class=" d1" href="../../../benchmark/compare.html">Compare</a></details><details class="grp" data-k="components/index"><summary><a class=" d0" href="../../../components/index.html">Unity Components</a></summary><a class=" d1" href="../../../components/neural-brain.html">NeuralBrain</a><a class=" d1" href="../../../components/brain-as-function.html">Brain as a Function</a><a class=" d1" href="../../../components/neural-brain-component.html">NeuralBrainComponent</a><a class=" d1" href="../../../components/agent.html">Agent</a><a class=" d1" href="../../../components/agent-sl.html">AgentSL</a><a class=" d1" href="../../../components/agent-rl.html">AgentRL</a></details><details class="grp" data-k="neural-network/index" open><summary><a class="anc d0" href="../../index.html">Neural Network</a></summary><details class="grp" data-k="neural-network/learning/index" open><summary><a class="anc d1" href="../index.html">Learning</a></summary><details class="grp" data-k="neural-network/learning/supervised/index" open><summary><a class="anc d2" href="index.html">Supervised Learning</a></summary><a class=" d3" href="imitation-trainer.html">Imitation Trainer</a><a class="cur d3" href="datasets.html">Training from a Dataset</a><a class=" d3" href="supervised-trainer.html">Supervised Trainer</a><a class=" d3" href="dataset-round-trainer.html">Dataset Round Trainer</a></details><details class="grp" data-k="neural-network/learning/unsupervised/index"><summary><a class=" d2" href="../unsupervised/index.html">Unsupervised Learning</a></summary><a class=" d3" href="../unsupervised/autoencoder-trainer.html">Autoencoder Trainer</a></details><details class="grp" data-k="neural-network/learning/reinforcement/index"><summary><a class=" d2" href="../reinforcement/index.html">Reinforcement Learning</a></summary><a class=" d3" href="../reinforcement/policy-gradient.html">Policy Gradient Trainer</a><a class=" d3" href="../reinforcement/a2c.html">A2C Trainer</a><a class=" d3" href="../reinforcement/ppo.html">PPO Trainer</a><a class=" d3" href="../reinforcement/replay-buffer.html">Replay Buffer Trainer</a><a class=" d3" href="../reinforcement/experience-replay.html">Experience Replay Trainer</a><a class=" d3" href="../reinforcement/exploration.html">Exploration and Learning Settings</a><a class=" d3" href="../reinforcement/memory.html">Memory in Reinforcement Learning</a></details></details><details class="grp" data-k="neural-network/io/index"><summary><a class=" d1" href="../../io/index.html">Neural I/O</a></summary><a class=" d2" href="../../io/neural-input.html">Neural Input</a><a class=" d2" href="../../io/input-images.html">Image Input</a><a class=" d2" href="../../io/input-rays.html">Ray Sensor Input</a><a class=" d2" href="../../io/input-sensors.html">Sensor Inputs</a><a class=" d2" href="../../io/input-text-audio.html">Text and Audio Input</a><a class=" d2" href="../../io/hidden-layer.html">Hidden Layer</a><a class=" d2" href="../../io/neural-output.html">Neural Output</a></details><details class="grp" data-k="neural-network/layers/index"><summary><a class=" d1" href="../../layers/index.html">Neural Layer</a></summary><a class=" d2" href="../../layers/hidden-layers.html">Hidden Layers</a><a class=" d2" href="../../layers/sequence-layers.html">Sequence and Memory Layers</a><a class=" d2" href="../../layers/attention-layers.html">Attention Layers</a><a class=" d2" href="../../layers/custom-layer.html">Creating a Custom Layer</a><a class=" d2" href="../../layers/activation-functions.html">Activation Functions</a></details></details><details class="grp" data-k="training/index"><summary><a class=" d0" href="../../../training/index.html">Training</a></summary><a class=" d1" href="../../../training/execution.html">Training Execution Mode</a><a class=" d1" href="../../../training/self-training.html">Self-Training</a><a class=" d1" href="../../../training/low-level.html">Low-Level Training</a><a class=" d1" href="../../../training/models.html">Model Files</a><a class=" d1" href="../../../training/training-monitor.html">Training Monitor</a></details><details class="grp" data-k="advanced-inference/index"><summary><a class=" d0" href="../../../advanced-inference/index.html">Advanced Inference</a></summary><a class=" d1" href="../../../advanced-inference/inference-engine.html">Unity Inference Engine</a><a class=" d1" href="../../../advanced-inference/onnx-models.html">ONNX Models</a><a class=" d1" href="../../../advanced-inference/hugging-face.html">Hugging Face</a><a class=" d1" href="../../../advanced-inference/built-in-models.html">Built-in Models</a><a class=" d1" href="../../../advanced-inference/speech.html">Speech</a></details><details class="grp" data-k="neural-texture/index"><summary><a class=" d0" href="../../../neural-texture/index.html">Neural Texture Compression <span class="badge">Experimental</span></a></summary><a class=" d1" href="../../../neural-texture/bake.html">Baking a Neural Texture</a><a class=" d1" href="../../../neural-texture/rendering.html">Showing a Neural Texture</a></details><a class=" d0" href="../../../common-problems/index.html">Common Problems</a><details class="grp" data-k="samples/index"><summary><a class=" d0" href="../../../samples/index.html">Samples</a></summary><a class=" d1" href="../../../samples/logic-operation.html">Logic Operation</a><a class=" d1" href="../../../samples/diabetes.html">Diabetes Prediction</a><a class=" d1" href="../../../samples/autoencoder.html">Autoencoder</a><a class=" d1" href="../../../samples/path-finding.html">Path Finding</a><a class=" d1" href="../../../samples/balancing.html">Balancing</a><a class=" d1" href="../../../samples/ping-pong.html">Ping Pong</a><a class=" d1" href="../../../samples/shape-recognition.html">Shape Recognition</a><a class=" d1" href="../../../samples/number-recognition.html">Number Recognition</a><a class=" d1" href="../../../samples/image-autoencoder.html">Image Autoencoder</a><a class=" d1" href="../../../samples/racing-2d.html">Racing 2D</a><a class=" d1" href="../../../samples/attention.html">Attention</a><a class=" d1" href="../../../samples/custom-layer.html">Custom Layer</a><a class=" d1" href="../../../samples/speech-similarity.html">Speech Similarity</a><a class=" d1" href="../../../samples/whisper-speech.html">Whisper Speech</a><a class=" d1" href="../../../samples/neural-texture.html">Neural Texture <span class="badge">Experimental</span></a></details><details class="grp" data-k="reference/index"><summary><a class=" d0" href="../../../reference/index.html">Reference</a></summary><a class=" d1" href="../../../reference/api.html">API Cheat Sheet</a><a class=" d1" href="../../../reference/assemblies.html">Assemblies</a><a class=" d1" href="../../../reference/faq.html">FAQ</a><a class=" d1" href="../../../reference/changelog.html">Changelog</a></details>
+          <script>
+(function () {
+  var K = "neuralnet-docs-folds", saved = {};
+  try { saved = JSON.parse(sessionStorage.getItem(K) || "{}"); } catch (e) {}
+  var ds = document.querySelectorAll(".toc.tree details.grp");
+  ds.forEach(function (d) {
+    var k = d.getAttribute("data-k"), forced = d.querySelector("a.cur, a.anc");
+    if (!forced && k in saved) d.open = saved[k];
+    d.addEventListener("toggle", function () {
+      saved[k] = d.open;
+      try { sessionStorage.setItem(K, JSON.stringify(saved)); } catch (e) {}
+    });
+  });
+})();
+</script>
+        </aside>
+        <article class="doc-body">
+<h1>Training from a Dataset</h1>
+<p class="lead muted">Build labeled samples yourself, from code or a CSV file, and train the brain on them without an agent.</p>
+<p>A <a href="../../../getting-started/glossary.html#dataset"><u>dataset</u></a> is a list of <a href="../../../getting-started/glossary.html#sample"><u>samples</u></a>, each an input and the output the network should give. In NeuralNet Pro it is a <code>NeuralDataset</code>: it lives at runtime only, keeps the numbers in flat arrays, and gives every sample a weight. The brain trains on it with its <a href="../index.html#architectures"><u>Low-Level Learning</u></a> method, the same way a trainer round does.</p>
+<h2>When to use it</h2>
+<ul>
+  <li>Your data already exists: a CSV file, a table of stats, a log of recorded play.</li>
+  <li>The full set of cases is small and known, like the truth table of a logic gate.</li>
+  <li>You want to teach the network something before the game starts (a warm start), then let agents go on from there.</li>
+</ul>
+<p>If the right answers only exist while the game runs, an <a href="../../../components/agent-sl.html"><u>AgentSL</u></a> with the <a href="imitation-trainer.html"><u>Imitation Trainer</u></a> is simpler.</p>
+<h2 id="building">Building samples</h2>
+<p>There are two ways to fill a dataset.</p>
+<h3>By name, with the dataset builder</h3>
+<p><code>brain.CreateDatasetBuilder()</code> returns a <code>NeuralDatasetBuilder</code>. You give every input with <code>AddObservation</code> and every output with <code>ExpectedOutput</code>, using the names from the brain's input and output lists, then <code>Bake()</code> turns them into one sample and starts the next. The values go through the same encoding and <a href="../../../getting-started/glossary.html#normalization"><u>normalization</u></a> as live input, so the sample is exactly what the network would see in the game.</p>
+<pre><code>// after the brain has started
+int[] s = brain.Structure;                                   // input size first, output size last
+var dataset = new NeuralDataset("fights", s[0], s[s.Length - 1]);
+var builder = brain.CreateDatasetBuilder("fights");
+
+builder.AddObservation("Enemy", enemy.transform)            // a Transform input
+       .AddObservation("Health", 0.4f)
+       .ExpectedOutput("Action", 2)                          // an Enum output: option 2
+       .Bake(dataset);                                       // one sample; the builder starts empty again
+
+NeuralSample sample = builder.AddObservation("Enemy", other.transform)
+                             .AddObservation("Health", 1f)
+                             .ExpectedOutput("Action", 0)
+                             .Bake();                        // or keep the sample yourself</code></pre>
+<p>Rules the builder checks (it throws and names the valid inputs when one breaks):</p>
+<ul>
+  <li>The brain must have started, and use the typed input and output lists (<b>Add Input</b>, <b>Add Output</b>).</li>
+  <li>Every input and every output is given exactly once per sample.</li>
+  <li><b>Stack Count</b> must be 1: a built sample has no earlier frames.</li>
+</ul>
+<h3>From numbers you already have</h3>
+<p>When you already hold the network-level vectors (the same length as the input and output layer), add them directly: <code>dataset.Add(input, output)</code>. The dataset copies the numbers, so you can reuse your arrays.</p>
+<h2 id="training">Training the dataset</h2>
+<pre><code>var job = brain.TrainDataset(dataset, new DatasetTrainOptions { epochs = 20, validationSplit = 0.1f });
+// later: job.Progress, job.Epoch, job.IsDone, job.TrainLoss, job.ValidationAccuracy, job.Cancel()
+
+DatasetResult result = brain.Evaluate(testSet);              // result.loss, result.accuracy; learns nothing</code></pre>
+<p><code>TrainDataset</code> trains in the background: every frame it spends up to the brain's <b>Frame Budget (ms)</b>, so the game keeps running. <code>TrainDatasetBlocking</code> does the whole run before it returns (the game freezes meanwhile), which suits editor tools. One call counts as one training <a href="../../../getting-started/glossary.html#round"><u>round</u></a> for <b>Max Rounds</b>, <b>Save Every</b> and the <a href="../../../training/training-monitor.html"><u>Training Monitor</u></a>. A brain runs one dataset run at a time; starting a second one while the first is going throws an error.</p>
+<h3>DatasetTrainOptions</h3>
+<table>
+  <tr><th>Field</th><th>Default</th><th>What it does</th></tr>
+  <tr><td><code>epochs</code></td><td>0</td><td>How many times the whole dataset is gone through. 0 = the brain's <b>Epochs</b> (4 by default).</td></tr>
+  <tr><td><code>shuffle</code></td><td>true</td><td>Visit the samples in a new random order every epoch.</td></tr>
+  <tr><td><code>batchSize</code></td><td>0</td><td>Samples between two weight updates (backpropagation only). 0 = the brain's <b>Batch Size</b> (32 by default).</td></tr>
+  <tr><td><code>validationSplit</code></td><td>0</td><td>Share of the samples not trained on, used to check the accuracy. 0.2 = 20%.</td></tr>
+  <tr><td><code>frameBudgetMs</code></td><td>-1</td><td>Milliseconds a frame may spend on this run. 0 = the whole run in one frame. -1 = the brain's <b>Frame Budget (ms)</b>.</td></tr>
+  <tr><td><code>samplesPerPass</code></td><td>16384</td><td>Background training only: a small dataset is trained in passes of at least this many samples, so the loss and accuracy are updated once per pass instead of once per epoch. 1 = measure after every epoch.</td></tr>
+  <tr><td><code>setBrainAccuracy</code></td><td>true</td><td>Show the accuracy measured after each epoch as the brain's <b>Accuracy</b>.</td></tr>
+</table>
+<p>An <a href="../../../getting-started/glossary.html#epoch"><u>epoch</u></a> is one pass over every sample. A small dataset needs more epochs than a large one. Too many epochs on a small dataset lead to <a href="../../../getting-started/glossary.html#overfitting"><u>overfitting</u></a>: the network answers the training samples perfectly and new cases badly. Use <code>validationSplit</code> to see it: when the validation accuracy stops rising while the training accuracy still rises, stop adding epochs.</p>
+<p>The <a href="../../../getting-started/glossary.html#batch"><u>batch</u></a> size is how many samples the network looks at before changing its weights once. Smaller batches give more, noisier updates; larger ones give fewer, smoother updates.</p>
+<h2 id="sample-weights">Sample weights: reward and punishment</h2>
+<p>Every sample has a signed weight, 1 by default: <code>dataset.Add(input, output, weight)</code> or <code>new NeuralSample(input, output, weight)</code>. The error of the sample is multiplied by its weight, so:</p>
+<table>
+  <tr><th>Weight</th><th>Effect</th></tr>
+  <tr><td>1</td><td>A normal sample.</td></tr>
+  <tr><td>2</td><td>Teaches twice as strongly. Use it for important or rare cases.</td></tr>
+  <tr><td>0</td><td>Teaches nothing (the sample stays in the dataset).</td></tr>
+  <tr><td>Negative</td><td>A punishment: pushes the answer <i>away</i> from the sample's output. Use it for "in this situation, do not do this".</td></tr>
+</table>
+<p>Every Low-Level Learning method reads the weight. Backpropagation scales and, for a negative weight, flips the correction. Evolutionary scores its networks with the weighted error. Hebbian and Forward-Forward apply it to their output layer; their hidden layers skip samples with a weight of 0 or less. The reinforcement trainers build their datasets this way too: a step that turned out well gets a positive weight, one that turned out badly a negative one.</p>
+<h2 id="csv">Example: a CSV file</h2>
+<p>The <a href="../../../samples/diabetes.html"><u>Diabetes Prediction</u></a> sample reads <code>diabetes.csv</code> (a header row, then 8 values and an <code>Outcome</code> of 0 or 1 per patient). It parses the numbers with the invariant culture, so a dot is the decimal mark on every PC, keeps 20% of the patients apart for testing (with a fixed seed, so runs repeat), and lets an <code>AgentSL</code> show the network 1000 training patients per frame. The Imitation Trainer learns from those.</p>
+<p>The same data can go straight into a dataset. This script assumes a brain with a Float Array input <code>Patient</code> of length 8 and a Boolean output <code>Diabetes</code>, like the sample:</p>
+<pre><code>using System.Collections;
+using System.Globalization;
+using Gtion.NeuralNetwork;
+using UnityEngine;
+
+public class CsvTraining : MonoBehaviour
+{
+    [SerializeField] private NeuralBrainComponent brainComponent;
+    [SerializeField] private TextAsset csvFile;
+
+    private IEnumerator Start()
+    {
+        while (!brainComponent.IsInitialized) yield return null;   // the builder needs a started brain
+        var brain = brainComponent.Brain;
+
+        int[] s = brain.Structure;
+        var all = new NeuralDataset("patients", s[0], s[s.Length - 1]);
+        var builder = brain.CreateDatasetBuilder("patients");
+        var values = new float[8];
+
+        string[] lines = csvFile.text.Split('\n');
+        for (int i = 1; i &lt; lines.Length; i++)                       // line 0 is the header
+        {
+            string line = lines[i].Trim();
+            if (line.Length == 0) continue;
+            string[] fields = line.Split(',');
+            for (int j = 0; j &lt; 8; j++) values[j] = float.Parse(fields[j], CultureInfo.InvariantCulture);
+            bool outcome = float.Parse(fields[8], CultureInfo.InvariantCulture) &gt;= 0.5f;
+
+            builder.AddObservation("Patient", values)
+                   .ExpectedOutput("Diabetes", outcome)
+                   .Bake(all);
+        }
+
+        all.Split(0.2f, out var train, out var test);                // 20% kept apart for testing
+        var job = brain.TrainDataset(train, new DatasetTrainOptions { epochs = 50 });
+        while (!job.IsDone) yield return null;
+
+        DatasetResult result = brain.Evaluate(test);
+        Debug.Log($"Test accuracy: {result.accuracy:P0} on {result.count} patients");
+    }
+}</code></pre>
+<h2>Tips</h2>
+<ul>
+  <li><b>Keep normalization stable.</b> An input whose normalization learns its range (Percentile, MinMax, MeanStd) scales a sample with the range known at the moment it is baked, so samples baked at different times are scaled differently. The builder warns about it. For a dataset you build ahead of time, set those inputs to <b>Fixed</b> or <b>None</b>.</li>
+  <li><b>Sizes must match.</b> The dataset's input and output sizes must equal the network's input and output layer. Make it from <code>brain.Structure</code> as above.</li>
+  <li><b>Auto Round off.</b> If the brain also has agents sending samples, switch the trainer's <b>Auto Round</b> off while you train your own datasets, as the <a href="../../../samples/logic-operation.html"><u>Logic Operation</u></a> sample does in its Dataset mode.</li>
+  <li><b>Test on data the network never saw.</b> Accuracy on the training samples says little; keep a test set apart, as above.</li>
+</ul>
+<h2>Related pages</h2>
+<ul>
+  <li><a href="imitation-trainer.html"><u>Imitation Trainer</u></a>: let agents collect the samples while the game runs.</li>
+  <li><a href="../../io/neural-input.html"><u>Neural Input</u></a>: the input list, its names and normalization.</li>
+  <li><a href="../../../samples/diabetes.html"><u>Diabetes Prediction</u></a> and <a href="../../../samples/logic-operation.html"><u>Logic Operation</u></a>: datasets in practice.</li>
+</ul>
+          <div class="pager"><a href="imitation-trainer.html"><small>Previous</small>Imitation Trainer</a><a class="next" href="supervised-trainer.html"><small>Next</small>Supervised Trainer</a></div>
+        </article>
+      </div>
+    </div>
+  </section>
+</main>
+<footer>
+  <div class="container">
+    <span>&copy; 2026 Gtion Production</span>
+    <span><a href="https://discord.gg/cDRUHZj9ks">Discord</a> &nbsp;&middot;&nbsp; <a href="#">Privacy Policy</a> &nbsp;&middot;&nbsp; <a href="#">Terms</a></span>
+  </div>
+</footer>
+<script src="../../../../../../assets/js/mobile-nav.js"></script>
+</body>
+</html>

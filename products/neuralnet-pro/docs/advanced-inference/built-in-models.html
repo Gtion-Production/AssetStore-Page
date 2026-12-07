@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Built-in Models &ndash; NeuralNet Pro Documentation</title>
+<link rel="icon" type="image/png" href="../../../../assets/logo/favicon.png">
+<meta name="description" content="Two frozen MobileNet image encoders ship with NeuralNet Pro and turn a picture into a few hundred numbers an agent can learn from.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;700&family=Poppins:wght@600;700&display=optional" rel="stylesheet">
+<link rel="stylesheet" href="../../../../assets/css/product.css">
+<script src="../../../../assets/js/docs-nav.js" defer></script>
+</head>
+<body>
+<header>
+  <div class="container">
+    <a class="logo" href="../../../../index.html" aria-label="GTION Game Studio"><img src="../../../../assets/logo/gtion-logo.png" alt="GTION Game Studio"></a>
+    <nav>
+      <a href="../../../../index.html#home">Home</a>
+      <a href="../../../../index.html#about">About</a>
+      <a class="active" href="../../../../index.html#products">Products</a>
+      <a href="../../../../index.html#news">News</a>
+      <a href="../../../../index.html#contact">Contact Us</a>
+    </nav>
+  </div>
+</header>
+<main>
+  <section>
+    <div class="container wide">
+      <div class="crumbs"><a href="../../../../index.html#products">Products</a> / <a href="../../../../products/neuralnet-pro/index.html">NeuralNet Pro</a> / <a href="../index.html">Documentation</a> / <a href="index.html">Advanced Inference</a> / Built-in Models</div>
+      <div class="docs">
+        <aside class="toc tree" aria-label="Documentation">
+          <b>Documentation</b>
+          <a class=" d0" href="../index.html">Overview</a><details class="grp" data-k="getting-started/index"><summary><a class=" d0" href="../getting-started/index.html">Getting Started</a></summary><a class=" d1" href="../getting-started/installation.html">Installation</a><a class=" d1" href="../getting-started/quick-start.html">Quick Start</a><a class=" d1" href="../getting-started/core-concepts.html">Core Concepts</a><a class=" d1" href="../getting-started/glossary.html">Glossary</a></details><details class="grp" data-k="benchmark/index"><summary><a class=" d0" href="../benchmark/index.html">Benchmark</a></summary><a class=" d1" href="../benchmark/execution-modes.html">Execution Modes</a><a class=" d1" href="../benchmark/inference.html">Inference Speed</a><a class=" d1" href="../benchmark/training.html">Training Speed</a><a class=" d1" href="../benchmark/compare.html">Compare</a></details><details class="grp" data-k="components/index"><summary><a class=" d0" href="../components/index.html">Unity Components</a></summary><a class=" d1" href="../components/neural-brain.html">NeuralBrain</a><a class=" d1" href="../components/brain-as-function.html">Brain as a Function</a><a class=" d1" href="../components/neural-brain-component.html">NeuralBrainComponent</a><a class=" d1" href="../components/agent.html">Agent</a><a class=" d1" href="../components/agent-sl.html">AgentSL</a><a class=" d1" href="../components/agent-rl.html">AgentRL</a></details><details class="grp" data-k="neural-network/index"><summary><a class=" d0" href="../neural-network/index.html">Neural Network</a></summary><details class="grp" data-k="neural-network/learning/index"><summary><a class=" d1" href="../neural-network/learning/index.html">Learning</a></summary><details class="grp" data-k="neural-network/learning/supervised/index"><summary><a class=" d2" href="../neural-network/learning/supervised/index.html">Supervised Learning</a></summary><a class=" d3" href="../neural-network/learning/supervised/imitation-trainer.html">Imitation Trainer</a><a class=" d3" href="../neural-network/learning/supervised/datasets.html">Training from a Dataset</a><a class=" d3" href="../neural-network/learning/supervised/supervised-trainer.html">Supervised Trainer</a><a class=" d3" href="../neural-network/learning/supervised/dataset-round-trainer.html">Dataset Round Trainer</a></details><details class="grp" data-k="neural-network/learning/unsupervised/index"><summary><a class=" d2" href="../neural-network/learning/unsupervised/index.html">Unsupervised Learning</a></summary><a class=" d3" href="../neural-network/learning/unsupervised/autoencoder-trainer.html">Autoencoder Trainer</a></details><details class="grp" data-k="neural-network/learning/reinforcement/index"><summary><a class=" d2" href="../neural-network/learning/reinforcement/index.html">Reinforcement Learning</a></summary><a class=" d3" href="../neural-network/learning/reinforcement/policy-gradient.html">Policy Gradient Trainer</a><a class=" d3" href="../neural-network/learning/reinforcement/a2c.html">A2C Trainer</a><a class=" d3" href="../neural-network/learning/reinforcement/ppo.html">PPO Trainer</a><a class=" d3" href="../neural-network/learning/reinforcement/replay-buffer.html">Replay Buffer Trainer</a><a class=" d3" href="../neural-network/learning/reinforcement/experience-replay.html">Experience Replay Trainer</a><a class=" d3" href="../neural-network/learning/reinforcement/exploration.html">Exploration and Learning Settings</a><a class=" d3" href="../neural-network/learning/reinforcement/memory.html">Memory in Reinforcement Learning</a></details></details><details class="grp" data-k="neural-network/io/index"><summary><a class=" d1" href="../neural-network/io/index.html">Neural I/O</a></summary><a class=" d2" href="../neural-network/io/neural-input.html">Neural Input</a><a class=" d2" href="../neural-network/io/input-images.html">Image Input</a><a class=" d2" href="../neural-network/io/input-rays.html">Ray Sensor Input</a><a class=" d2" href="../neural-network/io/input-sensors.html">Sensor Inputs</a><a class=" d2" href="../neural-network/io/input-text-audio.html">Text and Audio Input</a><a class=" d2" href="../neural-network/io/hidden-layer.html">Hidden Layer</a><a class=" d2" href="../neural-network/io/neural-output.html">Neural Output</a></details><details class="grp" data-k="neural-network/layers/index"><summary><a class=" d1" href="../neural-network/layers/index.html">Neural Layer</a></summary><a class=" d2" href="../neural-network/layers/hidden-layers.html">Hidden Layers</a><a class=" d2" href="../neural-network/layers/sequence-layers.html">Sequence and Memory Layers</a><a class=" d2" href="../neural-network/layers/attention-layers.html">Attention Layers</a><a class=" d2" href="../neural-network/layers/custom-layer.html">Creating a Custom Layer</a><a class=" d2" href="../neural-network/layers/activation-functions.html">Activation Functions</a></details></details><details class="grp" data-k="training/index"><summary><a class=" d0" href="../training/index.html">Training</a></summary><a class=" d1" href="../training/execution.html">Training Execution Mode</a><a class=" d1" href="../training/self-training.html">Self-Training</a><a class=" d1" href="../training/low-level.html">Low-Level Training</a><a class=" d1" href="../training/models.html">Model Files</a><a class=" d1" href="../training/training-monitor.html">Training Monitor</a></details><details class="grp" data-k="advanced-inference/index" open><summary><a class="anc d0" href="index.html">Advanced Inference</a></summary><a class=" d1" href="inference-engine.html">Unity Inference Engine</a><a class=" d1" href="onnx-models.html">ONNX Models</a><a class=" d1" href="hugging-face.html">Hugging Face</a><a class="cur d1" href="built-in-models.html">Built-in Models</a><a class=" d1" href="speech.html">Speech</a></details><details class="grp" data-k="neural-texture/index"><summary><a class=" d0" href="../neural-texture/index.html">Neural Texture Compression <span class="badge">Experimental</span></a></summary><a class=" d1" href="../neural-texture/bake.html">Baking a Neural Texture</a><a class=" d1" href="../neural-texture/rendering.html">Showing a Neural Texture</a></details><a class=" d0" href="../common-problems/index.html">Common Problems</a><details class="grp" data-k="samples/index"><summary><a class=" d0" href="../samples/index.html">Samples</a></summary><a class=" d1" href="../samples/logic-operation.html">Logic Operation</a><a class=" d1" href="../samples/diabetes.html">Diabetes Prediction</a><a class=" d1" href="../samples/autoencoder.html">Autoencoder</a><a class=" d1" href="../samples/path-finding.html">Path Finding</a><a class=" d1" href="../samples/balancing.html">Balancing</a><a class=" d1" href="../samples/ping-pong.html">Ping Pong</a><a class=" d1" href="../samples/shape-recognition.html">Shape Recognition</a><a class=" d1" href="../samples/number-recognition.html">Number Recognition</a><a class=" d1" href="../samples/image-autoencoder.html">Image Autoencoder</a><a class=" d1" href="../samples/racing-2d.html">Racing 2D</a><a class=" d1" href="../samples/attention.html">Attention</a><a class=" d1" href="../samples/custom-layer.html">Custom Layer</a><a class=" d1" href="../samples/speech-similarity.html">Speech Similarity</a><a class=" d1" href="../samples/whisper-speech.html">Whisper Speech</a><a class=" d1" href="../samples/neural-texture.html">Neural Texture <span class="badge">Experimental</span></a></details><details class="grp" data-k="reference/index"><summary><a class=" d0" href="../reference/index.html">Reference</a></summary><a class=" d1" href="../reference/api.html">API Cheat Sheet</a><a class=" d1" href="../reference/assemblies.html">Assemblies</a><a class=" d1" href="../reference/faq.html">FAQ</a><a class=" d1" href="../reference/changelog.html">Changelog</a></details>
+          <script>
+(function () {
+  var K = "neuralnet-docs-folds", saved = {};
+  try { saved = JSON.parse(sessionStorage.getItem(K) || "{}"); } catch (e) {}
+  var ds = document.querySelectorAll(".toc.tree details.grp");
+  ds.forEach(function (d) {
+    var k = d.getAttribute("data-k"), forced = d.querySelector("a.cur, a.anc");
+    if (!forced && k in saved) d.open = saved[k];
+    d.addEventListener("toggle", function () {
+      saved[k] = d.open;
+      try { sessionStorage.setItem(K, JSON.stringify(saved)); } catch (e) {}
+    });
+  });
+})();
+</script>
+        </aside>
+        <article class="doc-body">
+<h1>Built-in Models</h1>
+<p class="lead muted">Two frozen MobileNet image encoders ship with NeuralNet Pro and turn a picture into a few hundred numbers an agent can learn from.</p>
+<p>A picture has far too many values for a small network: a 128 x 128 color image is 49,152 numbers. An <b>image encoder</b> is a trained model that turns a picture into a short list of numbers that describe what is in it. A small network learns much faster from that list than from raw pixels.</p>
+<p>NeuralNet Pro ships two encoders as ONNX files in the <code>Built-in Model</code> folder of the package. They are <b>frozen</b>: NeuralNet Pro never trains them, it only runs them. They run on the <a href="inference-engine.html"><u>Unity Inference Engine</u></a>, on the GPU, or on the CPU where the device has no compute shaders.</p>
+<h2 id="models">The two encoders</h2>
+<table>
+  <tr><th>Input type in the Add Input menu</th><th>Numbers out</th><th>File</th><th>Notes</th></tr>
+  <tr><td><b>Image/MobileNetV3-Small (Inference Engine)</b></td><td>576</td><td><code>MobileNetV3-Small/MobileNetV3-Small.onnx</code>, 3.7 MB</td><td>Small and fast</td></tr>
+  <tr><td><b>Image/MobileNetV2 (Inference Engine)</b></td><td>1280</td><td><code>MobileNetV2/MobileNetV2.onnx</code>, 8.9 MB</td><td>A little slower, a little more detail</td></tr>
+</table>
+<p>Both were trained on ImageNet-1k (a large set of labeled photos) and come from the timm library. Their weights are licensed Apache-2.0. Each folder holds the model, its <code>LICENSE-Apache-2.0.txt</code> and its <code>NOTICE.txt</code>. Keep the licence and notice next to the model, and repeat the notice where you credit third-party content.</p>
+<p>A picture goes in with values from 0 to 1, at any width and height. The color normalization the models were trained with is inside the model, so you give the plain texture.</p>
+<h2 id="use">Use one</h2>
+<ol>
+  <li>On a brain in Generic mode, press <b>Add Input</b> and pick one of the Image inputs above. The input finds its model file for you and keeps it, so a build includes it.</li>
+  <li>Set <b>Size</b> (default 128): the picture is resized to this many pixels per side before the encoder sees it. Smaller is faster. 128 is enough to see a scene; 224 is the size the encoders were made for.</li>
+  <li>Set <b>Refresh Every</b> (default 1) to look at the picture only every N calls. The other calls keep the last result, which is the cheap way to look less often.</li>
+  <li>In your agent, give the picture with <code>SetImage("name", texture)</code>. <code>SetImageAsync</code> lets the frame go on while the GPU works and fills the input a frame or two later.</li>
+</ol>
+<img src="img/image-input-mobilenet.png" alt="Neural Input section in Generic mode with a Camera input of type MobileNetV3-Small (Inference Engine) unfolded: Size 128, Refresh Every 1 and the Model field set to MobileNetV3-Small" style="cursor:zoom-in;display:block;width:100%;max-width:620px;height:auto;border-radius:4px;margin:10px 0 0">
+<p>The <a href="../neural-network/io/input-images.html"><u>Image Input</u></a> page covers image inputs in full, including normalization and the options shared with <b>Image/Raw Pixels</b>.</p>
+<h2 id="speed">Speed</h2>
+<p>Measured in the Editor on an RTX 3060 Laptop GPU (D3D12): about 3 to 4 ms per picture. Each call waits for the GPU result, so this is the delay of one call, not how many pictures per second the GPU can handle. Use <code>SetImageAsync</code> or a higher <b>Refresh Every</b> when many agents look at pictures.</p>
+<p>The encoders were checked against onnxruntime on the same picture: the output vectors match (cosine similarity 1.0000000, largest difference 1.2e-5).</p>
+<h2 id="custom">Your own encoder</h2>
+<p>Add <b>Image/Custom ONNX (Inference Engine)</b> and drop your <code>.onnx</code> into its <b>Model</b> field. The model must take a picture shaped 1 x 3 x H x W with values from 0 to 1 and give one list of numbers per picture. The number of network inputs is read from the model.</p>
+<h2>Without the Inference Engine</h2>
+<p><b>Image/Raw Pixels</b> needs no model and no package: it resizes the picture on the GPU and gives the pixels themselves (Size x Size x 3 numbers). It only suits tiny pictures, because the network then has to learn from raw pixels.</p>
+          <div class="pager"><a href="hugging-face.html"><small>Previous</small>Hugging Face</a><a class="next" href="speech.html"><small>Next</small>Speech</a></div>
+        </article>
+      </div>
+    </div>
+  </section>
+</main>
+<footer>
+  <div class="container">
+    <span>&copy; 2026 Gtion Production</span>
+    <span><a href="https://discord.gg/cDRUHZj9ks">Discord</a> &nbsp;&middot;&nbsp; <a href="#">Privacy Policy</a> &nbsp;&middot;&nbsp; <a href="#">Terms</a></span>
+  </div>
+</footer>
+<script src="../../../../assets/js/mobile-nav.js"></script>
+</body>
+</html>

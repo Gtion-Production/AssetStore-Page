@@ -107,6 +107,8 @@ footer a:hover { color: #fff; }
 .toc.tree a { padding: 5px 0 5px 12px; line-height: 1.4; }
 .toc.tree a.d1 { padding-left: 28px; font-size: 13px; }
 .toc.tree a.d2 { padding-left: 44px; font-size: 13px; }
+.toc.tree a.d3 { padding-left: 60px; font-size: 13px; }
+.toc.tree .badge { margin: 0 0 0 6px; padding: 0 6px; font-size: 9px; vertical-align: 1px; }
 .toc.tree a.anc { color: #000; font-weight: 700; }
 .toc.tree a.cur { color: #000; font-weight: 700; border-color: var(--accent); background: #eef8ff; }
 .doc-body h1 { margin-bottom: 8px; }

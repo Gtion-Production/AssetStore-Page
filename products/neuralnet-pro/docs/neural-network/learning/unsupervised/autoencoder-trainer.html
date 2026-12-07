@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Autoencoder Trainer &ndash; NeuralNet Pro Documentation</title>
+<link rel="icon" type="image/png" href="../../../../../../assets/logo/favicon.png">
+<meta name="description" content="Collects what the agents observe and trains the network to rebuild it, with no labels.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;700&family=Poppins:wght@600;700&display=optional" rel="stylesheet">
+<link rel="stylesheet" href="../../../../../../assets/css/product.css">
+<script src="../../../../../../assets/js/docs-nav.js" defer></script>
+</head>
+<body>
+<header>
+  <div class="container">
+    <a class="logo" href="../../../../../../index.html" aria-label="GTION Game Studio"><img src="../../../../../../assets/logo/gtion-logo.png" alt="GTION Game Studio"></a>
+    <nav>
+      <a href="../../../../../../index.html#home">Home</a>
+      <a href="../../../../../../index.html#about">About</a>
+      <a class="active" href="../../../../../../index.html#products">Products</a>
+      <a href="../../../../../../index.html#news">News</a>
+      <a href="../../../../../../index.html#contact">Contact Us</a>
+    </nav>
+  </div>
+</header>
+<main>
+  <section>
+    <div class="container wide">
+      <div class="crumbs"><a href="../../../../../../index.html#products">Products</a> / <a href="../../../../../../products/neuralnet-pro/index.html">NeuralNet Pro</a> / <a href="../../../index.html">Documentation</a> / <a href="../../index.html">Neural Network</a> / <a href="../index.html">Learning</a> / <a href="index.html">Unsupervised Learning</a> / Autoencoder Trainer</div>
+      <div class="docs">
+        <aside class="toc tree" aria-label="Documentation">
+          <b>Documentation</b>
+          <a class=" d0" href="../../../index.html">Overview</a><details class="grp" data-k="getting-started/index"><summary><a class=" d0" href="../../../getting-started/index.html">Getting Started</a></summary><a class=" d1" href="../../../getting-started/installation.html">Installation</a><a class=" d1" href="../../../getting-started/quick-start.html">Quick Start</a><a class=" d1" href="../../../getting-started/core-concepts.html">Core Concepts</a><a class=" d1" href="../../../getting-started/glossary.html">Glossary</a></details><details class="grp" data-k="benchmark/index"><summary><a class=" d0" href="../../../benchmark/index.html">Benchmark</a></summary><a class=" d1" href="../../../benchmark/execution-modes.html">Execution Modes</a><a class=" d1" href="../../../benchmark/inference.html">Inference Speed</a><a class=" d1" href="../../../benchmark/training.html">Training Speed</a><a class=" d1" href="../../../benchmark/compare.html">Compare</a></details><details class="grp" data-k="components/index"><summary><a class=" d0" href="../../../components/index.html">Unity Components</a></summary><a class=" d1" href="../../../components/neural-brain.html">NeuralBrain</a><a class=" d1" href="../../../components/brain-as-function.html">Brain as a Function</a><a class=" d1" href="../../../components/neural-brain-component.html">NeuralBrainComponent</a><a class=" d1" href="../../../components/agent.html">Agent</a><a class=" d1" href="../../../components/agent-sl.html">AgentSL</a><a class=" d1" href="../../../components/agent-rl.html">AgentRL</a></details><details class="grp" data-k="neural-network/index" open><summary><a class="anc d0" href="../../index.html">Neural Network</a></summary><details class="grp" data-k="neural-network/learning/index" open><summary><a class="anc d1" href="../index.html">Learning</a></summary><details class="grp" data-k="neural-network/learning/supervised/index"><summary><a class=" d2" href="../supervised/index.html">Supervised Learning</a></summary><a class=" d3" href="../supervised/imitation-trainer.html">Imitation Trainer</a><a class=" d3" href="../supervised/datasets.html">Training from a Dataset</a><a class=" d3" href="../supervised/supervised-trainer.html">Supervised Trainer</a><a class=" d3" href="../supervised/dataset-round-trainer.html">Dataset Round Trainer</a></details><details class="grp" data-k="neural-network/learning/unsupervised/index" open><summary><a class="anc d2" href="index.html">Unsupervised Learning</a></summary><a class="cur d3" href="autoencoder-trainer.html">Autoencoder Trainer</a></details><details class="grp" data-k="neural-network/learning/reinforcement/index"><summary><a class=" d2" href="../reinforcement/index.html">Reinforcement Learning</a></summary><a class=" d3" href="../reinforcement/policy-gradient.html">Policy Gradient Trainer</a><a class=" d3" href="../reinforcement/a2c.html">A2C Trainer</a><a class=" d3" href="../reinforcement/ppo.html">PPO Trainer</a><a class=" d3" href="../reinforcement/replay-buffer.html">Replay Buffer Trainer</a><a class=" d3" href="../reinforcement/experience-replay.html">Experience Replay Trainer</a><a class=" d3" href="../reinforcement/exploration.html">Exploration and Learning Settings</a><a class=" d3" href="../reinforcement/memory.html">Memory in Reinforcement Learning</a></details></details><details class="grp" data-k="neural-network/io/index"><summary><a class=" d1" href="../../io/index.html">Neural I/O</a></summary><a class=" d2" href="../../io/neural-input.html">Neural Input</a><a class=" d2" href="../../io/input-images.html">Image Input</a><a class=" d2" href="../../io/input-rays.html">Ray Sensor Input</a><a class=" d2" href="../../io/input-sensors.html">Sensor Inputs</a><a class=" d2" href="../../io/input-text-audio.html">Text and Audio Input</a><a class=" d2" href="../../io/hidden-layer.html">Hidden Layer</a><a class=" d2" href="../../io/neural-output.html">Neural Output</a></details><details class="grp" data-k="neural-network/layers/index"><summary><a class=" d1" href="../../layers/index.html">Neural Layer</a></summary><a class=" d2" href="../../layers/hidden-layers.html">Hidden Layers</a><a class=" d2" href="../../layers/sequence-layers.html">Sequence and Memory Layers</a><a class=" d2" href="../../layers/attention-layers.html">Attention Layers</a><a class=" d2" href="../../layers/custom-layer.html">Creating a Custom Layer</a><a class=" d2" href="../../layers/activation-functions.html">Activation Functions</a></details></details><details class="grp" data-k="training/index"><summary><a class=" d0" href="../../../training/index.html">Training</a></summary><a class=" d1" href="../../../training/execution.html">Training Execution Mode</a><a class=" d1" href="../../../training/self-training.html">Self-Training</a><a class=" d1" href="../../../training/low-level.html">Low-Level Training</a><a class=" d1" href="../../../training/models.html">Model Files</a><a class=" d1" href="../../../training/training-monitor.html">Training Monitor</a></details><details class="grp" data-k="advanced-inference/index"><summary><a class=" d0" href="../../../advanced-inference/index.html">Advanced Inference</a></summary><a class=" d1" href="../../../advanced-inference/inference-engine.html">Unity Inference Engine</a><a class=" d1" href="../../../advanced-inference/onnx-models.html">ONNX Models</a><a class=" d1" href="../../../advanced-inference/hugging-face.html">Hugging Face</a><a class=" d1" href="../../../advanced-inference/built-in-models.html">Built-in Models</a><a class=" d1" href="../../../advanced-inference/speech.html">Speech</a></details><details class="grp" data-k="neural-texture/index"><summary><a class=" d0" href="../../../neural-texture/index.html">Neural Texture Compression <span class="badge">Experimental</span></a></summary><a class=" d1" href="../../../neural-texture/bake.html">Baking a Neural Texture</a><a class=" d1" href="../../../neural-texture/rendering.html">Showing a Neural Texture</a></details><a class=" d0" href="../../../common-problems/index.html">Common Problems</a><details class="grp" data-k="samples/index"><summary><a class=" d0" href="../../../samples/index.html">Samples</a></summary><a class=" d1" href="../../../samples/logic-operation.html">Logic Operation</a><a class=" d1" href="../../../samples/diabetes.html">Diabetes Prediction</a><a class=" d1" href="../../../samples/autoencoder.html">Autoencoder</a><a class=" d1" href="../../../samples/path-finding.html">Path Finding</a><a class=" d1" href="../../../samples/balancing.html">Balancing</a><a class=" d1" href="../../../samples/ping-pong.html">Ping Pong</a><a class=" d1" href="../../../samples/shape-recognition.html">Shape Recognition</a><a class=" d1" href="../../../samples/number-recognition.html">Number Recognition</a><a class=" d1" href="../../../samples/image-autoencoder.html">Image Autoencoder</a><a class=" d1" href="../../../samples/racing-2d.html">Racing 2D</a><a class=" d1" href="../../../samples/attention.html">Attention</a><a class=" d1" href="../../../samples/custom-layer.html">Custom Layer</a><a class=" d1" href="../../../samples/speech-similarity.html">Speech Similarity</a><a class=" d1" href="../../../samples/whisper-speech.html">Whisper Speech</a><a class=" d1" href="../../../samples/neural-texture.html">Neural Texture <span class="badge">Experimental</span></a></details><details class="grp" data-k="reference/index"><summary><a class=" d0" href="../../../reference/index.html">Reference</a></summary><a class=" d1" href="../../../reference/api.html">API Cheat Sheet</a><a class=" d1" href="../../../reference/assemblies.html">Assemblies</a><a class=" d1" href="../../../reference/faq.html">FAQ</a><a class=" d1" href="../../../reference/changelog.html">Changelog</a></details>
+          <script>
+(function () {
+  var K = "neuralnet-docs-folds", saved = {};
+  try { saved = JSON.parse(sessionStorage.getItem(K) || "{}"); } catch (e) {}
+  var ds = document.querySelectorAll(".toc.tree details.grp");
+  ds.forEach(function (d) {
+    var k = d.getAttribute("data-k"), forced = d.querySelector("a.cur, a.anc");
+    if (!forced && k in saved) d.open = saved[k];
+    d.addEventListener("toggle", function () {
+      saved[k] = d.open;
+      try { sessionStorage.setItem(K, JSON.stringify(saved)); } catch (e) {}
+    });
+  });
+})();
+</script>
+        </aside>
+        <article class="doc-body">
+<h1>Autoencoder Trainer</h1>
+<p class="lead muted">Collects what the agents observe and trains the network to rebuild it, with no labels.</p>
+<p>The Autoencoder Trainer (<code>AutoencoderTrainer</code>) is the unsupervised trainer of NeuralNet Pro. It turns the network into an <a href="../../../getting-started/glossary.html#autoencoder"><u>autoencoder</u></a>: a network trained to give back its own input. Because the middle of the network is narrower than the input, the network cannot just copy the numbers through. It has to learn a short description of them, and that short description (the <a href="../../../getting-started/glossary.html#latent"><u>latent</u></a> code) is what the middle layer holds.</p>
+<h2 id="what-it-does">What it does</h2>
+<ol>
+  <li><b>Collect.</b> While the brain trains, every run of any agent sends what it observed (the network's input). The agent needs no <code>OnExpectedOutput</code> and no learning code.</li>
+  <li><b>Keep.</b> Observations go into a buffer that keeps the newest <b>Max Samples</b>. When it is full, the oldest are dropped.</li>
+  <li><b>Train in rounds.</b> After <b>Round Interval</b> new observations, a round starts. Every kept observation becomes a sample whose input and right answer are the same observation, and the brain trains on them with its <a href="../index.html#architectures"><u>Low-Level Learning</u></a> method. If denoising is on, the input copy is damaged first, while the answer stays clean.</li>
+</ol>
+<p>The round cycle is the one of every <a href="../supervised/dataset-round-trainer.html"><u>Dataset Round Trainer</u></a>.</p>
+<h2 id="analogy">Analogy</h2>
+<p>A student looks at a picture for a few seconds, then has to redraw it from memory using only the notes that fit on a small notepad. To fit it, the student learns what matters about pictures like it and what is just detail. After many pictures, the notes alone are enough to redraw a new one.</p>
+<h2>When to use it</h2>
+<ul>
+  <li><b>Spotting the unusual:</b> a situation the network rebuilds badly is one it has not seen before. Compare what went in with what came out.</li>
+  <li><b>Compressing:</b> a long list of sensor values becomes a few numbers that still describe the situation.</li>
+  <li><b>Cleaning noisy readings:</b> train with <b>Input Noise</b> on, give it a noisy value, read back the clean one.</li>
+</ul>
+<p><b>Not for:</b> tasks where you have the right answers (use the <a href="../supervised/imitation-trainer.html"><u>Imitation Trainer</u></a>) or can only score the result (use a <a href="../reinforcement/index.html"><u>reinforcement trainer</u></a>).</p>
+<h2 id="setup">Setup</h2>
+<ol>
+  <li>On the <code>NeuralBrain</code>, in <b>SETUP</b>, set <b>Learning Type</b> to <b>Unsupervised</b>. The <b>Trainer</b> becomes <b>Autoencoder Trainer</b>.</li>
+  <li>Give the network <b>as many outputs as inputs</b>. If they differ, the console says so once and no round starts until they match.</li>
+  <li>Make the <a href="../../io/hidden-layer.html"><u>hidden layers</u></a> narrow in the middle, for example 4 &rarr; 6 &rarr; 2 &rarr; 6 &rarr; 4 in the Autoencoder sample. The narrowest layer decides how short the code is.</li>
+  <li>Pick an <b>output activation</b> (see <a href="../../layers/activation-functions.html"><u>Activation Functions</u></a>) that can reach your inputs. The default Sigmoid only gives 0 to 1. If your (normalized) inputs can be negative, use Linear, or Tanh while they stay within -1 to 1. Otherwise the loss stops falling. The console warns once when observations are out of reach.</li>
+  <li>Add any agent that observes something, switch training on, and press Play.</li>
+</ol>
+<img src="img/autoencoder-trainer-inspector.png" alt="AUTOENCODER TRAINER section of the Autoencoder sample brain with the Rounds, Data and Denoising groups open" style="cursor:zoom-in;display:block;width:100%;max-width:620px;height:auto;border-radius:4px;margin:10px 0 0">
+<h3>Trainer settings</h3>
+<table>
+  <tr><th>Group</th><th>Setting</th><th>Default</th><th>What it does</th></tr>
+  <tr><td>Rounds</td><td><b>Auto Round</b></td><td>On</td><td>Start rounds by itself while the brain trains. Off: only when you call <code>TrainRound()</code>.</td></tr>
+  <tr><td>Rounds</td><td><b>Round Interval (observations)</b></td><td>256</td><td>How many new observations start a round.</td></tr>
+  <tr><td>Data</td><td><b>Shuffle</b></td><td>On</td><td>Visit the observations in a new random order every epoch.</td></tr>
+  <tr><td>Data</td><td><b>Validation Split</b></td><td>0</td><td>Share of the observations not trained on, used to check how well new ones are rebuilt. 0.2 = 20%.</td></tr>
+  <tr><td>Data</td><td><b>Max Samples</b></td><td>10000</td><td>Most observations kept. When full, the oldest are dropped.</td></tr>
+  <tr><td>Denoising</td><td><b>Input Noise</b></td><td>0 (off)</td><td>Random noise added to the network's input in every round; the target stays clean. In input units: 0.1 is a tenth of a unit of the input range. Range 0 to 1.</td></tr>
+  <tr><td>Denoising</td><td><b>Input Dropout</b></td><td>0 (off)</td><td>Share of the input values set to 0 in every round; the target stays clean. 0.2 = one value in five. Range 0 to 0.9.</td></tr>
+</table>
+<p>The brain's <b>Epochs</b>, <b>Batch Size</b> and <b>Frame Budget (ms)</b> shape each round as for the <a href="../supervised/imitation-trainer.html"><u>Imitation Trainer</u></a>. An <a href="../../../getting-started/glossary.html#epoch"><u>epoch</u></a> is one pass over every kept observation; more epochs learn more per round but make rounds longer.</p>
+<h3 id="denoising">Why damage the input?</h3>
+<p>Without denoising, a network with enough room may learn to pass the numbers straight through instead of learning how they relate. With <b>Input Noise</b> or <b>Input Dropout</b> the network sees a damaged copy and must still rebuild the clean one, so it has to learn how the values belong together. The damage is new in every round. Start small and raise it slowly: with too much damage the network cannot tell what the input was.</p>
+<h2 id="loss">Reading the result</h2>
+<p>The <a href="../../../getting-started/glossary.html#loss"><u>loss</u></a> in the <a href="../../../training/training-monitor.html"><u>Training Monitor</u></a> (<b>Loss (dataset)</b>) is the reconstruction error (how badly the network rebuilt its input): on average, how far the rebuilt values are from the observed ones. It should fall as the network learns. If it stops early at a high value, check the output activation and the network width first.</p>
+<h2 id="example">Code example</h2>
+<p>An agent that observes four numbers that are really only two, as in the <a href="../../../samples/autoencoder.html"><u>Autoencoder</u></a> sample, and measures how well the network rebuilds them. The brain has a Float Array input <code>Signal</code> of length 4 and a Float Array output <code>Rebuilt</code> of length 4.</p>
+<pre><code>using System.Collections.Generic;
+using Gtion.NeuralNetwork;
+using UnityEngine;
+
+public class SignalAgent : Agent
+{
+    private readonly float[] signal = new float[4];
+    private readonly List&lt;float&gt; rebuilt = new List&lt;float&gt;(4);
+
+    public float LastError { get; private set; }
+
+    protected override void OnInput(NeuralInput input)
+    {
+        float a = Random.value, b = Random.value;
+        signal[0] = a;
+        signal[1] = b;
+        signal[2] = (a + b) * 0.5f;
+        signal[3] = (a - b + 1f) * 0.5f;
+        input.SetFloats("Signal", signal);              // that is all: the trainer collects it
+    }
+
+    protected override void OnOutput(NeuralOutput output)
+    {
+        output.GetFloats("Rebuilt", rebuilt);
+        float sum = 0f;
+        for (int i = 0; i &lt; signal.Length; i++) sum += (rebuilt[i] - signal[i]) * (rebuilt[i] - signal[i]);
+        LastError = sum / signal.Length;                 // high = something the network has not seen
+    }
+}</code></pre>
+<p>From code, the settings are properties: <code>brain.FindTrainer&lt;AutoencoderTrainer&gt;()</code> gives <code>MaxSamples</code>, <code>InputNoise</code> and <code>InputDropout</code>, plus <code>TrainRound()</code> and the other <a href="../supervised/dataset-round-trainer.html#example"><u>round members</u></a>.</p>
+<h2>Tips</h2>
+<ul>
+  <li><b>Keep the middle narrow.</b> If the narrowest layer is as wide as the input, the network can copy and learns nothing useful.</li>
+  <li><b>Detecting the unusual:</b> collect normal situations while training, then watch the rebuild error while the game runs. A spike means a situation unlike the training data.</li>
+  <li><b>Changing the network size</b> while observations are stored: observations that no longer fit the input are dropped, and collecting starts again.</li>
+  <li>The trainer section has an <b>About this trainer</b> foldout with the same advice in short form.</li>
+</ul>
+<h2>Related pages</h2>
+<ul>
+  <li><a href="index.html"><u>Unsupervised Learning</u></a>: what unsupervised learning is, and what the package does not include.</li>
+  <li><a href="../supervised/dataset-round-trainer.html"><u>Dataset Round Trainer</u></a>: the round cycle.</li>
+  <li><a href="../../../samples/autoencoder.html"><u>Autoencoder</u></a> and <a href="../../../samples/image-autoencoder.html"><u>Image Autoencoder</u></a> samples.</li>
+</ul>
+          <div class="pager"><a href="index.html"><small>Previous</small>Unsupervised Learning</a><a class="next" href="../reinforcement/index.html"><small>Next</small>Reinforcement Learning</a></div>
+        </article>
+      </div>
+    </div>
+  </section>
+</main>
+<footer>
+  <div class="container">
+    <span>&copy; 2026 Gtion Production</span>
+    <span><a href="https://discord.gg/cDRUHZj9ks">Discord</a> &nbsp;&middot;&nbsp; <a href="#">Privacy Policy</a> &nbsp;&middot;&nbsp; <a href="#">Terms</a></span>
+  </div>
+</footer>
+<script src="../../../../../../assets/js/mobile-nav.js"></script>
+</body>
+</html>

@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Speech Similarity &ndash; NeuralNet Pro Documentation</title>
+<link rel="icon" type="image/png" href="../../../../assets/logo/favicon.png">
+<meta name="description" content="The player records a few sentences, a brain learns them, and the game then tells how close live speech is to each sentence.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;700&family=Poppins:wght@600;700&display=optional" rel="stylesheet">
+<link rel="stylesheet" href="../../../../assets/css/product.css">
+<script src="../../../../assets/js/docs-nav.js" defer></script>
+</head>
+<body>
+<header>
+  <div class="container">
+    <a class="logo" href="../../../../index.html" aria-label="GTION Game Studio"><img src="../../../../assets/logo/gtion-logo.png" alt="GTION Game Studio"></a>
+    <nav>
+      <a href="../../../../index.html#home">Home</a>
+      <a href="../../../../index.html#about">About</a>
+      <a class="active" href="../../../../index.html#products">Products</a>
+      <a href="../../../../index.html#news">News</a>
+      <a href="../../../../index.html#contact">Contact Us</a>
+    </nav>
+  </div>
+</header>
+<main>
+  <section>
+    <div class="container wide">
+      <div class="crumbs"><a href="../../../../index.html#products">Products</a> / <a href="../../../../products/neuralnet-pro/index.html">NeuralNet Pro</a> / <a href="../index.html">Documentation</a> / <a href="index.html">Samples</a> / Speech Similarity</div>
+      <div class="docs">
+        <aside class="toc tree" aria-label="Documentation">
+          <b>Documentation</b>
+          <a class=" d0" href="../index.html">Overview</a><details class="grp" data-k="getting-started/index"><summary><a class=" d0" href="../getting-started/index.html">Getting Started</a></summary><a class=" d1" href="../getting-started/installation.html">Installation</a><a class=" d1" href="../getting-started/quick-start.html">Quick Start</a><a class=" d1" href="../getting-started/core-concepts.html">Core Concepts</a><a class=" d1" href="../getting-started/glossary.html">Glossary</a></details><details class="grp" data-k="benchmark/index"><summary><a class=" d0" href="../benchmark/index.html">Benchmark</a></summary><a class=" d1" href="../benchmark/execution-modes.html">Execution Modes</a><a class=" d1" href="../benchmark/inference.html">Inference Speed</a><a class=" d1" href="../benchmark/training.html">Training Speed</a><a class=" d1" href="../benchmark/compare.html">Compare</a></details><details class="grp" data-k="components/index"><summary><a class=" d0" href="../components/index.html">Unity Components</a></summary><a class=" d1" href="../components/neural-brain.html">NeuralBrain</a><a class=" d1" href="../components/brain-as-function.html">Brain as a Function</a><a class=" d1" href="../components/neural-brain-component.html">NeuralBrainComponent</a><a class=" d1" href="../components/agent.html">Agent</a><a class=" d1" href="../components/agent-sl.html">AgentSL</a><a class=" d1" href="../components/agent-rl.html">AgentRL</a></details><details class="grp" data-k="neural-network/index"><summary><a class=" d0" href="../neural-network/index.html">Neural Network</a></summary><details class="grp" data-k="neural-network/learning/index"><summary><a class=" d1" href="../neural-network/learning/index.html">Learning</a></summary><details class="grp" data-k="neural-network/learning/supervised/index"><summary><a class=" d2" href="../neural-network/learning/supervised/index.html">Supervised Learning</a></summary><a class=" d3" href="../neural-network/learning/supervised/imitation-trainer.html">Imitation Trainer</a><a class=" d3" href="../neural-network/learning/supervised/datasets.html">Training from a Dataset</a><a class=" d3" href="../neural-network/learning/supervised/supervised-trainer.html">Supervised Trainer</a><a class=" d3" href="../neural-network/learning/supervised/dataset-round-trainer.html">Dataset Round Trainer</a></details><details class="grp" data-k="neural-network/learning/unsupervised/index"><summary><a class=" d2" href="../neural-network/learning/unsupervised/index.html">Unsupervised Learning</a></summary><a class=" d3" href="../neural-network/learning/unsupervised/autoencoder-trainer.html">Autoencoder Trainer</a></details><details class="grp" data-k="neural-network/learning/reinforcement/index"><summary><a class=" d2" href="../neural-network/learning/reinforcement/index.html">Reinforcement Learning</a></summary><a class=" d3" href="../neural-network/learning/reinforcement/policy-gradient.html">Policy Gradient Trainer</a><a class=" d3" href="../neural-network/learning/reinforcement/a2c.html">A2C Trainer</a><a class=" d3" href="../neural-network/learning/reinforcement/ppo.html">PPO Trainer</a><a class=" d3" href="../neural-network/learning/reinforcement/replay-buffer.html">Replay Buffer Trainer</a><a class=" d3" href="../neural-network/learning/reinforcement/experience-replay.html">Experience Replay Trainer</a><a class=" d3" href="../neural-network/learning/reinforcement/exploration.html">Exploration and Learning Settings</a><a class=" d3" href="../neural-network/learning/reinforcement/memory.html">Memory in Reinforcement Learning</a></details></details><details class="grp" data-k="neural-network/io/index"><summary><a class=" d1" href="../neural-network/io/index.html">Neural I/O</a></summary><a class=" d2" href="../neural-network/io/neural-input.html">Neural Input</a><a class=" d2" href="../neural-network/io/input-images.html">Image Input</a><a class=" d2" href="../neural-network/io/input-rays.html">Ray Sensor Input</a><a class=" d2" href="../neural-network/io/input-sensors.html">Sensor Inputs</a><a class=" d2" href="../neural-network/io/input-text-audio.html">Text and Audio Input</a><a class=" d2" href="../neural-network/io/hidden-layer.html">Hidden Layer</a><a class=" d2" href="../neural-network/io/neural-output.html">Neural Output</a></details><details class="grp" data-k="neural-network/layers/index"><summary><a class=" d1" href="../neural-network/layers/index.html">Neural Layer</a></summary><a class=" d2" href="../neural-network/layers/hidden-layers.html">Hidden Layers</a><a class=" d2" href="../neural-network/layers/sequence-layers.html">Sequence and Memory Layers</a><a class=" d2" href="../neural-network/layers/attention-layers.html">Attention Layers</a><a class=" d2" href="../neural-network/layers/custom-layer.html">Creating a Custom Layer</a><a class=" d2" href="../neural-network/layers/activation-functions.html">Activation Functions</a></details></details><details class="grp" data-k="training/index"><summary><a class=" d0" href="../training/index.html">Training</a></summary><a class=" d1" href="../training/execution.html">Training Execution Mode</a><a class=" d1" href="../training/self-training.html">Self-Training</a><a class=" d1" href="../training/low-level.html">Low-Level Training</a><a class=" d1" href="../training/models.html">Model Files</a><a class=" d1" href="../training/training-monitor.html">Training Monitor</a></details><details class="grp" data-k="advanced-inference/index"><summary><a class=" d0" href="../advanced-inference/index.html">Advanced Inference</a></summary><a class=" d1" href="../advanced-inference/inference-engine.html">Unity Inference Engine</a><a class=" d1" href="../advanced-inference/onnx-models.html">ONNX Models</a><a class=" d1" href="../advanced-inference/hugging-face.html">Hugging Face</a><a class=" d1" href="../advanced-inference/built-in-models.html">Built-in Models</a><a class=" d1" href="../advanced-inference/speech.html">Speech</a></details><details class="grp" data-k="neural-texture/index"><summary><a class=" d0" href="../neural-texture/index.html">Neural Texture Compression <span class="badge">Experimental</span></a></summary><a class=" d1" href="../neural-texture/bake.html">Baking a Neural Texture</a><a class=" d1" href="../neural-texture/rendering.html">Showing a Neural Texture</a></details><a class=" d0" href="../common-problems/index.html">Common Problems</a><details class="grp" data-k="samples/index" open><summary><a class="anc d0" href="index.html">Samples</a></summary><a class=" d1" href="logic-operation.html">Logic Operation</a><a class=" d1" href="diabetes.html">Diabetes Prediction</a><a class=" d1" href="autoencoder.html">Autoencoder</a><a class=" d1" href="path-finding.html">Path Finding</a><a class=" d1" href="balancing.html">Balancing</a><a class=" d1" href="ping-pong.html">Ping Pong</a><a class=" d1" href="shape-recognition.html">Shape Recognition</a><a class=" d1" href="number-recognition.html">Number Recognition</a><a class=" d1" href="image-autoencoder.html">Image Autoencoder</a><a class=" d1" href="racing-2d.html">Racing 2D</a><a class=" d1" href="attention.html">Attention</a><a class=" d1" href="custom-layer.html">Custom Layer</a><a class="cur d1" href="speech-similarity.html">Speech Similarity</a><a class=" d1" href="whisper-speech.html">Whisper Speech</a><a class=" d1" href="neural-texture.html">Neural Texture <span class="badge">Experimental</span></a></details><details class="grp" data-k="reference/index"><summary><a class=" d0" href="../reference/index.html">Reference</a></summary><a class=" d1" href="../reference/api.html">API Cheat Sheet</a><a class=" d1" href="../reference/assemblies.html">Assemblies</a><a class=" d1" href="../reference/faq.html">FAQ</a><a class=" d1" href="../reference/changelog.html">Changelog</a></details>
+          <script>
+(function () {
+  var K = "neuralnet-docs-folds", saved = {};
+  try { saved = JSON.parse(sessionStorage.getItem(K) || "{}"); } catch (e) {}
+  var ds = document.querySelectorAll(".toc.tree details.grp");
+  ds.forEach(function (d) {
+    var k = d.getAttribute("data-k"), forced = d.querySelector("a.cur, a.anc");
+    if (!forced && k in saved) d.open = saved[k];
+    d.addEventListener("toggle", function () {
+      saved[k] = d.open;
+      try { sessionStorage.setItem(K, JSON.stringify(saved)); } catch (e) {}
+    });
+  });
+})();
+</script>
+        </aside>
+        <article class="doc-body">
+<h1>Speech Similarity</h1>
+<p class="lead muted">The player records a few sentences, a brain learns them, and the game then tells how close live speech is to each sentence.</p>
+<p>This sample is <a href="../getting-started/glossary.html#supervised-learning"><u>supervised learning</u></a> on the player's own voice: each recorded clip is a <a href="../getting-started/glossary.html#sample"><u>sample</u></a> whose <a href="../getting-started/glossary.html#label"><u>label</u></a> is the sentence that was said. It runs entirely on NeuralNet Pro's own network code and the <b>Speech features</b> of an Audio input, so it needs no speech-to-text model and no Unity Inference Engine.</p>
+
+<h2 id="what-you-will-see">What you will see</h2>
+<p>One screen with three tabs:</p>
+<ol>
+  <li><b>Recording</b>: add sentences, then hold the button (or Space) and say one to record a clip. Each clip can be played or deleted.</li>
+  <li><b>Training</b>: build a model from the clips. A bar shows the progress and a large figure shows the accuracy at the end.</li>
+  <li><b>Testing</b>: pick a model, hold the button and speak. A bar per sentence shows the similarity, and the bars move while you talk.</li>
+</ol>
+<img src="img/speech-similarity-testing.png" alt="Speech Similarity sample, Testing tab with a trained model picked, the Hold and speak button and the similarity bars of four sentences, before speaking" style="cursor:zoom-in;display:block;width:100%;max-width:900px;height:auto;border-radius:4px;margin:10px 0 0">
+
+<h2 id="run-it">Run it</h2>
+<ol>
+  <li>Open <code>Sample/Speech/SpeechSimilarityExample/SpeechSimilarityExample.unity</code>.</li>
+  <li>Press Play. You need a microphone.</li>
+  <li>In <b>Recording</b>, add two or three different sentences and record a few clips of each (at least 2 per sentence; more is better). Hold the button for the whole sentence: a clip shorter than 1 second is not saved, and a clip is at most 4 seconds.</li>
+  <li>In <b>Training</b>, give the model a name and press <b>Train model</b>. <b>Stop and save</b> ends it early.</li>
+  <li>In <b>Testing</b>, pick the model, hold the button and say one of the sentences.</li>
+</ol>
+<p>Nothing is pre-trained: every model comes from your own clips. Sentences, clips and models are kept under <code>Application.persistentDataPath/SpeechSimilarity</code>, so they are still there next time.</p>
+<p><b>Microphone permission:</b> the sample does not request it, so on a platform that requires it (for example a phone) request it yourself first; see <a href="../advanced-inference/speech.html"><u>Speech</u></a>.</p>
+
+<h2 id="how-it-works">How it works</h2>
+<p>The brain is a <a href="../components/neural-brain-component.html"><u>NeuralBrainComponent</u></a> on the <b>Neural Brain (Speech Similarity)</b> object. The sample does not train it through an agent: <code>SimilarityNetTrainer</code> turns the clips into samples and trains the brain in the background, so the brain's settings and the <a href="../training/training-monitor.html"><u>Training Monitor</u></a> show the run.</p>
+<h3>The brain</h3>
+<table>
+  <tr><th>Setting</th><th>Value</th><th>What it means</th></tr>
+  <tr><td>Input</td><td><b>Speech</b> (<code>Audio &rsaquo; Audio Stream</code>, 4 seconds at 16000 Hz, <b>Speech features</b>)</td><td>The newest 4 seconds of sound, turned into 32 time steps of 12 numbers that describe the sound (384 values)</td></tr>
+  <tr><td>Output</td><td><b>Sentence</b> (Enum, 100 options)</td><td>One option per possible sentence</td></tr>
+  <tr><td>Hidden layers</td><td>One layer of 256 neurons; <b>Hidden</b> Sigmoid</td><td>The size of the network between inputs and outputs</td></tr>
+  <tr><td>Execution Mode (running)</td><td>Compute Shader</td><td>Where the network runs to answer</td></tr>
+  <tr><td>Optimizer</td><td>Adam</td><td>The rule that turns errors into weight changes</td></tr>
+  <tr><td>Learning Rate</td><td>0.003</td><td>Step size of each weight change (new brain default: 0.01)</td></tr>
+  <tr><td>Weight Decay</td><td>0.00003</td><td>Pulls every weight slightly toward 0 at each update, which keeps the network from leaning too hard on a few clips (<a href="../getting-started/glossary.html#weight-decay"><u>weight decay</u></a>)</td></tr>
+  <tr><td>Batch Size / Epochs</td><td>128 / 40</td><td>Samples per weight update / passes over all the training samples</td></tr>
+  <tr><td>Trainer</td><td><a href="../neural-network/learning/supervised/imitation-trainer.html"><u>Imitation Trainer</u></a></td><td>Learns from samples with the right answer</td></tr>
+  <tr><td>Save Location</td><td>Persistent Path, folder <code>SpeechSimilarityBrain</code></td><td>Where the brain's own file goes</td></tr>
+</table>
+<p>For where training itself runs, see <a href="../training/execution.html"><u>Training Execution Mode</u></a>.</p>
+<p>The <a href="../getting-started/glossary.html#learning-rate"><u>Learning Rate</u></a> is how big a step the weights take after each <a href="../getting-started/glossary.html#batch"><u>batch</u></a> of 128 samples (new brain default: 0.01). An <a href="../getting-started/glossary.html#epoch"><u>epoch</u></a> is one pass over all the training samples; this brain makes 40 (default 4). More epochs learn the clips better, but too many can make the network learn your exact clips by heart and do worse on new speech (<a href="../getting-started/glossary.html#overfitting"><u>overfitting</u></a>).</p>
+<h3>Training</h3>
+<ul>
+  <li>Every clip is turned into many varied copies (stretched in time, cut short, with noise and a level change). The network then also learns the start of a sentence, which is what it hears while the player is still talking. <b>Training variation</b> (under <b>Advanced</b>, 0 to 3, default 3) sets how strong the changes are.</li>
+  <li>20% of each sentence's clips (when it has at least 4) are kept aside and never trained on, so the accuracy at the end is measured on speech the network did not learn from. A clip recorded with <b>Record as a Test clip</b> is never trained on and is used only to measure.</li>
+  <li><b>Target accuracy (%)</b> (default 80): training goes on until this accuracy is reached.</li>
+  <li><b>Save as</b> makes a new model or replaces one you have. <b>Start from</b> continues from a model you already trained, for example after recording more clips. The brain needs the same hidden layers as that model.</li>
+</ul>
+<h3>Testing</h3>
+<p>The <code>SpeechSimilarity</code> component listens push-to-talk. While the button is held, the speech so far is compared with every sentence and the similarity (0 to 1) of each is updated. When the button is released, the result is the closest sentence. It counts as <b>Accepted</b> when its similarity is at least <b>Minimum similarity</b> (0.6 by default) and, if set, it leads the next sentence by <b>Minimum lead over the next</b>. Speech under 1 second gets no answer.</p>
+<div class="note">The network always picks one of its sentences. Speech that is none of them can still score high on the closest one, so use <b>Minimum similarity</b> and the lead to reject loose matches, and test with sentences that are not in the list.</div>
+
+<h2 id="code">The code that matters</h2>
+<p>Recognising a sentence with a trained model, from the <code>SpeechSimilarity</code> component (<code>Dependency/SpeechSimilarity.cs</code>):</p>
+<pre><code>// load a model trained in the Training tab into the brain
+sim.LoadNetModel(sim.Store.LoadNetModel(modelId), brainComponent.Brain);
+
+sim.Arm();                                    // open the microphone
+sim.BeginRecognize();                         // button down
+// ... the player talks; sim.Similarities holds the similarity to every sentence so far ...
+SimilarityResult result = sim.EndRecognize(); // button up
+
+if (result.Accepted)
+    Debug.Log($"{result.Text}: {result.Similarity:P0}");</code></pre>
+<p>To use Speech Similarity in a game, copy the <code>Dependency/</code> folder: <code>SpeechSimilarity</code> listens and answers, <code>SimilarityStore</code> keeps the sentences, clips and models on disk, <code>SimilarityNetTrainer</code> trains the brain on the clips, and <code>NeuralSimilarityEngine</code> runs a trained model. The speech features themselves (<code>SpeechFeatures</code> and <code>SpeechFrontEnd</code>) are part of NeuralNet Pro.</p>
+
+<h2 id="things-to-try">Things to try</h2>
+<ul>
+  <li><b>Record more clips</b> of each sentence in different rooms and at different volumes, then train again with <b>Start from</b> the old model. The accuracy on new speech usually goes up.</li>
+  <li><b>Try similar sentences</b> ("open the door" and "close the door"). The bars stay close together until the word that differs.</li>
+  <li><b>Change the hidden layers</b> on the brain (for example 64 neurons) and train a new model. Compare the accuracy and the training time.</li>
+  <li><b>Raise Minimum similarity</b> to 0.8 and say sentences that are not in the list. Fewer of them are accepted, but so are fewer of the right ones.</li>
+</ul>
+
+<h2 id="related">Related pages</h2>
+<ul>
+  <li><a href="../neural-network/io/input-text-audio.html"><u>Text and Audio Input</u></a> (Speech features)</li>
+  <li><a href="../neural-network/learning/supervised/imitation-trainer.html"><u>Imitation Trainer</u></a></li>
+  <li><a href="../components/neural-brain-component.html"><u>NeuralBrainComponent</u></a></li>
+  <li><a href="whisper-speech.html"><u>Whisper Speech</u></a>, real speech-to-text with an ONNX model</li>
+</ul>
+          <div class="pager"><a href="custom-layer.html"><small>Previous</small>Custom Layer</a><a class="next" href="whisper-speech.html"><small>Next</small>Whisper Speech</a></div>
+        </article>
+      </div>
+    </div>
+  </section>
+</main>
+<footer>
+  <div class="container">
+    <span>&copy; 2026 Gtion Production</span>
+    <span><a href="https://discord.gg/cDRUHZj9ks">Discord</a> &nbsp;&middot;&nbsp; <a href="#">Privacy Policy</a> &nbsp;&middot;&nbsp; <a href="#">Terms</a></span>
+  </div>
+</footer>
+<script src="../../../../assets/js/mobile-nav.js"></script>
+</body>
+</html>

@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unity Inference Engine &ndash; NeuralNet Pro Documentation</title>
+<link rel="icon" type="image/png" href="../../../../assets/logo/favicon.png">
+<meta name="description" content="The optional Unity package that runs ONNX models: what needs it, what works without it, and how to install it.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;700&family=Poppins:wght@600;700&display=optional" rel="stylesheet">
+<link rel="stylesheet" href="../../../../assets/css/product.css">
+<script src="../../../../assets/js/docs-nav.js" defer></script>
+</head>
+<body>
+<header>
+  <div class="container">
+    <a class="logo" href="../../../../index.html" aria-label="GTION Game Studio"><img src="../../../../assets/logo/gtion-logo.png" alt="GTION Game Studio"></a>
+    <nav>
+      <a href="../../../../index.html#home">Home</a>
+      <a href="../../../../index.html#about">About</a>
+      <a class="active" href="../../../../index.html#products">Products</a>
+      <a href="../../../../index.html#news">News</a>
+      <a href="../../../../index.html#contact">Contact Us</a>
+    </nav>
+  </div>
+</header>
+<main>
+  <section>
+    <div class="container wide">
+      <div class="crumbs"><a href="../../../../index.html#products">Products</a> / <a href="../../../../products/neuralnet-pro/index.html">NeuralNet Pro</a> / <a href="../index.html">Documentation</a> / <a href="index.html">Advanced Inference</a> / Unity Inference Engine</div>
+      <div class="docs">
+        <aside class="toc tree" aria-label="Documentation">
+          <b>Documentation</b>
+          <a class=" d0" href="../index.html">Overview</a><details class="grp" data-k="getting-started/index"><summary><a class=" d0" href="../getting-started/index.html">Getting Started</a></summary><a class=" d1" href="../getting-started/installation.html">Installation</a><a class=" d1" href="../getting-started/quick-start.html">Quick Start</a><a class=" d1" href="../getting-started/core-concepts.html">Core Concepts</a><a class=" d1" href="../getting-started/glossary.html">Glossary</a></details><details class="grp" data-k="benchmark/index"><summary><a class=" d0" href="../benchmark/index.html">Benchmark</a></summary><a class=" d1" href="../benchmark/execution-modes.html">Execution Modes</a><a class=" d1" href="../benchmark/inference.html">Inference Speed</a><a class=" d1" href="../benchmark/training.html">Training Speed</a><a class=" d1" href="../benchmark/compare.html">Compare</a></details><details class="grp" data-k="components/index"><summary><a class=" d0" href="../components/index.html">Unity Components</a></summary><a class=" d1" href="../components/neural-brain.html">NeuralBrain</a><a class=" d1" href="../components/brain-as-function.html">Brain as a Function</a><a class=" d1" href="../components/neural-brain-component.html">NeuralBrainComponent</a><a class=" d1" href="../components/agent.html">Agent</a><a class=" d1" href="../components/agent-sl.html">AgentSL</a><a class=" d1" href="../components/agent-rl.html">AgentRL</a></details><details class="grp" data-k="neural-network/index"><summary><a class=" d0" href="../neural-network/index.html">Neural Network</a></summary><details class="grp" data-k="neural-network/learning/index"><summary><a class=" d1" href="../neural-network/learning/index.html">Learning</a></summary><details class="grp" data-k="neural-network/learning/supervised/index"><summary><a class=" d2" href="../neural-network/learning/supervised/index.html">Supervised Learning</a></summary><a class=" d3" href="../neural-network/learning/supervised/imitation-trainer.html">Imitation Trainer</a><a class=" d3" href="../neural-network/learning/supervised/datasets.html">Training from a Dataset</a><a class=" d3" href="../neural-network/learning/supervised/supervised-trainer.html">Supervised Trainer</a><a class=" d3" href="../neural-network/learning/supervised/dataset-round-trainer.html">Dataset Round Trainer</a></details><details class="grp" data-k="neural-network/learning/unsupervised/index"><summary><a class=" d2" href="../neural-network/learning/unsupervised/index.html">Unsupervised Learning</a></summary><a class=" d3" href="../neural-network/learning/unsupervised/autoencoder-trainer.html">Autoencoder Trainer</a></details><details class="grp" data-k="neural-network/learning/reinforcement/index"><summary><a class=" d2" href="../neural-network/learning/reinforcement/index.html">Reinforcement Learning</a></summary><a class=" d3" href="../neural-network/learning/reinforcement/policy-gradient.html">Policy Gradient Trainer</a><a class=" d3" href="../neural-network/learning/reinforcement/a2c.html">A2C Trainer</a><a class=" d3" href="../neural-network/learning/reinforcement/ppo.html">PPO Trainer</a><a class=" d3" href="../neural-network/learning/reinforcement/replay-buffer.html">Replay Buffer Trainer</a><a class=" d3" href="../neural-network/learning/reinforcement/experience-replay.html">Experience Replay Trainer</a><a class=" d3" href="../neural-network/learning/reinforcement/exploration.html">Exploration and Learning Settings</a><a class=" d3" href="../neural-network/learning/reinforcement/memory.html">Memory in Reinforcement Learning</a></details></details><details class="grp" data-k="neural-network/io/index"><summary><a class=" d1" href="../neural-network/io/index.html">Neural I/O</a></summary><a class=" d2" href="../neural-network/io/neural-input.html">Neural Input</a><a class=" d2" href="../neural-network/io/input-images.html">Image Input</a><a class=" d2" href="../neural-network/io/input-rays.html">Ray Sensor Input</a><a class=" d2" href="../neural-network/io/input-sensors.html">Sensor Inputs</a><a class=" d2" href="../neural-network/io/input-text-audio.html">Text and Audio Input</a><a class=" d2" href="../neural-network/io/hidden-layer.html">Hidden Layer</a><a class=" d2" href="../neural-network/io/neural-output.html">Neural Output</a></details><details class="grp" data-k="neural-network/layers/index"><summary><a class=" d1" href="../neural-network/layers/index.html">Neural Layer</a></summary><a class=" d2" href="../neural-network/layers/hidden-layers.html">Hidden Layers</a><a class=" d2" href="../neural-network/layers/sequence-layers.html">Sequence and Memory Layers</a><a class=" d2" href="../neural-network/layers/attention-layers.html">Attention Layers</a><a class=" d2" href="../neural-network/layers/custom-layer.html">Creating a Custom Layer</a><a class=" d2" href="../neural-network/layers/activation-functions.html">Activation Functions</a></details></details><details class="grp" data-k="training/index"><summary><a class=" d0" href="../training/index.html">Training</a></summary><a class=" d1" href="../training/execution.html">Training Execution Mode</a><a class=" d1" href="../training/self-training.html">Self-Training</a><a class=" d1" href="../training/low-level.html">Low-Level Training</a><a class=" d1" href="../training/models.html">Model Files</a><a class=" d1" href="../training/training-monitor.html">Training Monitor</a></details><details class="grp" data-k="advanced-inference/index" open><summary><a class="anc d0" href="index.html">Advanced Inference</a></summary><a class="cur d1" href="inference-engine.html">Unity Inference Engine</a><a class=" d1" href="onnx-models.html">ONNX Models</a><a class=" d1" href="hugging-face.html">Hugging Face</a><a class=" d1" href="built-in-models.html">Built-in Models</a><a class=" d1" href="speech.html">Speech</a></details><details class="grp" data-k="neural-texture/index"><summary><a class=" d0" href="../neural-texture/index.html">Neural Texture Compression <span class="badge">Experimental</span></a></summary><a class=" d1" href="../neural-texture/bake.html">Baking a Neural Texture</a><a class=" d1" href="../neural-texture/rendering.html">Showing a Neural Texture</a></details><a class=" d0" href="../common-problems/index.html">Common Problems</a><details class="grp" data-k="samples/index"><summary><a class=" d0" href="../samples/index.html">Samples</a></summary><a class=" d1" href="../samples/logic-operation.html">Logic Operation</a><a class=" d1" href="../samples/diabetes.html">Diabetes Prediction</a><a class=" d1" href="../samples/autoencoder.html">Autoencoder</a><a class=" d1" href="../samples/path-finding.html">Path Finding</a><a class=" d1" href="../samples/balancing.html">Balancing</a><a class=" d1" href="../samples/ping-pong.html">Ping Pong</a><a class=" d1" href="../samples/shape-recognition.html">Shape Recognition</a><a class=" d1" href="../samples/number-recognition.html">Number Recognition</a><a class=" d1" href="../samples/image-autoencoder.html">Image Autoencoder</a><a class=" d1" href="../samples/racing-2d.html">Racing 2D</a><a class=" d1" href="../samples/attention.html">Attention</a><a class=" d1" href="../samples/custom-layer.html">Custom Layer</a><a class=" d1" href="../samples/speech-similarity.html">Speech Similarity</a><a class=" d1" href="../samples/whisper-speech.html">Whisper Speech</a><a class=" d1" href="../samples/neural-texture.html">Neural Texture <span class="badge">Experimental</span></a></details><details class="grp" data-k="reference/index"><summary><a class=" d0" href="../reference/index.html">Reference</a></summary><a class=" d1" href="../reference/api.html">API Cheat Sheet</a><a class=" d1" href="../reference/assemblies.html">Assemblies</a><a class=" d1" href="../reference/faq.html">FAQ</a><a class=" d1" href="../reference/changelog.html">Changelog</a></details>
+          <script>
+(function () {
+  var K = "neuralnet-docs-folds", saved = {};
+  try { saved = JSON.parse(sessionStorage.getItem(K) || "{}"); } catch (e) {}
+  var ds = document.querySelectorAll(".toc.tree details.grp");
+  ds.forEach(function (d) {
+    var k = d.getAttribute("data-k"), forced = d.querySelector("a.cur, a.anc");
+    if (!forced && k in saved) d.open = saved[k];
+    d.addEventListener("toggle", function () {
+      saved[k] = d.open;
+      try { sessionStorage.setItem(K, JSON.stringify(saved)); } catch (e) {}
+    });
+  });
+})();
+</script>
+        </aside>
+        <article class="doc-body">
+<h1>Unity Inference Engine</h1>
+<p class="lead muted">The optional Unity package that runs ONNX models: what needs it, what works without it, and how to install it.</p>
+<p>The <b>Unity Inference Engine</b> (package name <code>com.unity.ai.inference</code>) is Unity's own library for running trained neural networks on the CPU or the GPU. It reads <a href="../getting-started/glossary.html#onnx"><u>ONNX</u></a> files, the common file format for trained models. NeuralNet Pro uses it to run models that were made elsewhere.</p>
+<p>The package is <b>optional</b>. NeuralNet Pro compiles and works without it: everything that needs the engine lives in its own assembly, which only compiles when the package is in the project. You install it only when you want one of the features listed below.</p>
+<h2 id="what-needs-it">What needs it</h2>
+<ul>
+  <li><b>ONNX files in your project.</b> The engine is what imports an <code>.onnx</code> file. Without the package Unity does not recognize the file as a model. See <a href="onnx-models.html"><u>ONNX Models</u></a>.</li>
+  <li><b>The Advanced Inference mode</b> of a NeuralBrain, which runs an ONNX model like a function. See <a href="index.html#brain-mode"><u>the two brain modes</u></a>.</li>
+  <li><b>The Hugging Face window</b> (<code>Window &rsaquo; NeuralNet Pro &rsaquo; Hugging Face</code>). Without the package the menu opens the Welcome window instead. See <a href="hugging-face.html"><u>Hugging Face</u></a>.</li>
+  <li><b>The image inputs that use a model:</b> <b>Image/MobileNetV3-Small (Inference Engine)</b>, <b>Image/MobileNetV2 (Inference Engine)</b> and <b>Image/Custom ONNX (Inference Engine)</b>. They do not appear in the Add Input menu until the package is installed. See <a href="built-in-models.html"><u>Built-in Models</u></a>.</li>
+  <li><b>The execution modes Inference Engine CPU and Inference Engine GPU.</b> A brain set to one of them needs the package to start.</li>
+  <li><b>Speech-to-text</b> with Whisper, because Whisper is three ONNX models. See <a href="speech.html"><u>Speech</u></a>.</li>
+</ul>
+<h2 id="what-does-not">What works without it</h2>
+<ul>
+  <li>Building and <a href="../getting-started/glossary.html#training"><u>training</u></a> your own networks: dense networks on Main Thread, Parallel Thread, Job Burst and Compute Shader, and every trainer.</li>
+  <li>Layer stacks, including memory (GRU) layers. When the package is installed, a layer stack without memory runs on the engine for <a href="../getting-started/glossary.html#inference"><u>inference</u></a>; without it, the same stack runs on NeuralNet Pro's own code. The answers are the same (up to rounding); only the speed differs.</li>
+  <li>Agents, datasets, the Training Monitor and <code>.gnn3</code> model files.</li>
+  <li>All other inputs: primitives, transforms, rays and sensors, text, audio (including <b>Speech features</b>) and <b>Image/Raw Pixels</b>, which resizes the picture on the GPU without a model.</li>
+  <li>Neural Texture Compression.</li>
+</ul>
+<h2 id="install">Install it</h2>
+<p>NeuralNet Pro installs the package for you from the <b>Welcome</b> window.</p>
+<ol>
+  <li>Open <code>Window &rsaquo; NeuralNet Pro &rsaquo; Welcome</code>. The window also opens by itself the first time NeuralNet Pro is in a project.</li>
+  <li>Find the <b>OPTIONAL PACKAGE</b> card. It reads <b>NOT INSTALLED</b> when the package is missing.</li>
+  <li>Press <b>Install 2.6.1</b>. That is the version the engine code of NeuralNet Pro was written against.</li>
+  <li>Wait. The card shows <b>INSTALLING ...</b>, then <b>COMPILING ...</b>, because Unity recompiles when the package arrives. This can take a minute. When it reads <b>INSTALLED</b>, you are done.</li>
+</ol>
+<img src="img/welcome-window.png" alt="Welcome window: the OPTIONAL PACKAGE card shows Unity Inference Engine NOT INSTALLED with the Install 2.6.1 button, and the GET STARTED tiles below" style="cursor:zoom-in;display:block;width:100%;max-width:520px;height:auto;border-radius:4px;margin:10px 0 0">
+<p>You can also install it yourself: open <code>Window &rsaquo; Package Manager</code>, add a package by name, and enter <code>com.unity.ai.inference</code>. Once it is installed, the card's <b>Package Manager</b> button takes you to it.</p>
+<p>If the install fails, the card shows "The install failed:" followed by Unity's reason, and the Console logs "Could not install com.unity.ai.inference: ..." with the same reason. The usual cause is no internet connection or a blocked registry. Install it from the Package Manager in that case.</p>
+<h2>Where the engine runs a model</h2>
+<p id="gpu-cpu">A brain's <b>Execution Mode</b> picks the processor. An ONNX model runs on the GPU in the two GPU modes and on the CPU in every other mode. <b>Compute Shader</b> is NeuralNet Pro's own GPU mode for dense networks; for an ONNX model it sends the work to the engine's GPU backend, as <b>Inference Engine GPU</b> does. A device without compute shaders runs it on the CPU and logs "This device has no compute shader support: Inference Engine runs on the CPU."</p>
+<p>The Inference Engine modes are for running models, not for training. A brain that trains while set to one of them trains with Job Burst instead and logs a warning. See <a href="../training/execution.html"><u>Training Execution Mode</u></a>.</p>
+<div class="note">ONNX files are converted only in the Editor, when Unity imports them. The converted model is what goes into a build, so a player never has to import anything.</div>
+          <div class="pager"><a href="index.html"><small>Previous</small>Advanced Inference</a><a class="next" href="onnx-models.html"><small>Next</small>ONNX Models</a></div>
+        </article>
+      </div>
+    </div>
+  </section>
+</main>
+<footer>
+  <div class="container">
+    <span>&copy; 2026 Gtion Production</span>
+    <span><a href="https://discord.gg/cDRUHZj9ks">Discord</a> &nbsp;&middot;&nbsp; <a href="#">Privacy Policy</a> &nbsp;&middot;&nbsp; <a href="#">Terms</a></span>
+  </div>
+</footer>
+<script src="../../../../assets/js/mobile-nav.js"></script>
+</body>
+</html>

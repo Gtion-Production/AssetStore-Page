@@ -1,0 +1,441 @@
+{
+  "components/neural-brain.html": {
+    "brain-inspector-overview.png": {
+      "src": "img/brain-inspector-overview.png",
+      "alt": "NeuralBrain Inspector of the AND brain (Logic Operation sample) with every section folded: SETUP, NETWORK, ARCHITECTURE, TRAINING and IMITATION TRAINER, with their header tags",
+      "max": 620
+    },
+    "brain-setup.png": {
+      "src": "img/brain-setup.png",
+      "alt": "NeuralBrain Inspector with the SETUP section open: Mode Generic, Execution Mode Job Burst, Learning Type Supervised, Trainer Imitation Trainer and the trainer description box below",
+      "max": 620
+    },
+    "brain-network-modify.png": {
+      "src": "img/brain-network-modify.png",
+      "alt": "NETWORK section of a brain with a Model assigned (Number Recognition, Dense brain): the note that the network comes from the loaded model and is read-only, and the Modify button",
+      "max": 620
+    },
+    "brain-network.png": {
+      "src": "img/brain-network.png",
+      "alt": "NeuralBrain Inspector, NETWORK section open with Neural Input (inputs A and B), Neural Hidden Layers, Neural Output (Answer) and Activation expanded",
+      "max": 620
+    },
+    "brain-architecture.png": {
+      "src": "img/brain-architecture.png",
+      "alt": "ARCHITECTURE section of the Number Recognition Conv2D brain: a table of 13 layer rows with the # / LAYER / OUTPUT / PARAMS columns",
+      "max": 620
+    },
+    "brain-training.png": {
+      "src": "img/brain-training.png",
+      "alt": "NeuralBrain Inspector, TRAINING section open with Low-Level Learning and General Settings expanded and the Overview below",
+      "max": 620
+    },
+    "brain-overview.png": {
+      "src": "img/brain-overview.png",
+      "alt": "TRAINING > Overview while the Path Finding sample trains in Play mode: progress bar with the Rounds unit dropdown, Accuracy, the Open Training Monitor button and a Recommendation box with a fix button",
+      "max": 620
+    },
+    "brain-trainer-section.png": {
+      "src": "img/brain-trainer-section.png",
+      "alt": "PROXIMAL POLICY OPTIMIZATION (PPO) trainer section of the Racing 2D brain with About this trainer expanded (Best for, Less suited for, How it works, Example uses) and the folded setting groups below",
+      "max": 620
+    },
+    "brain-advanced-inference.png": {
+      "src": "img/brain-advanced-inference.png",
+      "alt": "NeuralBrain Inspector in Advanced Inference mode with logmel_spectrogram.onnx (Whisper sample): SETUP, the MODEL section with inputs, outputs and the result of Test run with zeros, and the ARCHITECTURE layer list",
+      "max": 620
+    }
+  },
+  "advanced-inference/onnx-models.html": {
+    "onnx-inspector.png": {
+      "src": "img/onnx-inspector.png",
+      "alt": "Inspector of the imported MobileNetV3-Small .onnx model: Parameters, Size and Layers cards, the input and output rows, NeuralBrain compatibility per mode, the Estimated inference speed button and the folded architecture",
+      "max": 620
+    },
+    "brain-advanced-inference.png": {
+      "src": "img/brain-advanced-inference.png",
+      "alt": "NeuralBrain Inspector in Advanced Inference mode with an .onnx in Model: SETUP (Mode, Execution Mode, Frame Budget, Model) and the MODEL section after pressing Test run with zeros, with the ARCHITECTURE list below",
+      "max": 620
+    }
+  },
+  "advanced-inference/built-in-models.html": {
+    "image-input-mobilenet.png": {
+      "src": "img/image-input-mobilenet.png",
+      "alt": "Neural Input section in Generic mode with a Camera input of type MobileNetV3-Small (Inference Engine) unfolded: Size 128, Refresh Every 1 and the Model field set to MobileNetV3-Small",
+      "max": 620
+    }
+  },
+  "advanced-inference/hugging-face.html": {
+    "hf-window.png": {
+      "src": "img/hf-window.png",
+      "alt": "Hugging Face window after searching mobilenet with the Image Classification task: the result list on the left, a MobileNet image classifier selected on the right with the COMPATIBLE badge and the COMPATIBILITY, FILES and INSTALL sections",
+      "max": 900
+    }
+  },
+  "advanced-inference/inference-engine.html": {
+    "welcome-window.png": {
+      "src": "img/welcome-window.png",
+      "alt": "Welcome window: the OPTIONAL PACKAGE card shows Unity Inference Engine NOT INSTALLED with the Install 2.6.1 button, and the GET STARTED tiles below",
+      "max": 520
+    }
+  },
+  "advanced-inference/speech.html": {
+    "whisper-brains.png": {
+      "src": "img/whisper-brains.png",
+      "alt": "SpeechExample scene: the Hierarchy with Whisper Speech To Text and its three child brains (LogMel, Encoder, Decoder), and the Inspector of Decoder Brain in Advanced Inference mode with decoder_model and Execution Mode Inference Engine GPU",
+      "max": 760
+    }
+  },
+  "components/agent-rl.html": {
+    "agent-rl-step-diagram.png": "DROP"
+  },
+  "components/agent.html": {
+    "agent-inspector.png": {
+      "src": "img/agent-inspector.png",
+      "alt": "Inspector of the Path Finding RL agent component: Brain Component, Interval set to Fixed Time with the Fixed Time field shown, and the sample's own fields below",
+      "max": 520
+    }
+  },
+  "getting-started/core-concepts.html": {
+    "core-concepts-brain-sections.png": {
+      "src": "img/core-concepts-brain-sections.png",
+      "alt": "NeuralBrainComponent Inspector with all sections folded: the SETUP, NETWORK, ARCHITECTURE, TRAINING and IMITATION TRAINER headers and their tags",
+      "max": 480
+    }
+  },
+  "getting-started/installation.html": {
+    "welcome-window.png": {
+      "src": "img/welcome-window.png",
+      "alt": "Welcome window with the Unity Inference Engine card showing NOT INSTALLED and the Install 2.6.1 button, and the Get Started tiles below",
+      "max": 520
+    }
+  },
+  "getting-started/quick-start.html": {
+    "quick-start-setup.png": {
+      "src": "img/quick-start-setup.png",
+      "alt": "NeuralBrainComponent Inspector, SETUP section: Mode Generic, Execution Mode Job Burst, Learning Type Supervised, Trainer Imitation Trainer",
+      "max": 480
+    },
+    "quick-start-network.png": {
+      "src": "img/quick-start-network.png",
+      "alt": "NETWORK section: Neural Input with Boolean entries A and B, Neural Hidden Layers on Small (1 x 8), Neural Output with the Boolean entry Answer",
+      "max": 480
+    },
+    "quick-start-monitor.png": "DROP"
+  },
+  "neural-network/io/hidden-layer.html": {
+    "hidden-layer-inspector.png": {
+      "src": "img/hidden-layer-inspector.png",
+      "alt": "Neural Hidden Layers section with Layer Type MLP and Preset Custom: three Layer rows (16, 12, 8) with their neuron bars and the + Add Layer button",
+      "max": 560
+    }
+  },
+  "neural-network/io/index.html": {
+    "network-sections.png": {
+      "src": "img/network-sections.png",
+      "alt": "NETWORK block of the Balancing sample brain with the Neural Input, Neural Hidden Layers, Neural Output and Activation bars folded and their summaries",
+      "max": 620
+    }
+  },
+  "neural-network/io/input-images.html": {
+    "image-input-card.png": {
+      "src": "img/image-input-card.png",
+      "alt": "Neural Input with a MobileNetV3-Small (Inference Engine) image input unfolded: Size, Refresh Every and Model, in Edit mode (the encoder preview appears only while playing)",
+      "max": 620
+    }
+  },
+  "neural-network/io/input-rays.html": {
+    "ray-input-scene.png": "DROP"
+  },
+  "neural-network/io/input-sensors.html": {
+    "add-input-sensors-menu.png": "DROP"
+  },
+  "neural-network/io/neural-input.html": {
+    "neural-input-inspector.png": {
+      "src": "img/neural-input-inspector.png",
+      "alt": "Neural Input section of the Balancing brain: Stack Count and three input cards, the first (Ball, Position) unfolded to show Type settings and Normalize settings",
+      "max": 620
+    }
+  },
+  "neural-network/io/neural-output.html": {
+    "neural-output-inspector.png": {
+      "src": "img/neural-output-inspector.png",
+      "alt": "Neural Output section: Precision and two outputs, a Float named Steer and an Enum named Move with 3 options",
+      "max": 560
+    }
+  },
+  "neural-network/layers/custom-layer.html": {
+    "custom-layer-in-stack.png": {
+      "src": "img/custom-layer-in-stack.png",
+      "alt": "Neural Hidden Layers with Layer Type Layer Stack: rows MLP: Dense 32, Gain (sample) with Start gain 1, MLP: Dense 32",
+      "max": 560
+    }
+  },
+  "neural-network/layers/index.html": {
+    "layer-picker-menu.png": "DROP"
+  },
+  "neural-network/learning/index.html": {
+    "learning-setup-and-method.png": {
+      "src": "img/learning-setup-and-method.png",
+      "alt": "NeuralBrain Inspector in Edit mode: SETUP with the Learning Type and Trainer dropdowns, and TRAINING with Low-Level Learning open (Method, Optimizer, Learning Rate)",
+      "max": 620
+    }
+  },
+  "neural-network/learning/reinforcement/a2c.html": {
+    "a2c-settings.png": {
+      "src": "img/a2c-settings.png",
+      "alt": "ADVANTAGE ACTOR-CRITIC (A2C) trainer section with the Judging Actions group expanded (Value Network Size, Gae Lambda) and the other groups folded with their summaries",
+      "max": 520
+    }
+  },
+  "neural-network/learning/reinforcement/experience-replay.html": {
+    "experience-replay-settings.png": {
+      "src": "img/experience-replay-settings.png",
+      "alt": "EXPERIENCE REPLAY (STATE TABLE) trainer section of the Path Finding brain with Rounds, Rewards, Exploration (Decay over Episodes, the Rate min-max slider and Decay Over) and Experience expanded",
+      "max": 520
+    }
+  },
+  "neural-network/learning/reinforcement/exploration.html": {
+    "rl-trainer-config.png": {
+      "src": "img/rl-trainer-config.png",
+      "alt": "TRAINING section of the Policy Gradient brain (Balancing sample) with Low-Level Learning (Optimizer, Learning Rate, schedules, Weight Decay, Ignorance Rate) and General Settings (Batch Size, Epochs, Frame Budget) expanded",
+      "max": 520
+    },
+    "exploration-rate-decay.png": {
+      "src": "img/exploration-rate-decay.png",
+      "alt": "Experience Replay trainer, Exploration group with Exploration Rate set to Decay over Experiences, the Rate min-max slider from 0 to 1 and Decay Over",
+      "max": 520
+    },
+    "rl-rewards-group.png": {
+      "src": "img/rl-rewards-group.png",
+      "alt": "Policy Gradient trainer section with the Rewards group expanded: Discount Factor 0.97 and Max Episode Length 600 with the hint = 30 s next to it",
+      "max": 520
+    },
+    "rl-many-agents.png": {
+      "src": "img/rl-many-agents.png",
+      "alt": "Game view of the Balancing sample in Play mode: rows of boxes, each balancing a ball, all agents sharing one brain",
+      "max": 760
+    },
+    "rl-trainer-status.png": {
+      "src": "img/rl-trainer-status.png",
+      "alt": "Trainer section of a Balancing brain in Play mode: folded setting groups, then the read-only Experience Seen, Experience Stored and Episodes fields and the Agents list",
+      "max": 520
+    }
+  },
+  "neural-network/learning/reinforcement/index.html": {
+    "rl-trainer-dropdown.png": "DROP"
+  },
+  "neural-network/learning/reinforcement/memory.html": {
+    "rl-layer-stack-gru.png": {
+      "src": "img/rl-layer-stack-gru.png",
+      "alt": "Neural Hidden Layers with Layer Type Layer Stack and two rows: MLP: Dense 32 and GRU (memory) 32",
+      "max": 560
+    }
+  },
+  "neural-network/learning/reinforcement/policy-gradient.html": {
+    "policy-gradient-settings.png": {
+      "src": "img/policy-gradient-settings.png",
+      "alt": "POLICY GRADIENT (REINFORCE) trainer section of the Balancing brain with the Rounds, Rewards, Judging Actions, Exploration and Evaluation groups expanded",
+      "max": 520
+    }
+  },
+  "neural-network/learning/reinforcement/ppo.html": {
+    "ppo-settings.png": {
+      "src": "img/ppo-settings.png",
+      "alt": "PROXIMAL POLICY OPTIMIZATION (PPO) trainer section of the Racing 2D brain with the Rounds, Judging Actions, Policy Update (Clip Range, Updates Per Pass) and Self-Imitation groups expanded",
+      "max": 520
+    },
+    "ppo-clip-fraction-chart.png": {
+      "src": "img/ppo-clip-fraction-chart.png",
+      "alt": "Training Monitor while Racing 2D trains: the Training group with the Clip Fraction (PPO), Loss, Accuracy and Self-Imitation Share charts",
+      "max": 760
+    }
+  },
+  "neural-network/learning/reinforcement/replay-buffer.html": {
+    "replay-buffer-settings.png": {
+      "src": "img/replay-buffer-settings.png",
+      "alt": "REPLAY BUFFER (EPISODES) trainer section with the Rounds group (Auto Round, Round Interval (steps), Samples Per Round) and the Experience group (Buffer Size) expanded",
+      "max": 520
+    }
+  },
+  "neural-network/learning/supervised/imitation-trainer.html": {
+    "imitation-trainer-inspector.png": {
+      "src": "img/imitation-trainer-inspector.png",
+      "alt": "IMITATION TRAINER section of the Diabetes brain with About this trainer, Rounds and Data open",
+      "max": 620
+    }
+  },
+  "neural-network/learning/unsupervised/autoencoder-trainer.html": {
+    "autoencoder-trainer-inspector.png": {
+      "src": "img/autoencoder-trainer-inspector.png",
+      "alt": "AUTOENCODER TRAINER section of the Autoencoder sample brain with the Rounds, Data and Denoising groups open",
+      "max": 620
+    }
+  },
+  "neural-texture/bake.html": {
+    "texture-baker.png": {
+      "src": "img/texture-baker.png",
+      "alt": "Texture Baker window in Intermediate mode: Output channel 10 channel with the sample's Color, NormalGL and OrdinaryPacked maps assigned, Network preset Unity style, the Architecture table, the Bake settings and the Result line with the file size",
+      "max": 760
+    }
+  },
+  "neural-texture/rendering.html": {
+    "ntc-material-slot.png": {
+      "src": "img/ntc-material-slot.png",
+      "alt": "Material inspector with shader Gtion/NeuralTexture/Lit: the Neural Texture slot holding a .gntc (thumbnail, size, VRAM line), the map tabs and the material inputs below",
+      "max": 520
+    },
+    "ntc-import-settings.png": "DROP"
+  },
+  "reference/assemblies.html": {
+    "welcome-window-engine.png": {
+      "src": "img/welcome-window-engine.png",
+      "alt": "Welcome window with the Unity Inference Engine status (NOT INSTALLED) and its Install button",
+      "max": 620
+    }
+  },
+  "samples/attention.html": {
+    "attention-entity.png": {
+      "src": "img/attention-entity.png",
+      "alt": "Attention sample, Entity Attention tab after Train both: the accuracy bars (Transformer 99 %, Plain MLP 69 %) and one case in Try a case with the picks of both networks",
+      "max": 900
+    },
+    "attention-text.png": {
+      "src": "img/attention-text.png",
+      "alt": "Attention sample, Text Classification tab after Train, with it was not awful typed and the Praise bar at 100 % against Complaint",
+      "max": 900
+    }
+  },
+  "samples/autoencoder.html": {
+    "autoencoder-label.png": {
+      "src": "img/autoencoder-label.png",
+      "alt": "Top-left text of the Autoencoder sample in Play mode: observations kept, rounds and a reconstruction error of 0.0018",
+      "max": 520
+    }
+  },
+  "samples/balancing.html": {
+    "balancing-game-view.png": {
+      "src": "img/balancing-game-view.png",
+      "alt": "Game view of the Balancing sample in Play mode after about two minutes of training: the two groups of boxes with their balls",
+      "max": 900
+    }
+  },
+  "samples/custom-layer.html": {
+    "custom-layer-picker.png": {
+      "src": "img/custom-layer-picker.png",
+      "alt": "NeuralBrain Inspector in Edit mode, Neural Hidden Layers with Layer Type Layer Stack and a Gain (sample) row with Start gain 1 between two Dense rows",
+      "max": 620
+    }
+  },
+  "samples/diabetes.html": {
+    "diabetes-screen.png": {
+      "src": "img/diabetes-screen.png",
+      "alt": "Diabetes sample in Play mode after training and Test all unseen patients: one test patient's values, the network's answer and the real answer (both No diabetes, Right), and the test score in the side panel",
+      "max": 900
+    }
+  },
+  "samples/image-autoencoder.html": {
+    "image-autoencoder.png": {
+      "src": "img/image-autoencoder.png",
+      "alt": "Image Autoencoder sample after about a minute on the Conv2D encoder: Original, Compressed and Decompressed pictures with the quality line (23.8 dB)",
+      "max": 900
+    }
+  },
+  "samples/logic-operation.html": {
+    "logic-operation-cards.png": {
+      "src": "img/logic-operation-cards.png",
+      "alt": "Logic gates sample in Play mode after pressing Train: XNOR and XOR TRAINED with 4 / 4 green rows, AND and OR still TRAINING with red rows",
+      "max": 900
+    }
+  },
+  "samples/neural-texture.html": {
+    "neural-texture-split.png": {
+      "src": "img/neural-texture-split.png",
+      "alt": "Neural Texture sample, Texture view with the Split slider at 50 % (Ordinary BC7 on the left, Neural on the right) and the side panel with the Style list and the memory figures",
+      "max": 900
+    }
+  },
+  "samples/number-recognition.html": {
+    "number-recognition.png": {
+      "src": "img/number-recognition.png",
+      "alt": "Number Recognition sample: the number 358 written on the pad, the 28 x 28 view, the Reads 358 line and the probability bars",
+      "max": 900
+    }
+  },
+  "samples/path-finding.html": {
+    "path-finding-game-view.png": {
+      "src": "img/path-finding-game-view.png",
+      "alt": "Path Finding sample after its training rounds finished: the board with an agent on the +100 goal and the panel with the episode counts and success rate",
+      "max": 900
+    }
+  },
+  "samples/ping-pong.html": {
+    "ping-pong-game-view.png": {
+      "src": "img/ping-pong-game-view.png",
+      "alt": "Ping Pong sample in Play mode while it trains: the 16 tables with rallies going on and the panel with Hits per point and Longest rally",
+      "max": 900
+    }
+  },
+  "samples/racing-2d.html": {
+    "racing-2d-game-view.png": {
+      "src": "img/racing-2d-game-view.png",
+      "alt": "Racing 2D sample in Watch mode: cars on the Red Bull Ring circuit, the mode panel, the race positions board and the minimap",
+      "max": 900
+    }
+  },
+  "samples/shape-recognition.html": {
+    "shape-recognition.png": {
+      "src": "img/shape-recognition.png",
+      "alt": "Shape Recognition sample: a star drawn on the pad, the 28 x 28 view, the answer Star (100 %) and the probability bars with Star highest",
+      "max": 900
+    }
+  },
+  "samples/speech-similarity.html": {
+    "speech-similarity-testing.png": {
+      "src": "img/speech-similarity-testing.png",
+      "alt": "Speech Similarity sample, Testing tab with a trained model picked, the Hold and speak button and the similarity bars of four sentences, before speaking",
+      "max": 900
+    }
+  },
+  "samples/whisper-speech.html": {
+    "whisper-speech-game-view.png": {
+      "src": "img/whisper-speech-game-view.png",
+      "alt": "Whisper speech sample in Play mode before speaking: the target sentence, the Listen button and the empty word table (Target word, Heard, Similarity)",
+      "max": 900
+    }
+  },
+  "training/execution.html": {
+    "training-execution-hint.png": {
+      "src": "img/training-execution-hint.png",
+      "alt": "TRAINING > General Settings with Execution Mode Automatic and the info box under Batch Size",
+      "max": 620
+    }
+  },
+  "training/index.html": {
+    "training-section.png": {
+      "src": "img/training-section.png",
+      "alt": "TRAINING section expanded on the Logic Operation AND brain: Low-Level Learning, General Settings and Overview",
+      "max": 620
+    },
+    "training-overview.png": {
+      "src": "img/training-overview.png",
+      "alt": "TRAINING > Overview while Racing 2D trains in Play mode: the progress bar counting batch steps with the unit dropdown, Accuracy, Open Training Monitor and a Recommendation",
+      "max": 620
+    }
+  },
+  "training/models.html": {
+    "gnn3-inspector.png": {
+      "src": "img/gnn3-inspector.png",
+      "alt": "Inspector of the Racing2D.gnn3 model: Parameters, Size and Layers cards, inputs and outputs, NeuralBrain compatibility and the architecture rows",
+      "max": 620
+    },
+    "onnx-convert-dialog.png": "DROP"
+  },
+  "training/training-monitor.html": {
+    "training-monitor-window.png": {
+      "src": "img/training-monitor-window.png",
+      "alt": "Training Monitor while the Racing 2D sample trains in Play mode: the Environment section with the Cumulative Reward, Episode Length, Experience Count, Win Rate and Lose Rate charts",
+      "max": 900
+    }
+  }
+}

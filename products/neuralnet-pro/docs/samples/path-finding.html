@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Path Finding &ndash; NeuralNet Pro Documentation</title>
+<link rel="icon" type="image/png" href="../../../../assets/logo/favicon.png">
+<meta name="description" content="Three agents learn the way across a 5 x 5 grid to a goal, around red cells, from rewards alone.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;700&family=Poppins:wght@600;700&display=optional" rel="stylesheet">
+<link rel="stylesheet" href="../../../../assets/css/product.css">
+<script src="../../../../assets/js/docs-nav.js" defer></script>
+</head>
+<body>
+<header>
+  <div class="container">
+    <a class="logo" href="../../../../index.html" aria-label="GTION Game Studio"><img src="../../../../assets/logo/gtion-logo.png" alt="GTION Game Studio"></a>
+    <nav>
+      <a href="../../../../index.html#home">Home</a>
+      <a href="../../../../index.html#about">About</a>
+      <a class="active" href="../../../../index.html#products">Products</a>
+      <a href="../../../../index.html#news">News</a>
+      <a href="../../../../index.html#contact">Contact Us</a>
+    </nav>
+  </div>
+</header>
+<main>
+  <section>
+    <div class="container wide">
+      <div class="crumbs"><a href="../../../../index.html#products">Products</a> / <a href="../../../../products/neuralnet-pro/index.html">NeuralNet Pro</a> / <a href="../index.html">Documentation</a> / <a href="index.html">Samples</a> / Path Finding</div>
+      <div class="docs">
+        <aside class="toc tree" aria-label="Documentation">
+          <b>Documentation</b>
+          <a class=" d0" href="../index.html">Overview</a><details class="grp" data-k="getting-started/index"><summary><a class=" d0" href="../getting-started/index.html">Getting Started</a></summary><a class=" d1" href="../getting-started/installation.html">Installation</a><a class=" d1" href="../getting-started/quick-start.html">Quick Start</a><a class=" d1" href="../getting-started/core-concepts.html">Core Concepts</a><a class=" d1" href="../getting-started/glossary.html">Glossary</a></details><details class="grp" data-k="benchmark/index"><summary><a class=" d0" href="../benchmark/index.html">Benchmark</a></summary><a class=" d1" href="../benchmark/execution-modes.html">Execution Modes</a><a class=" d1" href="../benchmark/inference.html">Inference Speed</a><a class=" d1" href="../benchmark/training.html">Training Speed</a><a class=" d1" href="../benchmark/compare.html">Compare</a></details><details class="grp" data-k="components/index"><summary><a class=" d0" href="../components/index.html">Unity Components</a></summary><a class=" d1" href="../components/neural-brain.html">NeuralBrain</a><a class=" d1" href="../components/brain-as-function.html">Brain as a Function</a><a class=" d1" href="../components/neural-brain-component.html">NeuralBrainComponent</a><a class=" d1" href="../components/agent.html">Agent</a><a class=" d1" href="../components/agent-sl.html">AgentSL</a><a class=" d1" href="../components/agent-rl.html">AgentRL</a></details><details class="grp" data-k="neural-network/index"><summary><a class=" d0" href="../neural-network/index.html">Neural Network</a></summary><details class="grp" data-k="neural-network/learning/index"><summary><a class=" d1" href="../neural-network/learning/index.html">Learning</a></summary><details class="grp" data-k="neural-network/learning/supervised/index"><summary><a class=" d2" href="../neural-network/learning/supervised/index.html">Supervised Learning</a></summary><a class=" d3" href="../neural-network/learning/supervised/imitation-trainer.html">Imitation Trainer</a><a class=" d3" href="../neural-network/learning/supervised/datasets.html">Training from a Dataset</a><a class=" d3" href="../neural-network/learning/supervised/supervised-trainer.html">Supervised Trainer</a><a class=" d3" href="../neural-network/learning/supervised/dataset-round-trainer.html">Dataset Round Trainer</a></details><details class="grp" data-k="neural-network/learning/unsupervised/index"><summary><a class=" d2" href="../neural-network/learning/unsupervised/index.html">Unsupervised Learning</a></summary><a class=" d3" href="../neural-network/learning/unsupervised/autoencoder-trainer.html">Autoencoder Trainer</a></details><details class="grp" data-k="neural-network/learning/reinforcement/index"><summary><a class=" d2" href="../neural-network/learning/reinforcement/index.html">Reinforcement Learning</a></summary><a class=" d3" href="../neural-network/learning/reinforcement/policy-gradient.html">Policy Gradient Trainer</a><a class=" d3" href="../neural-network/learning/reinforcement/a2c.html">A2C Trainer</a><a class=" d3" href="../neural-network/learning/reinforcement/ppo.html">PPO Trainer</a><a class=" d3" href="../neural-network/learning/reinforcement/replay-buffer.html">Replay Buffer Trainer</a><a class=" d3" href="../neural-network/learning/reinforcement/experience-replay.html">Experience Replay Trainer</a><a class=" d3" href="../neural-network/learning/reinforcement/exploration.html">Exploration and Learning Settings</a><a class=" d3" href="../neural-network/learning/reinforcement/memory.html">Memory in Reinforcement Learning</a></details></details><details class="grp" data-k="neural-network/io/index"><summary><a class=" d1" href="../neural-network/io/index.html">Neural I/O</a></summary><a class=" d2" href="../neural-network/io/neural-input.html">Neural Input</a><a class=" d2" href="../neural-network/io/input-images.html">Image Input</a><a class=" d2" href="../neural-network/io/input-rays.html">Ray Sensor Input</a><a class=" d2" href="../neural-network/io/input-sensors.html">Sensor Inputs</a><a class=" d2" href="../neural-network/io/input-text-audio.html">Text and Audio Input</a><a class=" d2" href="../neural-network/io/hidden-layer.html">Hidden Layer</a><a class=" d2" href="../neural-network/io/neural-output.html">Neural Output</a></details><details class="grp" data-k="neural-network/layers/index"><summary><a class=" d1" href="../neural-network/layers/index.html">Neural Layer</a></summary><a class=" d2" href="../neural-network/layers/hidden-layers.html">Hidden Layers</a><a class=" d2" href="../neural-network/layers/sequence-layers.html">Sequence and Memory Layers</a><a class=" d2" href="../neural-network/layers/attention-layers.html">Attention Layers</a><a class=" d2" href="../neural-network/layers/custom-layer.html">Creating a Custom Layer</a><a class=" d2" href="../neural-network/layers/activation-functions.html">Activation Functions</a></details></details><details class="grp" data-k="training/index"><summary><a class=" d0" href="../training/index.html">Training</a></summary><a class=" d1" href="../training/execution.html">Training Execution Mode</a><a class=" d1" href="../training/self-training.html">Self-Training</a><a class=" d1" href="../training/low-level.html">Low-Level Training</a><a class=" d1" href="../training/models.html">Model Files</a><a class=" d1" href="../training/training-monitor.html">Training Monitor</a></details><details class="grp" data-k="advanced-inference/index"><summary><a class=" d0" href="../advanced-inference/index.html">Advanced Inference</a></summary><a class=" d1" href="../advanced-inference/inference-engine.html">Unity Inference Engine</a><a class=" d1" href="../advanced-inference/onnx-models.html">ONNX Models</a><a class=" d1" href="../advanced-inference/hugging-face.html">Hugging Face</a><a class=" d1" href="../advanced-inference/built-in-models.html">Built-in Models</a><a class=" d1" href="../advanced-inference/speech.html">Speech</a></details><details class="grp" data-k="neural-texture/index"><summary><a class=" d0" href="../neural-texture/index.html">Neural Texture Compression <span class="badge">Experimental</span></a></summary><a class=" d1" href="../neural-texture/bake.html">Baking a Neural Texture</a><a class=" d1" href="../neural-texture/rendering.html">Showing a Neural Texture</a></details><a class=" d0" href="../common-problems/index.html">Common Problems</a><details class="grp" data-k="samples/index" open><summary><a class="anc d0" href="index.html">Samples</a></summary><a class=" d1" href="logic-operation.html">Logic Operation</a><a class=" d1" href="diabetes.html">Diabetes Prediction</a><a class=" d1" href="autoencoder.html">Autoencoder</a><a class="cur d1" href="path-finding.html">Path Finding</a><a class=" d1" href="balancing.html">Balancing</a><a class=" d1" href="ping-pong.html">Ping Pong</a><a class=" d1" href="shape-recognition.html">Shape Recognition</a><a class=" d1" href="number-recognition.html">Number Recognition</a><a class=" d1" href="image-autoencoder.html">Image Autoencoder</a><a class=" d1" href="racing-2d.html">Racing 2D</a><a class=" d1" href="attention.html">Attention</a><a class=" d1" href="custom-layer.html">Custom Layer</a><a class=" d1" href="speech-similarity.html">Speech Similarity</a><a class=" d1" href="whisper-speech.html">Whisper Speech</a><a class=" d1" href="neural-texture.html">Neural Texture <span class="badge">Experimental</span></a></details><details class="grp" data-k="reference/index"><summary><a class=" d0" href="../reference/index.html">Reference</a></summary><a class=" d1" href="../reference/api.html">API Cheat Sheet</a><a class=" d1" href="../reference/assemblies.html">Assemblies</a><a class=" d1" href="../reference/faq.html">FAQ</a><a class=" d1" href="../reference/changelog.html">Changelog</a></details>
+          <script>
+(function () {
+  var K = "neuralnet-docs-folds", saved = {};
+  try { saved = JSON.parse(sessionStorage.getItem(K) || "{}"); } catch (e) {}
+  var ds = document.querySelectorAll(".toc.tree details.grp");
+  ds.forEach(function (d) {
+    var k = d.getAttribute("data-k"), forced = d.querySelector("a.cur, a.anc");
+    if (!forced && k in saved) d.open = saved[k];
+    d.addEventListener("toggle", function () {
+      saved[k] = d.open;
+      try { sessionStorage.setItem(K, JSON.stringify(saved)); } catch (e) {}
+    });
+  });
+})();
+</script>
+        </aside>
+        <article class="doc-body">
+<h1>Path Finding</h1>
+<p class="lead muted">Three agents learn the way across a 5 x 5 grid to a goal, around red cells, from rewards alone.</p>
+<p>This is the smallest <a href="../getting-started/glossary.html#reinforcement-learning"><u>reinforcement learning</u></a> sample. The world has only 25 states (one per cell) and 4 moves, so you can watch every decision. It uses the <a href="../neural-network/learning/reinforcement/experience-replay.html"><u>Experience Replay Trainer</u></a>, which remembers the best move found for each state.</p>
+
+<h2 id="what-you-will-see">What you will see</h2>
+<p>A 5 x 5 board with three players that start in the top-left corner. The green cell in the bottom-right corner is the goal, and three red cells sit in the way. At first the players wander and step on red cells. After some training they walk straight around the red cells to the goal. The panel shows the training state, the number of <a href="../getting-started/glossary.html#episode"><u>episodes</u></a> (one walk from the start until the goal or a red cell), how many reached the goal and how many stepped on red, and the success rate over each agent's last 20 episodes.</p>
+<img src="img/path-finding-game-view.png" alt="Path Finding sample after its 2500 training rounds finished: the board with an agent on the +100 goal and the panel with the episode counts and a success rate of 8 %" style="cursor:zoom-in;display:block;width:100%;max-width:900px;height:auto;border-radius:4px;margin:10px 0 0">
+<p>The success rate can stay low for a long time. Exploration falls from fully random over 10000 episodes, and the 2500 rounds in this picture took only about 1,250 episodes, so most moves were still random (8 % here). Press <b>Train more</b> to keep training.</p>
+
+<h2 id="run-it">Run it</h2>
+<ol>
+  <li>Open <code>Sample/Simulation/PathFinding/PathFindingExample.unity</code>.</li>
+  <li>Press Play. The brain starts from random weights. No model ships with this sample and no extra package is needed.</li>
+  <li>Use the panel:
+    <ul>
+      <li><b>Pause training</b>: the brain stops exploring and always takes the move it rates best. The button then reads <b>Continue training</b> (or <b>Train more</b> once training has finished).</li>
+      <li><b>Reset network</b>: starts again from random weights.</li>
+      <li><b>Speed</b>: Slow, Normal, Fast and Max set the time between two moves (0.3 s, 0.1 s, 0.02 s and every frame).</li>
+    </ul>
+  </li>
+</ol>
+<p>Training stops by itself after 2500 <a href="../getting-started/glossary.html#round"><u>rounds</u></a> (<b>Max Rounds</b>). A round is one cycle of collecting experience and training on it.</p>
+
+<h2 id="how-it-works">How it works</h2>
+<p>Each player has a <code>PathFindingRL</code> agent (an <a href="../components/agent-rl.html"><u>AgentRL</u></a>). The three agents share one brain, on the <b>Player</b> object. Each move, the agent tells the brain which cell it is on, the brain picks a move, and the agent is scored on the cell it lands on.</p>
+<h3>The brain</h3>
+<table>
+  <tr><th>Setting</th><th>Value</th><th>What it means</th></tr>
+  <tr><td>Input</td><td><b>Position</b> (<code>Primitive &rsaquo; One-Hot (choice)</code>, 25 options)</td><td>One number per cell, 1 for the cell the agent is on</td></tr>
+  <tr><td>Output</td><td><b>Move</b> (Enum, 4 options)</td><td>0 right, 1 down, 2 left, 3 up</td></tr>
+  <tr><td>Hidden layers</td><td>One layer of 8 neurons; <b>Hidden</b> Sigmoid, <b>Output</b> Sigmoid</td><td>The size of the network between inputs and outputs</td></tr>
+  <tr><td>Execution Mode (running)</td><td>Main Thread</td><td>Where the network runs to answer the agents</td></tr>
+  <tr><td>Optimizer</td><td>Adam</td><td>The rule that turns errors into weight changes</td></tr>
+  <tr><td>Learning Rate</td><td>0.5</td><td>Step size of each weight change (new brain default: 0.01)</td></tr>
+  <tr><td>Batch Size / Epochs</td><td>10 / 4</td><td>Samples per weight update / passes over each round's data</td></tr>
+  <tr><td>Max Rounds / Save Every</td><td>2500 / 250</td><td>Training stops after 2500 rounds and saves every 250</td></tr>
+  <tr><td>Trainer</td><td><a href="../neural-network/learning/reinforcement/experience-replay.html"><u>Experience Replay Trainer</u></a></td><td>How the brain learns from rewards</td></tr>
+</table>
+<p>For where training itself runs, see <a href="../training/execution.html"><u>Training Execution Mode</u></a>.</p>
+<p>A one-hot input is the usual way to give a network a choice from a list: each option gets its own input, so the network does not read cell 20 as "bigger" than cell 2.</p>
+<p>The <a href="../getting-started/glossary.html#learning-rate"><u>Learning Rate</u></a> is how big a step the weights take after each <a href="../getting-started/glossary.html#batch"><u>batch</u></a> of samples (10 here). This sample sets a very large rate, 0.5 (new brain default: 0.01), for a tiny task with one-hot inputs. On a bigger network, start near the default: a rate that high usually makes training jump around.</p>
+<h3>Trainer settings</h3>
+<ul>
+  <li><b>Round Interval (experiences)</b> 7 and <b>Samples Per Round</b> 4: a round starts after 7 new scored steps and trains on 4 remembered states.</li>
+  <li><b>Discount Factor</b> 0.9 (the default). The <a href="../getting-started/glossary.html#discount-factor"><u>discount factor</u></a> sets how much a later reward counts for a move made now. It is what lets the goal's reward reach the first moves of the walk. Lower it and the agent cares only about the next cell; raise it toward 1 and it plans further.</li>
+  <li><b>Max Episode Length</b> 100 moves.</li>
+  <li><b>Exploration</b>: <b>Exploration Rate</b> Decay over Episodes, <b>Rate</b> from 1 (right handle, start) to 0 (left handle, end), <b>Decay Over</b> 10000. <a href="../getting-started/glossary.html#exploration"><u>Exploration</u></a> is how often the agent moves at random instead of following the network. It starts fully random and falls to never random over 10000 episodes. Explore too little and the agent may never find the goal; too much and it keeps stepping on red after it has learned.</li>
+  <li><b>Experience Buffer Size</b> 15, <b>State Precision</b> 0 (each cell is its own state), <b>Bad Actions Per State</b> 4, <b>Reward Weighting</b> on.</li>
+</ul>
+<p>Moves that would leave the grid are masked: the agent tells the brain they are not allowed, so it never picks them.</p>
+<h3>Rewards</h3>
+<ul>
+  <li>The goal cell pays +100 and ends the episode as a success.</li>
+  <li>A red cell costs -10 and ends the episode as a failure.</li>
+  <li>Every other cell pays 0.</li>
+</ul>
+
+<h2 id="code">The code that matters</h2>
+<p>The agent observes its cell and masks the moves that would leave the grid (<code>PathFindingRL.cs</code>):</p>
+<pre><code>protected override void OnInput(PathFindingInput neuralInput)
+{
+    neuralInput.Observe(control.myPosition);
+
+    var availableMove = environtment.Connections[control.myPosition];
+    for (int i = 0; i &lt; availableMove.Count; i++)
+        if (availableMove[i] == -1)
+            neuralInput.AddDiscreteMask(0, i);
+}
+
+protected override void EvaluateReward()
+{
+    var reward = environtment.gridRewards[control.myPosition];
+    AddRewards(reward);
+    if (control.myPosition == environtment.GoalIndex) EndEpisode(false);
+    else if (reward &lt; 0) EndEpisode(true);
+}</code></pre>
+<p>The input and output (<code>PathFindingIO.cs</code>):</p>
+<pre><code>public class PathFindingInput : NeuralInput
+{
+    InputRef position;
+    protected override void OnBind() =&gt; position = Input("Position");
+    public void Observe(int cell) =&gt; SetChoice(position, cell);
+}
+
+public class PathFindingOutput : NeuralOutput
+{
+    OutputRef move;
+    protected override void OnBind() =&gt; move = Output("Move");
+    public int Move =&gt; GetChoice(move);
+}</code></pre>
+
+<h2 id="things-to-try">Things to try</h2>
+<ul>
+  <li><b>Move the red cells.</b> Change <b>Grid Rewards</b> on the <code>PathFindingEnvironment</code> component (one value per cell, the biggest value is the goal) and press <b>Reset network</b>. The agents learn the new way.</li>
+  <li><b>Lower the Discount Factor</b> to 0.3. The goal's reward hardly reaches the first moves, so the agents learn the end of the path but wander at the start.</li>
+  <li><b>Explore less.</b> Drag the right handle of <b>Rate</b> (the start rate) to 0.2. Training is faster when it works, but the agents can settle on a path that never reaches the goal.</li>
+  <li><b>Pause training</b> halfway and watch the agents follow only what they have learned so far.</li>
+</ul>
+
+<h2 id="related">Related pages</h2>
+<ul>
+  <li><a href="../neural-network/learning/reinforcement/experience-replay.html"><u>Experience Replay Trainer</u></a></li>
+  <li><a href="../neural-network/learning/reinforcement/exploration.html"><u>Exploration and Rewards</u></a></li>
+  <li><a href="../neural-network/io/neural-input.html"><u>Neural Input</u></a> and <a href="../neural-network/io/neural-output.html"><u>Neural Output</u></a></li>
+  <li><a href="balancing.html"><u>Balancing</u></a>, the next sample, with continuous outputs</li>
+</ul>
+          <div class="pager"><a href="autoencoder.html"><small>Previous</small>Autoencoder</a><a class="next" href="balancing.html"><small>Next</small>Balancing</a></div>
+        </article>
+      </div>
+    </div>
+  </section>
+</main>
+<footer>
+  <div class="container">
+    <span>&copy; 2026 Gtion Production</span>
+    <span><a href="https://discord.gg/cDRUHZj9ks">Discord</a> &nbsp;&middot;&nbsp; <a href="#">Privacy Policy</a> &nbsp;&middot;&nbsp; <a href="#">Terms</a></span>
+  </div>
+</footer>
+<script src="../../../../assets/js/mobile-nav.js"></script>
+</body>
+</html>

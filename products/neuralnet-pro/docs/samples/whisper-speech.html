@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Whisper Speech &ndash; NeuralNet Pro Documentation</title>
+<link rel="icon" type="image/png" href="../../../../assets/logo/favicon.png">
+<meta name="description" content="The game shows a sentence, you say it, and Whisper Tiny turns your speech into text that is checked word by word.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;700&family=Poppins:wght@600;700&display=optional" rel="stylesheet">
+<link rel="stylesheet" href="../../../../assets/css/product.css">
+<script src="../../../../assets/js/docs-nav.js" defer></script>
+</head>
+<body>
+<header>
+  <div class="container">
+    <a class="logo" href="../../../../index.html" aria-label="GTION Game Studio"><img src="../../../../assets/logo/gtion-logo.png" alt="GTION Game Studio"></a>
+    <nav>
+      <a href="../../../../index.html#home">Home</a>
+      <a href="../../../../index.html#about">About</a>
+      <a class="active" href="../../../../index.html#products">Products</a>
+      <a href="../../../../index.html#news">News</a>
+      <a href="../../../../index.html#contact">Contact Us</a>
+    </nav>
+  </div>
+</header>
+<main>
+  <section>
+    <div class="container wide">
+      <div class="crumbs"><a href="../../../../index.html#products">Products</a> / <a href="../../../../products/neuralnet-pro/index.html">NeuralNet Pro</a> / <a href="../index.html">Documentation</a> / <a href="index.html">Samples</a> / Whisper Speech</div>
+      <div class="docs">
+        <aside class="toc tree" aria-label="Documentation">
+          <b>Documentation</b>
+          <a class=" d0" href="../index.html">Overview</a><details class="grp" data-k="getting-started/index"><summary><a class=" d0" href="../getting-started/index.html">Getting Started</a></summary><a class=" d1" href="../getting-started/installation.html">Installation</a><a class=" d1" href="../getting-started/quick-start.html">Quick Start</a><a class=" d1" href="../getting-started/core-concepts.html">Core Concepts</a><a class=" d1" href="../getting-started/glossary.html">Glossary</a></details><details class="grp" data-k="benchmark/index"><summary><a class=" d0" href="../benchmark/index.html">Benchmark</a></summary><a class=" d1" href="../benchmark/execution-modes.html">Execution Modes</a><a class=" d1" href="../benchmark/inference.html">Inference Speed</a><a class=" d1" href="../benchmark/training.html">Training Speed</a><a class=" d1" href="../benchmark/compare.html">Compare</a></details><details class="grp" data-k="components/index"><summary><a class=" d0" href="../components/index.html">Unity Components</a></summary><a class=" d1" href="../components/neural-brain.html">NeuralBrain</a><a class=" d1" href="../components/brain-as-function.html">Brain as a Function</a><a class=" d1" href="../components/neural-brain-component.html">NeuralBrainComponent</a><a class=" d1" href="../components/agent.html">Agent</a><a class=" d1" href="../components/agent-sl.html">AgentSL</a><a class=" d1" href="../components/agent-rl.html">AgentRL</a></details><details class="grp" data-k="neural-network/index"><summary><a class=" d0" href="../neural-network/index.html">Neural Network</a></summary><details class="grp" data-k="neural-network/learning/index"><summary><a class=" d1" href="../neural-network/learning/index.html">Learning</a></summary><details class="grp" data-k="neural-network/learning/supervised/index"><summary><a class=" d2" href="../neural-network/learning/supervised/index.html">Supervised Learning</a></summary><a class=" d3" href="../neural-network/learning/supervised/imitation-trainer.html">Imitation Trainer</a><a class=" d3" href="../neural-network/learning/supervised/datasets.html">Training from a Dataset</a><a class=" d3" href="../neural-network/learning/supervised/supervised-trainer.html">Supervised Trainer</a><a class=" d3" href="../neural-network/learning/supervised/dataset-round-trainer.html">Dataset Round Trainer</a></details><details class="grp" data-k="neural-network/learning/unsupervised/index"><summary><a class=" d2" href="../neural-network/learning/unsupervised/index.html">Unsupervised Learning</a></summary><a class=" d3" href="../neural-network/learning/unsupervised/autoencoder-trainer.html">Autoencoder Trainer</a></details><details class="grp" data-k="neural-network/learning/reinforcement/index"><summary><a class=" d2" href="../neural-network/learning/reinforcement/index.html">Reinforcement Learning</a></summary><a class=" d3" href="../neural-network/learning/reinforcement/policy-gradient.html">Policy Gradient Trainer</a><a class=" d3" href="../neural-network/learning/reinforcement/a2c.html">A2C Trainer</a><a class=" d3" href="../neural-network/learning/reinforcement/ppo.html">PPO Trainer</a><a class=" d3" href="../neural-network/learning/reinforcement/replay-buffer.html">Replay Buffer Trainer</a><a class=" d3" href="../neural-network/learning/reinforcement/experience-replay.html">Experience Replay Trainer</a><a class=" d3" href="../neural-network/learning/reinforcement/exploration.html">Exploration and Learning Settings</a><a class=" d3" href="../neural-network/learning/reinforcement/memory.html">Memory in Reinforcement Learning</a></details></details><details class="grp" data-k="neural-network/io/index"><summary><a class=" d1" href="../neural-network/io/index.html">Neural I/O</a></summary><a class=" d2" href="../neural-network/io/neural-input.html">Neural Input</a><a class=" d2" href="../neural-network/io/input-images.html">Image Input</a><a class=" d2" href="../neural-network/io/input-rays.html">Ray Sensor Input</a><a class=" d2" href="../neural-network/io/input-sensors.html">Sensor Inputs</a><a class=" d2" href="../neural-network/io/input-text-audio.html">Text and Audio Input</a><a class=" d2" href="../neural-network/io/hidden-layer.html">Hidden Layer</a><a class=" d2" href="../neural-network/io/neural-output.html">Neural Output</a></details><details class="grp" data-k="neural-network/layers/index"><summary><a class=" d1" href="../neural-network/layers/index.html">Neural Layer</a></summary><a class=" d2" href="../neural-network/layers/hidden-layers.html">Hidden Layers</a><a class=" d2" href="../neural-network/layers/sequence-layers.html">Sequence and Memory Layers</a><a class=" d2" href="../neural-network/layers/attention-layers.html">Attention Layers</a><a class=" d2" href="../neural-network/layers/custom-layer.html">Creating a Custom Layer</a><a class=" d2" href="../neural-network/layers/activation-functions.html">Activation Functions</a></details></details><details class="grp" data-k="training/index"><summary><a class=" d0" href="../training/index.html">Training</a></summary><a class=" d1" href="../training/execution.html">Training Execution Mode</a><a class=" d1" href="../training/self-training.html">Self-Training</a><a class=" d1" href="../training/low-level.html">Low-Level Training</a><a class=" d1" href="../training/models.html">Model Files</a><a class=" d1" href="../training/training-monitor.html">Training Monitor</a></details><details class="grp" data-k="advanced-inference/index"><summary><a class=" d0" href="../advanced-inference/index.html">Advanced Inference</a></summary><a class=" d1" href="../advanced-inference/inference-engine.html">Unity Inference Engine</a><a class=" d1" href="../advanced-inference/onnx-models.html">ONNX Models</a><a class=" d1" href="../advanced-inference/hugging-face.html">Hugging Face</a><a class=" d1" href="../advanced-inference/built-in-models.html">Built-in Models</a><a class=" d1" href="../advanced-inference/speech.html">Speech</a></details><details class="grp" data-k="neural-texture/index"><summary><a class=" d0" href="../neural-texture/index.html">Neural Texture Compression <span class="badge">Experimental</span></a></summary><a class=" d1" href="../neural-texture/bake.html">Baking a Neural Texture</a><a class=" d1" href="../neural-texture/rendering.html">Showing a Neural Texture</a></details><a class=" d0" href="../common-problems/index.html">Common Problems</a><details class="grp" data-k="samples/index" open><summary><a class="anc d0" href="index.html">Samples</a></summary><a class=" d1" href="logic-operation.html">Logic Operation</a><a class=" d1" href="diabetes.html">Diabetes Prediction</a><a class=" d1" href="autoencoder.html">Autoencoder</a><a class=" d1" href="path-finding.html">Path Finding</a><a class=" d1" href="balancing.html">Balancing</a><a class=" d1" href="ping-pong.html">Ping Pong</a><a class=" d1" href="shape-recognition.html">Shape Recognition</a><a class=" d1" href="number-recognition.html">Number Recognition</a><a class=" d1" href="image-autoencoder.html">Image Autoencoder</a><a class=" d1" href="racing-2d.html">Racing 2D</a><a class=" d1" href="attention.html">Attention</a><a class=" d1" href="custom-layer.html">Custom Layer</a><a class=" d1" href="speech-similarity.html">Speech Similarity</a><a class="cur d1" href="whisper-speech.html">Whisper Speech</a><a class=" d1" href="neural-texture.html">Neural Texture <span class="badge">Experimental</span></a></details><details class="grp" data-k="reference/index"><summary><a class=" d0" href="../reference/index.html">Reference</a></summary><a class=" d1" href="../reference/api.html">API Cheat Sheet</a><a class=" d1" href="../reference/assemblies.html">Assemblies</a><a class=" d1" href="../reference/faq.html">FAQ</a><a class=" d1" href="../reference/changelog.html">Changelog</a></details>
+          <script>
+(function () {
+  var K = "neuralnet-docs-folds", saved = {};
+  try { saved = JSON.parse(sessionStorage.getItem(K) || "{}"); } catch (e) {}
+  var ds = document.querySelectorAll(".toc.tree details.grp");
+  ds.forEach(function (d) {
+    var k = d.getAttribute("data-k"), forced = d.querySelector("a.cur, a.anc");
+    if (!forced && k in saved) d.open = saved[k];
+    d.addEventListener("toggle", function () {
+      saved[k] = d.open;
+      try { sessionStorage.setItem(K, JSON.stringify(saved)); } catch (e) {}
+    });
+  });
+})();
+</script>
+        </aside>
+        <article class="doc-body">
+<h1>Whisper Speech</h1>
+<p class="lead muted">The game shows a sentence, you say it, and Whisper Tiny turns your speech into text that is checked word by word.</p>
+<p>This sample trains nothing. It runs a ready-made speech-to-text model, Whisper Tiny, as three ONNX files on three brains in <b>Advanced Inference</b> mode. It shows how to chain several models and read only the outputs you need. It needs the Unity Inference Engine.</p>
+
+<h2 id="what-you-will-see">What you will see</h2>
+<p>A target sentence, a <b>Listen</b> button and a bar graph of your voice level (a green bar is loud enough to count as speech). After you speak, a table lists each word of the sentence, the word heard in its place, and how similar the two are in percent. A missing word shows as "(not heard)" and an added one as "(extra word)". The score is the average word similarity; at 0.8 or more the sentence counts as correct. <b>Play my recording</b> replays your recording and <b>Next phrase</b> moves to the next sentence.</p>
+<img src="img/whisper-speech-game-view.png" alt="Whisper speech sample in Play mode before speaking: the target sentence, the Listen button and the empty word table (Target word, Heard, Similarity)" style="cursor:zoom-in;display:block;width:100%;max-width:900px;height:auto;border-radius:4px;margin:10px 0 0">
+
+<h2 id="run-it">Run it</h2>
+<ol>
+  <li>Install the Unity Inference Engine (<code>com.unity.ai.inference</code>) if it is not in the project. See <a href="../advanced-inference/inference-engine.html"><u>Unity Inference Engine</u></a>.</li>
+  <li>Open <code>Sample/Speech/Whisper_SpeechExample/SpeechExample.unity</code>.</li>
+  <li>Press Play, press <b>Listen</b> and say the sentence. You need a microphone. The recording stops when you go quiet, or after 8 seconds.</li>
+  <li>Say "Open the door", then say it again with a wrong word on purpose to see how the table marks it.</li>
+</ol>
+<p>The models ship with the sample in <code>WhisperTiny/</code>: <code>logmel_spectrogram.onnx</code>, <code>encoder_model.onnx</code>, <code>decoder_model.onnx</code> and <code>vocab.json</code>, from the Hugging Face repository <code>unity/inference-engine-whisper-tiny</code> (Apache-2.0, see <code>WhisperTiny/README.md</code>). They can also be installed with <code>Window &rsaquo; NeuralNet Pro &rsaquo; Hugging Face</code>; see <a href="../advanced-inference/hugging-face.html"><u>Hugging Face</u></a>.</p>
+<p><b>Microphone permission:</b> as in Speech Similarity, the sample does not request it; see <a href="speech-similarity.html#run-it"><u>Speech Similarity</u></a> and <a href="../advanced-inference/speech.html"><u>Speech</u></a>.</p>
+<p><b>Limits:</b> English only, at most 30 seconds of audio per recording. The first recognition is slower because the models load and warm up.</p>
+
+<h2 id="how-it-works">How it works</h2>
+<p>All of the speech recognition sits on one object, <b>Whisper Speech To Text</b> (<code>WhisperSpeechToText</code>). Give it sound and you get text back. It mixes the sound to mono, resamples it to 16 kHz and runs three brains, which are its children:</p>
+<table>
+  <tr><th>Brain</th><th>Model</th><th>What it does</th></tr>
+  <tr><td>LogMel Brain</td><td><code>logmel_spectrogram.onnx</code></td><td>30 s of 16 kHz audio to a log-mel spectrogram (a picture of which pitches are loud over time)</td></tr>
+  <tr><td>Encoder Brain</td><td><code>encoder_model.onnx</code></td><td>the spectrogram to audio features</td></tr>
+  <tr><td>Decoder Brain</td><td><code>decoder_model.onnx</code></td><td>the audio features and the <a href="../getting-started/glossary.html#token"><u>tokens</u></a> so far to the scores of the next token</td></tr>
+</table>
+<p>Each is a <a href="../components/neural-brain-component.html"><u>NeuralBrainComponent</u></a> with <b>Mode</b> Advanced Inference, <b>Execution Mode</b> (running) Inference Engine GPU, <b>Frame Budget (ms)</b> 8 and the ONNX file in <b>Model</b>. <a href="../getting-started/glossary.html#inference"><u>Inference</u></a> means running a trained model to get answers, with no learning. A token is a piece of text (a word or part of a word) that the model reads and writes as a number.</p>
+<p>NeuralNet Pro has no Whisper code of its own: the brains only run the models. The one Whisper-specific part is <code>WhisperDecoder</code>, in the sample's <code>Dependency/</code> folder. It:</p>
+<ul>
+  <li>sends the audio through the three brains;</li>
+  <li>asks the decoder for one token at a time, always the most likely one, until the end-of-text token;</li>
+  <li>turns the token ids into text with <code>vocab.json</code>.</li>
+</ul>
+<p>The decoder also returns large internal caches (megabytes per token). The sample reads back only the <code>logits</code> output (the score of every possible next token) with <code>NeuralOutput.ReadOnly</code>; reading every output made each token about 13 times slower.</p>
+<p><code>PhraseCheck</code> then lines up the heard words with the sentence and scores each pair, and <code>MicrophoneRecorder</code> records at 16 kHz and measures loudness.</p>
+<h3>Settings</h3>
+<p>On the <code>SpeechCheckerExample</code> component:</p>
+<ul>
+  <li><b>Phrases</b>: the sentences to say (in the scene: "Hello World", "Open the door", "Turn on the light").</li>
+  <li><b>Pass Score</b> (0.8): the score a sentence needs to count as correct.</li>
+  <li><b>Speech Level</b> (0.02): how loud the microphone must be to count as speech.</li>
+  <li><b>Silence Seconds</b> (0.8): how long a pause ends the recording.</li>
+  <li><b>Max Seconds</b> (8): the longest a recording can be.</li>
+</ul>
+
+<h2 id="code">The code that matters</h2>
+<p>Using Whisper in your own scene: copy the <b>Whisper Speech To Text</b> object (with its three brains) and call it with any <code>AudioClip</code>:</p>
+<pre><code>[SerializeField] WhisperSpeechToText speechToText;
+
+async void Transcribe(AudioClip clip)
+{
+    string text = await speechToText.TranscribeAsync(clip);
+    Debug.Log(text);
+}</code></pre>
+<p>The clip can have any sample rate, mono or stereo; its Load Type must be Decompress On Load, not Streaming. Raw samples work too: <code>TranscribeAsync(samples, frames, sampleRate, channels)</code>. <b>On Text</b> (a UnityEvent) is called with every result, and only one transcription runs at a time (see <code>IsBusy</code>).</p>
+<p>Inside, each model is one brain run with named tensors (<code>Dependency/WhisperDecoder.cs</code>, shortened):</p>
+<pre><code>melIn = logMel.Input();   melOut = logMel.Output();
+encIn = encoder.Input();  encOut = encoder.Output();
+decIn = decoder.Input();  decOut = decoder.Output();
+decOut.ReadOnly("logits");   // skip the large caches
+
+melIn.SetTensor("audio", window, 1, WindowSamples);
+await logMel.RunAsync(melIn, melOut, cancellation);
+// ... encoder the same way, then one decoder run per token:
+decIn.SetTensor("input_ids", ids, 1, ids.Length);
+decIn.SetTensor("encoder_hidden_states", hidden, hiddenShape);
+await decoder.RunAsync(decIn, decOut, cancellation);
+int next = NextToken(decOut.Floats("logits"), decOut.Shape("logits"));</code></pre>
+<p>See <a href="../components/brain-as-function.html"><u>Brain as a Function</u></a> for <code>Input()</code>, <code>Output()</code> and <code>RunAsync</code>, and <a href="../advanced-inference/onnx-models.html"><u>ONNX Models</u></a> for named inputs and outputs.</p>
+
+<h2 id="things-to-try">Things to try</h2>
+<ul>
+  <li><b>Add your own phrases</b> in <b>Phrases</b> and lower <b>Pass Score</b> to 0.6 to accept close attempts.</li>
+  <li><b>Change Silence Seconds</b> to 1.5 if the recording stops while you pause between words.</li>
+  <li><b>Switch the brains to Inference Engine CPU</b> and compare the timing shown on screen.</li>
+  <li><b>Transcribe a clip</b>: call <code>TranscribeAsync</code> on an <code>AudioClip</code> from your project and log the text.</li>
+</ul>
+
+<h2 id="related">Related pages</h2>
+<ul>
+  <li><a href="../advanced-inference/speech.html"><u>Speech</u></a></li>
+  <li><a href="../advanced-inference/onnx-models.html"><u>ONNX Models</u></a> and <a href="../advanced-inference/hugging-face.html"><u>Hugging Face</u></a></li>
+  <li><a href="../components/brain-as-function.html"><u>Brain as a Function</u></a></li>
+  <li><a href="speech-similarity.html"><u>Speech Similarity</u></a>, recognizing your own sentences without a speech-to-text model</li>
+</ul>
+          <div class="pager"><a href="speech-similarity.html"><small>Previous</small>Speech Similarity</a><a class="next" href="neural-texture.html"><small>Next</small>Neural Texture</a></div>
+        </article>
+      </div>
+    </div>
+  </section>
+</main>
+<footer>
+  <div class="container">
+    <span>&copy; 2026 Gtion Production</span>
+    <span><a href="https://discord.gg/cDRUHZj9ks">Discord</a> &nbsp;&middot;&nbsp; <a href="#">Privacy Policy</a> &nbsp;&middot;&nbsp; <a href="#">Terms</a></span>
+  </div>
+</footer>
+<script src="../../../../assets/js/mobile-nav.js"></script>
+</body>
+</html>

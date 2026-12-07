@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inference Speed &ndash; NeuralNet Pro Documentation</title>
+<link rel="icon" type="image/png" href="../../../../assets/logo/favicon.png">
+<meta name="description" content="How long a network takes to answer: one sample, a batch of samples, every execution mode, and the GPU.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;700&family=Poppins:wght@600;700&display=optional" rel="stylesheet">
+<link rel="stylesheet" href="../../../../assets/css/product.css">
+<script src="../../../../assets/js/docs-nav.js" defer></script>
+</head>
+<body>
+<header>
+  <div class="container">
+    <a class="logo" href="../../../../index.html" aria-label="GTION Game Studio"><img src="../../../../assets/logo/gtion-logo.png" alt="GTION Game Studio"></a>
+    <nav>
+      <a href="../../../../index.html#home">Home</a>
+      <a href="../../../../index.html#about">About</a>
+      <a class="active" href="../../../../index.html#products">Products</a>
+      <a href="../../../../index.html#news">News</a>
+      <a href="../../../../index.html#contact">Contact Us</a>
+    </nav>
+  </div>
+</header>
+<main>
+  <section>
+    <div class="container wide">
+      <div class="crumbs"><a href="../../../../index.html#products">Products</a> / <a href="../../../../products/neuralnet-pro/index.html">NeuralNet Pro</a> / <a href="../index.html">Documentation</a> / <a href="index.html">Benchmark</a> / Inference Speed</div>
+      <div class="docs">
+        <aside class="toc tree" aria-label="Documentation">
+          <b>Documentation</b>
+          <a class=" d0" href="../index.html">Overview</a><details class="grp" data-k="getting-started/index"><summary><a class=" d0" href="../getting-started/index.html">Getting Started</a></summary><a class=" d1" href="../getting-started/installation.html">Installation</a><a class=" d1" href="../getting-started/quick-start.html">Quick Start</a><a class=" d1" href="../getting-started/core-concepts.html">Core Concepts</a><a class=" d1" href="../getting-started/glossary.html">Glossary</a></details><details class="grp" data-k="benchmark/index" open><summary><a class="anc d0" href="index.html">Benchmark</a></summary><a class=" d1" href="execution-modes.html">Execution Modes</a><a class="cur d1" href="inference.html">Inference Speed</a><a class=" d1" href="training.html">Training Speed</a><a class=" d1" href="compare.html">Compare</a></details><details class="grp" data-k="components/index"><summary><a class=" d0" href="../components/index.html">Unity Components</a></summary><a class=" d1" href="../components/neural-brain.html">NeuralBrain</a><a class=" d1" href="../components/brain-as-function.html">Brain as a Function</a><a class=" d1" href="../components/neural-brain-component.html">NeuralBrainComponent</a><a class=" d1" href="../components/agent.html">Agent</a><a class=" d1" href="../components/agent-sl.html">AgentSL</a><a class=" d1" href="../components/agent-rl.html">AgentRL</a></details><details class="grp" data-k="neural-network/index"><summary><a class=" d0" href="../neural-network/index.html">Neural Network</a></summary><details class="grp" data-k="neural-network/learning/index"><summary><a class=" d1" href="../neural-network/learning/index.html">Learning</a></summary><details class="grp" data-k="neural-network/learning/supervised/index"><summary><a class=" d2" href="../neural-network/learning/supervised/index.html">Supervised Learning</a></summary><a class=" d3" href="../neural-network/learning/supervised/imitation-trainer.html">Imitation Trainer</a><a class=" d3" href="../neural-network/learning/supervised/datasets.html">Training from a Dataset</a><a class=" d3" href="../neural-network/learning/supervised/supervised-trainer.html">Supervised Trainer</a><a class=" d3" href="../neural-network/learning/supervised/dataset-round-trainer.html">Dataset Round Trainer</a></details><details class="grp" data-k="neural-network/learning/unsupervised/index"><summary><a class=" d2" href="../neural-network/learning/unsupervised/index.html">Unsupervised Learning</a></summary><a class=" d3" href="../neural-network/learning/unsupervised/autoencoder-trainer.html">Autoencoder Trainer</a></details><details class="grp" data-k="neural-network/learning/reinforcement/index"><summary><a class=" d2" href="../neural-network/learning/reinforcement/index.html">Reinforcement Learning</a></summary><a class=" d3" href="../neural-network/learning/reinforcement/policy-gradient.html">Policy Gradient Trainer</a><a class=" d3" href="../neural-network/learning/reinforcement/a2c.html">A2C Trainer</a><a class=" d3" href="../neural-network/learning/reinforcement/ppo.html">PPO Trainer</a><a class=" d3" href="../neural-network/learning/reinforcement/replay-buffer.html">Replay Buffer Trainer</a><a class=" d3" href="../neural-network/learning/reinforcement/experience-replay.html">Experience Replay Trainer</a><a class=" d3" href="../neural-network/learning/reinforcement/exploration.html">Exploration and Learning Settings</a><a class=" d3" href="../neural-network/learning/reinforcement/memory.html">Memory in Reinforcement Learning</a></details></details><details class="grp" data-k="neural-network/io/index"><summary><a class=" d1" href="../neural-network/io/index.html">Neural I/O</a></summary><a class=" d2" href="../neural-network/io/neural-input.html">Neural Input</a><a class=" d2" href="../neural-network/io/input-images.html">Image Input</a><a class=" d2" href="../neural-network/io/input-rays.html">Ray Sensor Input</a><a class=" d2" href="../neural-network/io/input-sensors.html">Sensor Inputs</a><a class=" d2" href="../neural-network/io/input-text-audio.html">Text and Audio Input</a><a class=" d2" href="../neural-network/io/hidden-layer.html">Hidden Layer</a><a class=" d2" href="../neural-network/io/neural-output.html">Neural Output</a></details><details class="grp" data-k="neural-network/layers/index"><summary><a class=" d1" href="../neural-network/layers/index.html">Neural Layer</a></summary><a class=" d2" href="../neural-network/layers/hidden-layers.html">Hidden Layers</a><a class=" d2" href="../neural-network/layers/sequence-layers.html">Sequence and Memory Layers</a><a class=" d2" href="../neural-network/layers/attention-layers.html">Attention Layers</a><a class=" d2" href="../neural-network/layers/custom-layer.html">Creating a Custom Layer</a><a class=" d2" href="../neural-network/layers/activation-functions.html">Activation Functions</a></details></details><details class="grp" data-k="training/index"><summary><a class=" d0" href="../training/index.html">Training</a></summary><a class=" d1" href="../training/execution.html">Training Execution Mode</a><a class=" d1" href="../training/self-training.html">Self-Training</a><a class=" d1" href="../training/low-level.html">Low-Level Training</a><a class=" d1" href="../training/models.html">Model Files</a><a class=" d1" href="../training/training-monitor.html">Training Monitor</a></details><details class="grp" data-k="advanced-inference/index"><summary><a class=" d0" href="../advanced-inference/index.html">Advanced Inference</a></summary><a class=" d1" href="../advanced-inference/inference-engine.html">Unity Inference Engine</a><a class=" d1" href="../advanced-inference/onnx-models.html">ONNX Models</a><a class=" d1" href="../advanced-inference/hugging-face.html">Hugging Face</a><a class=" d1" href="../advanced-inference/built-in-models.html">Built-in Models</a><a class=" d1" href="../advanced-inference/speech.html">Speech</a></details><details class="grp" data-k="neural-texture/index"><summary><a class=" d0" href="../neural-texture/index.html">Neural Texture Compression <span class="badge">Experimental</span></a></summary><a class=" d1" href="../neural-texture/bake.html">Baking a Neural Texture</a><a class=" d1" href="../neural-texture/rendering.html">Showing a Neural Texture</a></details><a class=" d0" href="../common-problems/index.html">Common Problems</a><details class="grp" data-k="samples/index"><summary><a class=" d0" href="../samples/index.html">Samples</a></summary><a class=" d1" href="../samples/logic-operation.html">Logic Operation</a><a class=" d1" href="../samples/diabetes.html">Diabetes Prediction</a><a class=" d1" href="../samples/autoencoder.html">Autoencoder</a><a class=" d1" href="../samples/path-finding.html">Path Finding</a><a class=" d1" href="../samples/balancing.html">Balancing</a><a class=" d1" href="../samples/ping-pong.html">Ping Pong</a><a class=" d1" href="../samples/shape-recognition.html">Shape Recognition</a><a class=" d1" href="../samples/number-recognition.html">Number Recognition</a><a class=" d1" href="../samples/image-autoencoder.html">Image Autoencoder</a><a class=" d1" href="../samples/racing-2d.html">Racing 2D</a><a class=" d1" href="../samples/attention.html">Attention</a><a class=" d1" href="../samples/custom-layer.html">Custom Layer</a><a class=" d1" href="../samples/speech-similarity.html">Speech Similarity</a><a class=" d1" href="../samples/whisper-speech.html">Whisper Speech</a><a class=" d1" href="../samples/neural-texture.html">Neural Texture <span class="badge">Experimental</span></a></details><details class="grp" data-k="reference/index"><summary><a class=" d0" href="../reference/index.html">Reference</a></summary><a class=" d1" href="../reference/api.html">API Cheat Sheet</a><a class=" d1" href="../reference/assemblies.html">Assemblies</a><a class=" d1" href="../reference/faq.html">FAQ</a><a class=" d1" href="../reference/changelog.html">Changelog</a></details>
+          <script>
+(function () {
+  var K = "neuralnet-docs-folds", saved = {};
+  try { saved = JSON.parse(sessionStorage.getItem(K) || "{}"); } catch (e) {}
+  var ds = document.querySelectorAll(".toc.tree details.grp");
+  ds.forEach(function (d) {
+    var k = d.getAttribute("data-k"), forced = d.querySelector("a.cur, a.anc");
+    if (!forced && k in saved) d.open = saved[k];
+    d.addEventListener("toggle", function () {
+      saved[k] = d.open;
+      try { sessionStorage.setItem(K, JSON.stringify(saved)); } catch (e) {}
+    });
+  });
+})();
+</script>
+        </aside>
+        <article class="doc-body">
+<h1>Inference Speed</h1>
+<p class="lead muted">How long a network takes to answer: one sample, a batch of samples, every execution mode, and the GPU.</p>
+<p><a href="../getting-started/glossary.html#inference"><u>Inference</u></a> means running a trained network to get an answer. This page measures it for dense networks (layers of nodes) with random weights. For which mode to pick, see <a href="execution-modes.html"><u>Execution Modes</u></a>.</p>
+
+<h2 id="setup">Setup</h2>
+<table>
+  <tr><th></th><th></th></tr>
+  <tr><td>Dates</td><td>2026-12-03 (CPU tables), 2026-12-05 (GPU tables)</td></tr>
+  <tr><td>Machine</td><td>AMD Ryzen 7 5800H laptop (8 cores / 16 threads, AVX2 and FMA); NVIDIA GeForce RTX 3060 Laptop GPU, Direct3D 12</td></tr>
+  <tr><td>Unity</td><td>6000.6.8f1, Burst 2.0.0, measured in the Editor (not a player build)</td></tr>
+  <tr><td>Networks</td><td>ReLU hidden layers and a linear output unless stated. Random weights</td></tr>
+  <tr><td>Repeats</td><td>CPU tables: median of 3 runs (runs differ by up to about 15%). GPU tables: one run per cell</td></tr>
+  <tr><td>Reference</td><td>ONNX Runtime 1.32.0 (CPU, driven from Python 3.11) on the same weights, as an outside point of comparison</td></tr>
+</table>
+<table>
+  <tr><th>Network</th><th>Weights</th></tr>
+  <tr><td><code>24-64-64-8</code></td><td>6,144</td></tr>
+  <tr><td><code>128-256-256-16</code></td><td>102,400</td></tr>
+  <tr><td><code>256-256-256-256</code></td><td>196,608</td></tr>
+  <tr><td><code>512-1024-1024-64</code></td><td>1,638,400</td></tr>
+</table>
+<div class="note">Editor timings on one laptop. Use them to compare modes, not as the speed your game will have. A player build and other hardware give other numbers.</div>
+
+<h2 id="single">One answer at a time</h2>
+<p>Microseconds per call (lower is faster), Job Burst. ONNX Runtime pays about 9.3 microseconds per call for being called from Python; the last column takes that off.</p>
+<table>
+  <tr><th>Network</th><th>Job Burst</th><th>Job Burst, half-precision weights</th><th>ONNX Runtime, 1 thread</th><th>ONNX Runtime, all threads</th><th>ONNX Runtime, 1 thread, without call cost</th></tr>
+  <tr><td><code>24-64-64-8</code></td><td><b>1.7</b></td><td>1.6</td><td>12.5</td><td>13.4</td><td>3.2</td></tr>
+  <tr><td><code>128-256-256-16</code></td><td><b>7.0</b></td><td>5.0</td><td>21.6</td><td>21.1</td><td>12.3</td></tr>
+  <tr><td><code>256-256-256-256</code></td><td><b>13.7</b></td><td>9.1</td><td>30.8</td><td>25.9</td><td>21.5</td></tr>
+  <tr><td><code>512-1024-1024-64</code></td><td><b>74.9</b></td><td>59.2</td><td>126.7</td><td>84.4</td><td>117.4</td></tr>
+</table>
+<p>Up to 1,000,000 weights, Job Burst runs a single answer as one pass on the calling thread, with no job scheduling. Above that, it runs one job per layer spread over the worker threads, which wins from about 1.6 million weights.</p>
+<p>Half-precision weights (<code>HalfWeights</code>, off by default) store each weight in 16 bits instead of 32. They are about 1.3 to 2 times faster from 128-wide networks up, and change nothing on tiny ones. The answers differ slightly (about 3e-4 to 4.5e-4 relative on these random networks), so check an important model on its own data first.</p>
+
+<h2 id="batch">A batch of 64 answers</h2>
+<p>Microseconds for 64 samples in one call (<code>RunBatchImmediate</code>). Job Burst runs small batches on the calling thread and spreads larger ones over the worker threads by itself.</p>
+<table>
+  <tr><th>Network</th><th>Job Burst, all workers</th><th>Job Burst, one thread</th><th>ONNX Runtime, 1 thread</th><th>ONNX Runtime, all threads</th></tr>
+  <tr><td><code>24-64-64-8</code></td><td>48.5</td><td><b>22.3</b></td><td>26.3</td><td>29.8</td></tr>
+  <tr><td><code>128-256-256-16</code></td><td><b>81.2</b></td><td>134.2</td><td>162.3</td><td>118.8</td></tr>
+  <tr><td><code>256-256-256-256</code></td><td><b>122.5</b></td><td>243.1</td><td>276.7</td><td>203.9</td></tr>
+  <tr><td><code>512-1024-1024-64</code></td><td><b>603.8</b></td><td>1,987.8</td><td>2,186.3</td><td>782.4</td></tr>
+</table>
+<p>For the smallest network the default is the one-thread number: scheduling a tiny batch over the workers costs more than running it.</p>
+
+<h2 id="modes">Every execution mode</h2>
+<p>Milliseconds per frame. <b>1 agent</b> is a single call. <b>64 agents, one batch</b> is one frame with 64 decisions answered together, as agents sharing a brain are. <b>64 agents, one by one</b> is 64 separate calls. This run used Tanh hidden layers and a Softmax output, so compare the rows of this table with each other, not with the tables above.</p>
+<table>
+  <tr><th>Network</th><th>Mode</th><th>1 agent</th><th>64 agents, one batch</th><th>64 agents, one by one</th></tr>
+  <tr><td rowspan="4"><code>24-64-64-8</code></td><td>Job Burst</td><td><b>0.003</b></td><td><b>0.039</b></td><td>0.242</td></tr>
+  <tr><td>Inference Engine CPU</td><td>0.053</td><td>0.123</td><td>3.461</td></tr>
+  <tr><td>Compute Shader</td><td>0.337</td><td>0.506</td><td>30.180</td></tr>
+  <tr><td>Inference Engine GPU</td><td>0.549</td><td>0.875</td><td>29.369</td></tr>
+  <tr><td rowspan="4"><code>128-256-256-16</code></td><td>Job Burst</td><td><b>0.012</b></td><td><b>0.090</b></td><td>0.768</td></tr>
+  <tr><td>Inference Engine CPU</td><td>0.111</td><td>0.321</td><td>7.113</td></tr>
+  <tr><td>Compute Shader</td><td>0.364</td><td>0.842</td><td>32.287</td></tr>
+  <tr><td>Inference Engine GPU</td><td>0.974</td><td>1.013</td><td>35.620</td></tr>
+  <tr><td rowspan="4"><code>256-256-256-256</code></td><td>Job Burst</td><td><b>0.019</b></td><td><b>0.126</b></td><td>1.237</td></tr>
+  <tr><td>Inference Engine CPU</td><td>0.120</td><td>0.485</td><td>7.413</td></tr>
+  <tr><td>Compute Shader</td><td>0.363</td><td>1.402</td><td>28.969</td></tr>
+  <tr><td>Inference Engine GPU</td><td>0.946</td><td>1.199</td><td>34.410</td></tr>
+  <tr><td rowspan="4"><code>512-1024-1024-64</code></td><td>Job Burst</td><td><b>0.118</b></td><td><b>0.672</b></td><td>6.096</td></tr>
+  <tr><td>Inference Engine CPU</td><td>0.223</td><td>2.329</td><td>15.540</td></tr>
+  <tr><td>Compute Shader</td><td>0.904</td><td>1.890</td><td>28.834</td></tr>
+  <tr><td>Inference Engine GPU</td><td>1.687</td><td>1.024</td><td>31.937</td></tr>
+</table>
+<p>Measured 2026-12-03. The Compute Shader batch kernels were rewritten two days later; the next section has the new numbers.</p>
+
+<h2 id="gpu">The GPU (Compute Shader)</h2>
+<p>Measured 2026-12-05, one run per cell. Small differences (under about 50 microseconds) are noise: the same cell read 38 in one run and 63 in another.</p>
+<h3>64 agents as one batch, before and after the rewrite</h3>
+<p>Milliseconds per frame, Tanh hidden layers, Softmax output (the same setup as the table above).</p>
+<table>
+  <tr><th>Network</th><th>Compute Shader before</th><th>Compute Shader now</th><th>Job Burst (same run)</th></tr>
+  <tr><td><code>24-64-64-8</code></td><td>0.506</td><td>0.385</td><td><b>0.037</b></td></tr>
+  <tr><td><code>128-256-256-16</code></td><td>0.842</td><td>0.486</td><td><b>0.076</b></td></tr>
+  <tr><td><code>256-256-256-256</code></td><td>1.402</td><td>0.569</td><td><b>0.130</b></td></tr>
+  <tr><td><code>512-1024-1024-64</code></td><td>1.890</td><td><b>0.607</b></td><td>0.647</td></tr>
+</table>
+<h3>Where the GPU stands against Job Burst</h3>
+<table>
+  <tr><th>Case</th><th>Job Burst</th><th>Compute Shader</th><th>Faster</th></tr>
+  <tr><td>One answer, any network above</td><td>0.003 to 0.12 ms</td><td>about 0.2 ms</td><td>Job Burst</td></tr>
+  <tr><td><code>24-64-64-8</code>, 64 agents</td><td>0.04 ms</td><td>0.39 ms</td><td>Job Burst, about 10x</td></tr>
+  <tr><td><code>128-256-256-16</code>, 64 agents</td><td>0.08 ms</td><td>0.49 ms</td><td>Job Burst, about 6x</td></tr>
+  <tr><td><code>256-256-256-256</code>, 64 agents</td><td>0.13 ms</td><td>0.57 ms</td><td>Job Burst, about 4x</td></tr>
+  <tr><td><code>512-1024-1024-64</code>, 64 agents</td><td>0.65 ms</td><td>0.61 ms</td><td>Level (within the noise)</td></tr>
+  <tr><td><code>512-1024-1024-64</code>, 256 agents</td><td>about 1.8 ms (estimated)</td><td>about 1.0 ms</td><td>GPU, about 1.8x</td></tr>
+</table>
+<p>The Job Burst figure for 256 agents is worked out from its measured throughput, not run.</p>
+
+<h2 id="conclusions">What to take from it</h2>
+<ul>
+  <li><b>Job Burst is the right default.</b> It answers a small network in a few microseconds and was ahead of every other mode on every network up to 200,000 weights.</li>
+  <li><b>Batching pays off on every mode.</b> 64 agents in one batch cost 6 to 60 times less than 64 separate calls. Agents that share a brain get this automatically.</li>
+  <li><b>The GPU has a fixed cost.</b> Every call that waits for an answer costs about 0.2 to 0.3 ms, whatever the network. It only wins on networks of about a million weights answering groups of a few hundred.</li>
+  <li><b>Inference Engine is for models NeuralNet Pro does not run itself.</b> For a plain dense network, Job Burst is faster.</li>
+  <li>Against ONNX Runtime on the same CPU, Job Burst's default path was faster or level on every row of the single-answer and batch tables (for the smallest network the default batch path is the one-thread column). ONNX Runtime ran from Python and Job Burst from the Editor, so treat this as a rough check, not a contest.</li>
+</ul>
+          <div class="pager"><a href="execution-modes.html"><small>Previous</small>Execution Modes</a><a class="next" href="training.html"><small>Next</small>Training Speed</a></div>
+        </article>
+      </div>
+    </div>
+  </section>
+</main>
+<footer>
+  <div class="container">
+    <span>&copy; 2026 Gtion Production</span>
+    <span><a href="https://discord.gg/cDRUHZj9ks">Discord</a> &nbsp;&middot;&nbsp; <a href="#">Privacy Policy</a> &nbsp;&middot;&nbsp; <a href="#">Terms</a></span>
+  </div>
+</footer>
+<script src="../../../../assets/js/mobile-nav.js"></script>
+</body>
+</html>

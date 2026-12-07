@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sensor Inputs &ndash; NeuralNet Pro Documentation</title>
+<link rel="icon" type="image/png" href="../../../../../assets/logo/favicon.png">
+<meta name="description" content="Where a goal is, how the agent moves, what is nearby, a grid of the world and a repeating clock.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;700&family=Poppins:wght@600;700&display=optional" rel="stylesheet">
+<link rel="stylesheet" href="../../../../../assets/css/product.css">
+<script src="../../../../../assets/js/docs-nav.js" defer></script>
+</head>
+<body>
+<header>
+  <div class="container">
+    <a class="logo" href="../../../../../index.html" aria-label="GTION Game Studio"><img src="../../../../../assets/logo/gtion-logo.png" alt="GTION Game Studio"></a>
+    <nav>
+      <a href="../../../../../index.html#home">Home</a>
+      <a href="../../../../../index.html#about">About</a>
+      <a class="active" href="../../../../../index.html#products">Products</a>
+      <a href="../../../../../index.html#news">News</a>
+      <a href="../../../../../index.html#contact">Contact Us</a>
+    </nav>
+  </div>
+</header>
+<main>
+  <section>
+    <div class="container wide">
+      <div class="crumbs"><a href="../../../../../index.html#products">Products</a> / <a href="../../../../../products/neuralnet-pro/index.html">NeuralNet Pro</a> / <a href="../../index.html">Documentation</a> / <a href="../index.html">Neural Network</a> / <a href="index.html">Neural I/O</a> / Sensor Inputs</div>
+      <div class="docs">
+        <aside class="toc tree" aria-label="Documentation">
+          <b>Documentation</b>
+          <a class=" d0" href="../../index.html">Overview</a><details class="grp" data-k="getting-started/index"><summary><a class=" d0" href="../../getting-started/index.html">Getting Started</a></summary><a class=" d1" href="../../getting-started/installation.html">Installation</a><a class=" d1" href="../../getting-started/quick-start.html">Quick Start</a><a class=" d1" href="../../getting-started/core-concepts.html">Core Concepts</a><a class=" d1" href="../../getting-started/glossary.html">Glossary</a></details><details class="grp" data-k="benchmark/index"><summary><a class=" d0" href="../../benchmark/index.html">Benchmark</a></summary><a class=" d1" href="../../benchmark/execution-modes.html">Execution Modes</a><a class=" d1" href="../../benchmark/inference.html">Inference Speed</a><a class=" d1" href="../../benchmark/training.html">Training Speed</a><a class=" d1" href="../../benchmark/compare.html">Compare</a></details><details class="grp" data-k="components/index"><summary><a class=" d0" href="../../components/index.html">Unity Components</a></summary><a class=" d1" href="../../components/neural-brain.html">NeuralBrain</a><a class=" d1" href="../../components/brain-as-function.html">Brain as a Function</a><a class=" d1" href="../../components/neural-brain-component.html">NeuralBrainComponent</a><a class=" d1" href="../../components/agent.html">Agent</a><a class=" d1" href="../../components/agent-sl.html">AgentSL</a><a class=" d1" href="../../components/agent-rl.html">AgentRL</a></details><details class="grp" data-k="neural-network/index" open><summary><a class="anc d0" href="../index.html">Neural Network</a></summary><details class="grp" data-k="neural-network/learning/index"><summary><a class=" d1" href="../learning/index.html">Learning</a></summary><details class="grp" data-k="neural-network/learning/supervised/index"><summary><a class=" d2" href="../learning/supervised/index.html">Supervised Learning</a></summary><a class=" d3" href="../learning/supervised/imitation-trainer.html">Imitation Trainer</a><a class=" d3" href="../learning/supervised/datasets.html">Training from a Dataset</a><a class=" d3" href="../learning/supervised/supervised-trainer.html">Supervised Trainer</a><a class=" d3" href="../learning/supervised/dataset-round-trainer.html">Dataset Round Trainer</a></details><details class="grp" data-k="neural-network/learning/unsupervised/index"><summary><a class=" d2" href="../learning/unsupervised/index.html">Unsupervised Learning</a></summary><a class=" d3" href="../learning/unsupervised/autoencoder-trainer.html">Autoencoder Trainer</a></details><details class="grp" data-k="neural-network/learning/reinforcement/index"><summary><a class=" d2" href="../learning/reinforcement/index.html">Reinforcement Learning</a></summary><a class=" d3" href="../learning/reinforcement/policy-gradient.html">Policy Gradient Trainer</a><a class=" d3" href="../learning/reinforcement/a2c.html">A2C Trainer</a><a class=" d3" href="../learning/reinforcement/ppo.html">PPO Trainer</a><a class=" d3" href="../learning/reinforcement/replay-buffer.html">Replay Buffer Trainer</a><a class=" d3" href="../learning/reinforcement/experience-replay.html">Experience Replay Trainer</a><a class=" d3" href="../learning/reinforcement/exploration.html">Exploration and Learning Settings</a><a class=" d3" href="../learning/reinforcement/memory.html">Memory in Reinforcement Learning</a></details></details><details class="grp" data-k="neural-network/io/index" open><summary><a class="anc d1" href="index.html">Neural I/O</a></summary><a class=" d2" href="neural-input.html">Neural Input</a><a class=" d2" href="input-images.html">Image Input</a><a class=" d2" href="input-rays.html">Ray Sensor Input</a><a class="cur d2" href="input-sensors.html">Sensor Inputs</a><a class=" d2" href="input-text-audio.html">Text and Audio Input</a><a class=" d2" href="hidden-layer.html">Hidden Layer</a><a class=" d2" href="neural-output.html">Neural Output</a></details><details class="grp" data-k="neural-network/layers/index"><summary><a class=" d1" href="../layers/index.html">Neural Layer</a></summary><a class=" d2" href="../layers/hidden-layers.html">Hidden Layers</a><a class=" d2" href="../layers/sequence-layers.html">Sequence and Memory Layers</a><a class=" d2" href="../layers/attention-layers.html">Attention Layers</a><a class=" d2" href="../layers/custom-layer.html">Creating a Custom Layer</a><a class=" d2" href="../layers/activation-functions.html">Activation Functions</a></details></details><details class="grp" data-k="training/index"><summary><a class=" d0" href="../../training/index.html">Training</a></summary><a class=" d1" href="../../training/execution.html">Training Execution Mode</a><a class=" d1" href="../../training/self-training.html">Self-Training</a><a class=" d1" href="../../training/low-level.html">Low-Level Training</a><a class=" d1" href="../../training/models.html">Model Files</a><a class=" d1" href="../../training/training-monitor.html">Training Monitor</a></details><details class="grp" data-k="advanced-inference/index"><summary><a class=" d0" href="../../advanced-inference/index.html">Advanced Inference</a></summary><a class=" d1" href="../../advanced-inference/inference-engine.html">Unity Inference Engine</a><a class=" d1" href="../../advanced-inference/onnx-models.html">ONNX Models</a><a class=" d1" href="../../advanced-inference/hugging-face.html">Hugging Face</a><a class=" d1" href="../../advanced-inference/built-in-models.html">Built-in Models</a><a class=" d1" href="../../advanced-inference/speech.html">Speech</a></details><details class="grp" data-k="neural-texture/index"><summary><a class=" d0" href="../../neural-texture/index.html">Neural Texture Compression <span class="badge">Experimental</span></a></summary><a class=" d1" href="../../neural-texture/bake.html">Baking a Neural Texture</a><a class=" d1" href="../../neural-texture/rendering.html">Showing a Neural Texture</a></details><a class=" d0" href="../../common-problems/index.html">Common Problems</a><details class="grp" data-k="samples/index"><summary><a class=" d0" href="../../samples/index.html">Samples</a></summary><a class=" d1" href="../../samples/logic-operation.html">Logic Operation</a><a class=" d1" href="../../samples/diabetes.html">Diabetes Prediction</a><a class=" d1" href="../../samples/autoencoder.html">Autoencoder</a><a class=" d1" href="../../samples/path-finding.html">Path Finding</a><a class=" d1" href="../../samples/balancing.html">Balancing</a><a class=" d1" href="../../samples/ping-pong.html">Ping Pong</a><a class=" d1" href="../../samples/shape-recognition.html">Shape Recognition</a><a class=" d1" href="../../samples/number-recognition.html">Number Recognition</a><a class=" d1" href="../../samples/image-autoencoder.html">Image Autoencoder</a><a class=" d1" href="../../samples/racing-2d.html">Racing 2D</a><a class=" d1" href="../../samples/attention.html">Attention</a><a class=" d1" href="../../samples/custom-layer.html">Custom Layer</a><a class=" d1" href="../../samples/speech-similarity.html">Speech Similarity</a><a class=" d1" href="../../samples/whisper-speech.html">Whisper Speech</a><a class=" d1" href="../../samples/neural-texture.html">Neural Texture <span class="badge">Experimental</span></a></details><details class="grp" data-k="reference/index"><summary><a class=" d0" href="../../reference/index.html">Reference</a></summary><a class=" d1" href="../../reference/api.html">API Cheat Sheet</a><a class=" d1" href="../../reference/assemblies.html">Assemblies</a><a class=" d1" href="../../reference/faq.html">FAQ</a><a class=" d1" href="../../reference/changelog.html">Changelog</a></details>
+          <script>
+(function () {
+  var K = "neuralnet-docs-folds", saved = {};
+  try { saved = JSON.parse(sessionStorage.getItem(K) || "{}"); } catch (e) {}
+  var ds = document.querySelectorAll(".toc.tree details.grp");
+  ds.forEach(function (d) {
+    var k = d.getAttribute("data-k"), forced = d.querySelector("a.cur, a.anc");
+    if (!forced && k in saved) d.open = saved[k];
+    d.addEventListener("toggle", function () {
+      saved[k] = d.open;
+      try { sessionStorage.setItem(K, JSON.stringify(saved)); } catch (e) {}
+    });
+  });
+})();
+</script>
+        </aside>
+        <article class="doc-body">
+<h1>Sensor Inputs</h1>
+<p class="lead muted">Where a goal is, how the agent moves, what is nearby, a grid of the world and a repeating clock.</p>
+<p>Most of these inputs read the scene for you (Time Cycle is a clock and reads nothing), so <code>OnInput</code> stays one line per input. They need no package and no component in the scene, make no garbage per call, and give numbers that are already 0 to 1 or -1 to 1, so their Normalize is fixed to None.</p>
+<p>Vectors are always in the agent's <b>own frame</b>: 3D vectors are (right, up, forward), 2D vectors are (right, forward). What the network learns then does not depend on where the agent stands or which way it faces. The 2D inputs have a <b>Facing</b> setting: <b>Right</b> (the object's right side is its front) or <b>Up</b> (its top is the front). Body, Nearby and Grid 3D / 2D use physics queries: they appear when Unity's built-in Physics (3D) or Physics 2D module is enabled, which it is by default.</p>
+
+<h2 id="target">Target 3D / 2D</h2>
+<p><code>Sensors &rsaquo; Target 3D</code> / <code>Target 2D</code>: where a goal is, seen from the agent.</p>
+<table>
+  <tr><th>Setting</th><th>Default</th><th>Values</th><th>What it gives</th></tr>
+  <tr><td><b>Max Distance</b></td><td>20</td><td></td><td>Farther than this counts as the farthest (distance 1).</td></tr>
+  <tr><td><b>Direction</b></td><td>On</td><td>3D: 3, 2D: 2</td><td>Which way the target is, as a unit vector in the agent's frame.</td></tr>
+  <tr><td><b>Distance</b></td><td>On</td><td>1</td><td>0 = there, 1 = Max Distance or farther. Used when nothing else is ticked.</td></tr>
+  <tr><td><b>Angle</b></td><td>Off</td><td>3D: 2, 2D: 1</td><td>The direction as an angle from -1 to 1: 0 straight ahead, positive to the right, -1 and 1 behind. 3D adds the pitch (-1 below to 1 above). Easier to steer with than a vector.</td></tr>
+  <tr><td><b>Facing</b></td><td>Right</td><td></td><td>2D only.</td></tr>
+</table>
+<pre><code>input.SetTarget("Goal", transform, goal);            // goal: a Transform
+input.SetTarget("Goal", transform, goalPosition);    // or a world position</code></pre>
+<p>A null target means "no target": no direction, distance 1, angle 0. A goal can disappear mid-<a href="../../getting-started/glossary.html#episode"><u>episode</u></a>. Without Distance ticked, a missing target reads like one straight ahead, so keep Distance on when the target can be missing.</p>
+
+<h2 id="body">Body 3D / 2D</h2>
+<p><code>Physics &rsaquo; Body 3D</code> / <code>Body 2D</code>: how the agent moves and whether it stands on something. Tick what you need; the values come in this order.</p>
+<table>
+  <tr><th>Setting</th><th>Default</th><th>Values</th><th>What it gives</th></tr>
+  <tr><td><b>Velocity</b></td><td>On</td><td>3D: 3, 2D: 2</td><td>The speed along the object's own axes as a fraction of Max Speed. Used when nothing else is ticked.</td></tr>
+  <tr><td><b>Angular Velocity</b></td><td>Off</td><td>3D: 3, 2D: 1</td><td>How fast the object turns, as a fraction of Max Spin. In 2D, the counter-clockwise turn.</td></tr>
+  <tr><td><b>Speed</b></td><td>Off</td><td>1</td><td>How fast the object goes in any direction (0 to 1 of Max Speed).</td></tr>
+  <tr><td><b>Upright</b></td><td>Off</td><td>1</td><td>3D only. 1 when the object's top points up, -1 upside down. For things that balance or flip.</td></tr>
+  <tr><td><b>Grounded</b></td><td>Off</td><td>1</td><td>1 when a short cast down finds ground, else 0.</td></tr>
+  <tr><td><b>Ground Normal</b></td><td>Off</td><td>3D: 3, 2D: 2</td><td>The slope under the object, in its own frame (zeros in the air).</td></tr>
+  <tr><td><b>Max Speed</b></td><td>10</td><td></td><td>The speed that counts as 1 (units per second). Faster is clamped.</td></tr>
+  <tr><td><b>Max Spin</b></td><td>10</td><td></td><td>The turn speed that counts as 1 (radians per second).</td></tr>
+  <tr><td><b>Ground Layers</b></td><td>Everything</td><td></td><td>What counts as ground.</td></tr>
+  <tr><td><b>Ground Distance</b></td><td>0.2</td><td></td><td>How far below the object's position the ground can be and still count. Pivot at the feet: about 0.2. Pivot in the middle of a 2 m tall object: about 1.1.</td></tr>
+  <tr><td><b>Radius</b></td><td>0</td><td></td><td>0 = a thin ray down. Above 0 a sphere or circle sweep, which also finds ground at the edge of a ledge.</td></tr>
+  <tr><td><b>Start Offset</b></td><td>(0, 0, 0)</td><td></td><td>Where the cast down starts, relative to the object.</td></tr>
+  <tr><td><b>Facing</b></td><td>Right</td><td></td><td>2D only.</td></tr>
+</table>
+<pre><code>input.SetBody("Body", rigidbody);                                // a Rigidbody or a Rigidbody2D
+input.SetBody("Body", transform, velocity, angularVelocity);    // movement you track yourself</code></pre>
+<p>The second form is for objects without a rigidbody, such as a <code>CharacterController</code>: velocity in world units per second, spin in radians per second (2D uses its z).</p>
+
+<h2 id="nearby">Nearby 3D / 2D</h2>
+<p><code>Sensors &rsaquo; Nearby 3D</code> / <code>Nearby 2D</code>: the closest things around the agent, in fixed slots, nearest first.</p>
+<table>
+  <tr><th>Setting</th><th>Default</th><th>Values per slot</th><th>What it gives</th></tr>
+  <tr><td><b>Slots</b></td><td>4</td><td></td><td>How many things the network sees (1 to 16). Fewer things leave empty slots, all zeros.</td></tr>
+  <tr><td><b>Radius</b></td><td>15</td><td></td><td>Only things whose position is within this distance are seen.</td></tr>
+  <tr><td><b>Layers</b></td><td>Everything</td><td></td><td>What can be seen. Leave the ground out: a big floor is a thing like any other.</td></tr>
+  <tr><td><b>Present</b></td><td>On</td><td>1</td><td>1 when the slot holds a thing, 0 when it is empty. Keep it on so "empty" is not mistaken for "right here".</td></tr>
+  <tr><td><b>Position</b></td><td>On</td><td>3D: 3, 2D: 2</td><td>Where the thing is, in the agent's frame, as a fraction of Radius. Used when nothing else is ticked.</td></tr>
+  <tr><td><b>Distance</b></td><td>Off</td><td>1</td><td>0 = at the agent, 1 = at the Radius.</td></tr>
+  <tr><td><b>Velocity</b></td><td>Off</td><td>3D: 3, 2D: 2</td><td>How the thing moves, as a fraction of Max Speed (zeros without a rigidbody).</td></tr>
+  <tr><td><b>Max Speed</b></td><td>10</td><td></td><td>The speed that counts as 1, for Velocity.</td></tr>
+  <tr><td><b>Groups</b></td><td>Empty</td><td>1 per group</td><td>Optional, up to 8 sets of layers. Each adds one 0/1 value per slot: what kind of thing it is.</td></tr>
+  <tr><td><b>Facing</b></td><td>Right</td><td></td><td>2D only.</td></tr>
+</table>
+<p>Each slot holds its ticked values in this order: Present, Position, Distance, Velocity, then one value per group. An empty slot is all zeros.</p>
+<pre><code>input.SetNearby("Enemies", transform);</code></pre>
+<p>A thing with several colliders (or a rigidbody with child colliders) counts as one thing. The agent's own colliders and trigger zones are not seen. One query reads at most 48 colliders; when more are in range, the nearest of those found are used. <code>SetNearby(name, position, rotation)</code> also exists, but it cannot skip the agent's own colliders.</p>
+<p>The slots are laid out one after the other, so a <a href="../layers/attention-layers.html#to-tokens"><u>To Tokens</u></a> layer can hand each slot to attention as one token.</p>
+
+<h2 id="grid">Grid 3D / 2D</h2>
+<p><code>Sensors &rsaquo; Grid 3D</code> / <code>Grid 2D</code>: a window of cells around the agent, like a small map. 3D grids lie on the agent's ground plane.</p>
+<table>
+  <tr><th>Setting</th><th>Default</th><th>What it does</th></tr>
+  <tr><td><b>Width</b> / <b>Height</b></td><td>9 / 9</td><td>Cells from left to right and from front to back (1 to 32 each).</td></tr>
+  <tr><td><b>Cell Size</b></td><td>1</td><td>The size of one cell, in world units.</td></tr>
+  <tr><td><b>Follow Rotation</b></td><td>On</td><td>On: the window turns with the agent (the top row is always ahead). Off: it stays aligned with the world (top row = +Z in 3D, +Y in 2D).</td></tr>
+  <tr><td><b>Layers</b></td><td>Everything</td><td>What the cells can see.</td></tr>
+  <tr><td><b>Groups</b></td><td>Empty</td><td>Optional, up to 8. Each adds one 0/1 value per cell. Empty: one 0/1 per cell, "is anything there".</td></tr>
+  <tr><td><b>Refresh Every</b></td><td>1</td><td>Look every N-th call and keep the last picture in between.</td></tr>
+  <tr><td><b>Cell Height</b></td><td>2</td><td>3D only. How tall a cell is. Cells start 0.1 above the object's position, so the ground it stands on is not in them.</td></tr>
+  <tr><td><b>Facing</b></td><td>Right</td><td>2D only.</td></tr>
+</table>
+<p>Values: Width x Height x (Groups, or 1 without groups), rows from the front of the agent to its back, cells left to right. Each cell is one physics query, so a 9 x 9 grid is 81 queries per look: use <b>Refresh Every</b> for big grids.</p>
+<pre><code>input.SetGrid("Map", transform);</code></pre>
+
+<h2 id="grid-cells">Grid (Cells)</h2>
+<p><code>Sensors &rsaquo; Grid (Cells)</code>: a board you keep yourself, such as a chess board or a tile array. No physics. Every cell holds a kind and the network sees it as a one-hot (one value per kind, 1 for the kind in the cell).</p>
+<table>
+  <tr><th>Setting</th><th>Default</th><th>What it does</th></tr>
+  <tr><td><b>Width</b> / <b>Height</b></td><td>8 / 8</td><td>Cells from left to right and rows from top to bottom (1 to 32 each).</td></tr>
+  <tr><td><b>Kinds</b></td><td>3</td><td>How many different kinds a cell can hold (1 to 32). 1 = empty or not empty.</td></tr>
+</table>
+<pre><code>input.SetGrid("Board", cells);                    // int[]: one kind per cell, row by row from the top-left
+input.SetGrid("Board", (x, y) =&gt; board[x, y]);    // or ask for every cell</code></pre>
+<p>Values: Width x Height x Kinds. A kind of -1 (or any kind outside 0 to Kinds - 1) is an empty cell, all zeros. To make no garbage with the second form, pass a cached delegate or a static method.</p>
+
+<h2 id="time-cycle">Time Cycle</h2>
+<p><code>Primitive &rsaquo; Time Cycle</code>: a repeating clock for day and night, a patrol, or a hazard that comes back every N seconds. It gives the sine and the cosine of the time, shifted into 0 to 1, so the end of one cycle and the start of the next are close to each other, which a plain counter is not.</p>
+<table>
+  <tr><th>Setting</th><th>Default</th><th>What it does</th></tr>
+  <tr><td><b>Period</b></td><td>60</td><td>Seconds of one full cycle.</td></tr>
+  <tr><td><b>Phase</b></td><td>0</td><td>Where in the cycle time 0 is (0.25 = a quarter of the way in).</td></tr>
+  <tr><td><b>Unscaled</b></td><td>Off</td><td>Use the real time, ignoring <code>Time.timeScale</code>.</td></tr>
+  <tr><td><b>Progress</b></td><td>Off</td><td>Also give how far into the cycle it is (0 to 1, then back to 0). Adds one value.</td></tr>
+</table>
+<pre><code>input.SetTime("Day");             // the game's time
+input.SetTime("Day", seconds);    // your own clock</code></pre>
+
+<div class="note">Movement over time needs no extra input: the brain's <a href="neural-input.html#stack-count"><u>Stack Count</u></a> feeds the last N observations, and a <a href="../layers/sequence-layers.html"><u>GRU</u></a> layer gives the network a memory.</div>
+          <div class="pager"><a href="input-rays.html"><small>Previous</small>Ray Sensor Input</a><a class="next" href="input-text-audio.html"><small>Next</small>Text and Audio Input</a></div>
+        </article>
+      </div>
+    </div>
+  </section>
+</main>
+<footer>
+  <div class="container">
+    <span>&copy; 2026 Gtion Production</span>
+    <span><a href="https://discord.gg/cDRUHZj9ks">Discord</a> &nbsp;&middot;&nbsp; <a href="#">Privacy Policy</a> &nbsp;&middot;&nbsp; <a href="#">Terms</a></span>
+  </div>
+</footer>
+<script src="../../../../../assets/js/mobile-nav.js"></script>
+</body>
+</html>

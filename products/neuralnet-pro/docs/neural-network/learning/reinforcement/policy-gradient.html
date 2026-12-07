@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Policy Gradient Trainer &ndash; NeuralNet Pro Documentation</title>
+<link rel="icon" type="image/png" href="../../../../../../assets/logo/favicon.png">
+<meta name="description" content="Plays whole episodes and makes the actions of good episodes more likely and the actions of bad ones less likely.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;700&family=Poppins:wght@600;700&display=optional" rel="stylesheet">
+<link rel="stylesheet" href="../../../../../../assets/css/product.css">
+<script src="../../../../../../assets/js/docs-nav.js" defer></script>
+</head>
+<body>
+<header>
+  <div class="container">
+    <a class="logo" href="../../../../../../index.html" aria-label="GTION Game Studio"><img src="../../../../../../assets/logo/gtion-logo.png" alt="GTION Game Studio"></a>
+    <nav>
+      <a href="../../../../../../index.html#home">Home</a>
+      <a href="../../../../../../index.html#about">About</a>
+      <a class="active" href="../../../../../../index.html#products">Products</a>
+      <a href="../../../../../../index.html#news">News</a>
+      <a href="../../../../../../index.html#contact">Contact Us</a>
+    </nav>
+  </div>
+</header>
+<main>
+  <section>
+    <div class="container wide">
+      <div class="crumbs"><a href="../../../../../../index.html#products">Products</a> / <a href="../../../../../../products/neuralnet-pro/index.html">NeuralNet Pro</a> / <a href="../../../index.html">Documentation</a> / <a href="../../index.html">Neural Network</a> / <a href="../index.html">Learning</a> / <a href="index.html">Reinforcement Learning</a> / Policy Gradient Trainer</div>
+      <div class="docs">
+        <aside class="toc tree" aria-label="Documentation">
+          <b>Documentation</b>
+          <a class=" d0" href="../../../index.html">Overview</a><details class="grp" data-k="getting-started/index"><summary><a class=" d0" href="../../../getting-started/index.html">Getting Started</a></summary><a class=" d1" href="../../../getting-started/installation.html">Installation</a><a class=" d1" href="../../../getting-started/quick-start.html">Quick Start</a><a class=" d1" href="../../../getting-started/core-concepts.html">Core Concepts</a><a class=" d1" href="../../../getting-started/glossary.html">Glossary</a></details><details class="grp" data-k="benchmark/index"><summary><a class=" d0" href="../../../benchmark/index.html">Benchmark</a></summary><a class=" d1" href="../../../benchmark/execution-modes.html">Execution Modes</a><a class=" d1" href="../../../benchmark/inference.html">Inference Speed</a><a class=" d1" href="../../../benchmark/training.html">Training Speed</a><a class=" d1" href="../../../benchmark/compare.html">Compare</a></details><details class="grp" data-k="components/index"><summary><a class=" d0" href="../../../components/index.html">Unity Components</a></summary><a class=" d1" href="../../../components/neural-brain.html">NeuralBrain</a><a class=" d1" href="../../../components/brain-as-function.html">Brain as a Function</a><a class=" d1" href="../../../components/neural-brain-component.html">NeuralBrainComponent</a><a class=" d1" href="../../../components/agent.html">Agent</a><a class=" d1" href="../../../components/agent-sl.html">AgentSL</a><a class=" d1" href="../../../components/agent-rl.html">AgentRL</a></details><details class="grp" data-k="neural-network/index" open><summary><a class="anc d0" href="../../index.html">Neural Network</a></summary><details class="grp" data-k="neural-network/learning/index" open><summary><a class="anc d1" href="../index.html">Learning</a></summary><details class="grp" data-k="neural-network/learning/supervised/index"><summary><a class=" d2" href="../supervised/index.html">Supervised Learning</a></summary><a class=" d3" href="../supervised/imitation-trainer.html">Imitation Trainer</a><a class=" d3" href="../supervised/datasets.html">Training from a Dataset</a><a class=" d3" href="../supervised/supervised-trainer.html">Supervised Trainer</a><a class=" d3" href="../supervised/dataset-round-trainer.html">Dataset Round Trainer</a></details><details class="grp" data-k="neural-network/learning/unsupervised/index"><summary><a class=" d2" href="../unsupervised/index.html">Unsupervised Learning</a></summary><a class=" d3" href="../unsupervised/autoencoder-trainer.html">Autoencoder Trainer</a></details><details class="grp" data-k="neural-network/learning/reinforcement/index" open><summary><a class="anc d2" href="index.html">Reinforcement Learning</a></summary><a class="cur d3" href="policy-gradient.html">Policy Gradient Trainer</a><a class=" d3" href="a2c.html">A2C Trainer</a><a class=" d3" href="ppo.html">PPO Trainer</a><a class=" d3" href="replay-buffer.html">Replay Buffer Trainer</a><a class=" d3" href="experience-replay.html">Experience Replay Trainer</a><a class=" d3" href="exploration.html">Exploration and Learning Settings</a><a class=" d3" href="memory.html">Memory in Reinforcement Learning</a></details></details><details class="grp" data-k="neural-network/io/index"><summary><a class=" d1" href="../../io/index.html">Neural I/O</a></summary><a class=" d2" href="../../io/neural-input.html">Neural Input</a><a class=" d2" href="../../io/input-images.html">Image Input</a><a class=" d2" href="../../io/input-rays.html">Ray Sensor Input</a><a class=" d2" href="../../io/input-sensors.html">Sensor Inputs</a><a class=" d2" href="../../io/input-text-audio.html">Text and Audio Input</a><a class=" d2" href="../../io/hidden-layer.html">Hidden Layer</a><a class=" d2" href="../../io/neural-output.html">Neural Output</a></details><details class="grp" data-k="neural-network/layers/index"><summary><a class=" d1" href="../../layers/index.html">Neural Layer</a></summary><a class=" d2" href="../../layers/hidden-layers.html">Hidden Layers</a><a class=" d2" href="../../layers/sequence-layers.html">Sequence and Memory Layers</a><a class=" d2" href="../../layers/attention-layers.html">Attention Layers</a><a class=" d2" href="../../layers/custom-layer.html">Creating a Custom Layer</a><a class=" d2" href="../../layers/activation-functions.html">Activation Functions</a></details></details><details class="grp" data-k="training/index"><summary><a class=" d0" href="../../../training/index.html">Training</a></summary><a class=" d1" href="../../../training/execution.html">Training Execution Mode</a><a class=" d1" href="../../../training/self-training.html">Self-Training</a><a class=" d1" href="../../../training/low-level.html">Low-Level Training</a><a class=" d1" href="../../../training/models.html">Model Files</a><a class=" d1" href="../../../training/training-monitor.html">Training Monitor</a></details><details class="grp" data-k="advanced-inference/index"><summary><a class=" d0" href="../../../advanced-inference/index.html">Advanced Inference</a></summary><a class=" d1" href="../../../advanced-inference/inference-engine.html">Unity Inference Engine</a><a class=" d1" href="../../../advanced-inference/onnx-models.html">ONNX Models</a><a class=" d1" href="../../../advanced-inference/hugging-face.html">Hugging Face</a><a class=" d1" href="../../../advanced-inference/built-in-models.html">Built-in Models</a><a class=" d1" href="../../../advanced-inference/speech.html">Speech</a></details><details class="grp" data-k="neural-texture/index"><summary><a class=" d0" href="../../../neural-texture/index.html">Neural Texture Compression <span class="badge">Experimental</span></a></summary><a class=" d1" href="../../../neural-texture/bake.html">Baking a Neural Texture</a><a class=" d1" href="../../../neural-texture/rendering.html">Showing a Neural Texture</a></details><a class=" d0" href="../../../common-problems/index.html">Common Problems</a><details class="grp" data-k="samples/index"><summary><a class=" d0" href="../../../samples/index.html">Samples</a></summary><a class=" d1" href="../../../samples/logic-operation.html">Logic Operation</a><a class=" d1" href="../../../samples/diabetes.html">Diabetes Prediction</a><a class=" d1" href="../../../samples/autoencoder.html">Autoencoder</a><a class=" d1" href="../../../samples/path-finding.html">Path Finding</a><a class=" d1" href="../../../samples/balancing.html">Balancing</a><a class=" d1" href="../../../samples/ping-pong.html">Ping Pong</a><a class=" d1" href="../../../samples/shape-recognition.html">Shape Recognition</a><a class=" d1" href="../../../samples/number-recognition.html">Number Recognition</a><a class=" d1" href="../../../samples/image-autoencoder.html">Image Autoencoder</a><a class=" d1" href="../../../samples/racing-2d.html">Racing 2D</a><a class=" d1" href="../../../samples/attention.html">Attention</a><a class=" d1" href="../../../samples/custom-layer.html">Custom Layer</a><a class=" d1" href="../../../samples/speech-similarity.html">Speech Similarity</a><a class=" d1" href="../../../samples/whisper-speech.html">Whisper Speech</a><a class=" d1" href="../../../samples/neural-texture.html">Neural Texture <span class="badge">Experimental</span></a></details><details class="grp" data-k="reference/index"><summary><a class=" d0" href="../../../reference/index.html">Reference</a></summary><a class=" d1" href="../../../reference/api.html">API Cheat Sheet</a><a class=" d1" href="../../../reference/assemblies.html">Assemblies</a><a class=" d1" href="../../../reference/faq.html">FAQ</a><a class=" d1" href="../../../reference/changelog.html">Changelog</a></details>
+          <script>
+(function () {
+  var K = "neuralnet-docs-folds", saved = {};
+  try { saved = JSON.parse(sessionStorage.getItem(K) || "{}"); } catch (e) {}
+  var ds = document.querySelectorAll(".toc.tree details.grp");
+  ds.forEach(function (d) {
+    var k = d.getAttribute("data-k"), forced = d.querySelector("a.cur, a.anc");
+    if (!forced && k in saved) d.open = saved[k];
+    d.addEventListener("toggle", function () {
+      saved[k] = d.open;
+      try { sessionStorage.setItem(K, JSON.stringify(saved)); } catch (e) {}
+    });
+  });
+})();
+</script>
+        </aside>
+        <article class="doc-body">
+<h1>Policy Gradient Trainer</h1>
+<p class="lead muted">Plays whole episodes and makes the actions of good episodes more likely and the actions of bad ones less likely.</p>
+<p>In the <b>Trainer</b> dropdown this trainer is called <b>Policy Gradient (REINFORCE)</b>. It is the default choice for reinforcement learning: simple, steady, and it works with both discrete choices (left, right, jump) and continuous values (a steering angle). New to the terms? Read <a href="index.html"><u>Reinforcement Learning</u></a> first.</p>
+
+<h2 id="what-it-does">What it does</h2>
+<p>With this trainer the network <i>is</i> the <a href="../../../getting-started/glossary.html#policy"><u>policy</u></a>: for every state it answers how likely each action should be. The agent does not always take the most likely action. It draws one at random with those chances, so it keeps trying other actions too. For continuous outputs it adds a little random noise to the answer (<b>Action Noise Range</b>).</p>
+<p>The agents play whole <a href="../../../getting-started/glossary.html#episode"><u>episodes</u></a>. When enough have finished, a round starts:</p>
+<ol>
+  <li>For every step, the trainer works out its <i>return</i>: the reward of that step plus the rewards after it in the same episode, reduced by the <a href="exploration.html#discount-factor"><u>Discount Factor</u></a>.</li>
+  <li>It compares each return with a <b>Baseline</b> to decide whether the step was good (above it) or bad (below it). This difference is called the <a href="../../../getting-started/glossary.html#advantage"><u>advantage</u></a>. A bad step is one with a negative advantage: it did worse than the baseline, which is not always a negative reward. With the default Mean Return baseline about half the steps are below average; when every outcome is bad, the least bad ones are still encouraged.</li>
+  <li>It trains the network so that the actions of good steps become more likely and the actions of bad steps less likely, each in proportion to its advantage (bad steps count less: see <a href="exploration.html#ignorance-rate"><u>Ignorance rate</u></a>).</li>
+  <li>The episodes are thrown away. The agents go on with the improved policy.</li>
+</ol>
+
+<h2 id="analogy">Analogy</h2>
+<p>Imagine throwing darts blindfolded, and after every game you only hear the points. Each throw is credited with the points scored from that throw to the end of the game. Throws that beat your usual score, you try to repeat; for the others you change a little (see <a href="exploration.html#ignorance-rate"><u>Ignorance rate</u></a>). Nobody tells you which throw was really good, so it takes many games before the good habits stand out from the lucky ones.</p>
+
+<h2 id="when">When to use it</h2>
+<ul>
+  <li><b>Use it</b> for tasks with continuous or many different states (balancing, steering, moving toward a target) when you can run plenty of cheap agents at once. It explores by itself, and every episode teaches once.</li>
+  <li><b>Do not use it</b> when episodes are slow or expensive to play: each one is used only once, so try <a href="replay-buffer.html"><u>Replay Buffer</u></a>. When the reward only comes at the very end of a long episode, the returns are noisy: set <b>Baseline</b> to <b>Value Network</b>, or use <a href="a2c.html"><u>A2C</u></a> or <a href="ppo.html"><u>PPO</u></a>.</li>
+  <li>For discrete choices, a <b>Softmax</b> output activation works best, because its answers are already chances that add up to 1.</li>
+</ul>
+
+<h2 id="settings">Settings</h2>
+<p>The settings are in the trainer section of the brain inspector, in foldable groups.</p>
+<img src="img/policy-gradient-settings.png" alt="POLICY GRADIENT (REINFORCE) trainer section of the Balancing brain with the Rounds, Rewards, Judging Actions, Exploration and Evaluation groups expanded" style="cursor:zoom-in;display:block;width:100%;max-width:520px;height:auto;border-radius:4px;margin:10px 0 0">
+<table>
+  <tr><th>Setting</th><th>Default</th><th>What it does</th><th>Raise / lower</th></tr>
+  <tr><td colspan="4"><b>Rounds</b></td></tr>
+  <tr><td><b>Auto Round</b></td><td>On</td><td>Rounds start by themselves. Off: only when your code calls <code>TrainRound()</code>.</td><td>Turn off to decide in code when a round trains (for example only between heats).</td></tr>
+  <tr><td><b>Round Interval (episodes)</b></td><td>25</td><td>Finished episodes that start a round.</td><td>Higher: steadier rounds, fewer of them. Lower: more frequent, noisier rounds. Use 4 or more; 1 is very noisy.</td></tr>
+  <tr><td><b>Min Round Steps</b></td><td>5000</td><td>A round also waits until the finished episodes hold at least this many steps. 0 = only the episode count decides.</td><td>Keeps rounds the same size when an agent keeps failing early. Without it, many tiny rounds from short failed episodes can wreck a good policy.</td></tr>
+  <tr><td><b>Max Round Steps</b></td><td>30000</td><td>The most steps one round trains on. When episodes pile up faster than rounds train, the round keeps the newest ones and drops the older ones. 0 = no limit.</td><td>Keep it above Min Round Steps.</td></tr>
+  <tr><td><b>Piece Steps</b></td><td>0</td><td>A running episode hands its steps to the trainer every this many steps and keeps going. 0 = only whole episodes.</td><td>Use it when good runs are very long: otherwise they arrive late, after short failed runs have filled the rounds. The piece is cut with the state it reached and the agent drives on. Only the Value Network baseline estimates the rest of the run for the piece; with Mean Return or None the rest is not counted, so prefer Value Network. Not used by a policy with a <a href="memory.html"><u>memory</u></a>.</td></tr>
+  <tr><td colspan="4"><b>Rewards</b></td></tr>
+  <tr><td><b>Discount Factor</b></td><td>0.9</td><td>How much later rewards count for the steps before them.</td><td>See <a href="exploration.html#discount-factor"><u>Discount factor</u></a>. Higher: the agent plans further ahead.</td></tr>
+  <tr><td><b>Max Episode Length</b></td><td>10000</td><td>Episodes longer than this many <a href="../../../components/agent.html"><u>agent steps</u></a> are ended by force. 0 = no limit. The inspector shows how long that is in game time.</td><td>Lower: shorter, more frequent episodes.</td></tr>
+  <tr><td colspan="4"><b>Judging Actions</b></td></tr>
+  <tr><td><b>Baseline</b></td><td>Mean Return</td><td>What a step's return is compared with. <b>Mean Return</b>: the average of the round; above it is rewarded, below it is punished. <b>None</b>: a positive return is rewarded and a negative one punished, whatever the other steps got. <b>Value Network</b>: a second small network learns how good each state is, and a step is rewarded when its return beat that guess.</td><td><b>Value Network</b> needs the fewest episodes when situations differ a lot (positions, speeds).</td></tr>
+  <tr><td><b>Value Network Size</b></td><td>16</td><td>Value Network only: nodes of the hidden layer of that second network.</td><td>Raise it for tasks with many different situations.</td></tr>
+  <tr><td colspan="4"><b>Exploration</b></td></tr>
+  <tr><td><b>Action Noise Range</b></td><td>0.02 to 0.1</td><td>Continuous outputs only: random noise added to the answers while playing, so new values get tried. It starts at the max and falls to the min over <b>Noise Decay Episodes</b>. Discrete choices need none.</td><td>Too much noise keeps a task that needs a steady hand (a still ball) from ever being finished; too little stops learning. A max above 0.5 means the agents hardly follow the policy.</td></tr>
+  <tr><td><b>Noise Decay Episodes</b></td><td>5000</td><td>Finished episodes it takes the noise to fall from the max to the min. 0 = no decay, the noise stays at the max.</td><td>Counted in episodes, so a policy that fails fast uses up the decay quickly.</td></tr>
+  <tr><td><b>Entropy Bonus</b></td><td>0.1</td><td>Discrete outputs only. <a href="../../../getting-started/glossary.html#entropy"><u>Entropy</u></a> measures how spread out the chances over the options are: high means the policy is still unsure and tries everything, near 0 means it always picks the same option. This setting is how strongly the policy is pulled toward an even spread over its options, so it never becomes completely sure. A policy that is sure of a wrong action stops trying the right one.</td><td>0 = off. 0.05 to 0.2 is a good range. Higher: more trying, slower to settle.</td></tr>
+  <tr><td colspan="4"><b>Evaluation</b></td></tr>
+  <tr><td><b>Evaluation Mode</b></td><td>Off</td><td>The agents play exactly what the network answers (no noise, the most likely option) and nothing is learned. Can be switched while playing.</td><td>Turn on to see how good the trained network really is; the noise that exploration needs often keeps a task from being finished.</td></tr>
+</table>
+<p>How much bad steps count is set by the <a href="exploration.html#ignorance-rate"><u>Ignorance Rate</u></a>, in the brain's Low-Level Learning section.</p>
+
+<h2 id="tips">Tips</h2>
+<ul>
+  <li><b>Epochs 1 to 4.</b> Every round trains for the brain's <a href="../../../getting-started/glossary.html#epoch"><u>Epochs</u></a> (one epoch is one pass over the round's steps). Too many passes over one small batch make the policy almost certain after a single round, and it stops exploring. The inspector warns above 8.</li>
+  <li><b>A low <a href="../../../getting-started/glossary.html#learning-rate"><u>Learning Rate</u></a></b> (how big each weight change is): 0.0003 to 0.01, lower for continuous control and big networks. The inspector warns above 0.02. See <a href="exploration.html#trainer-config"><u>Learning settings</u></a>.</li>
+  <li><b>Many agents.</b> This trainer uses every episode once, so it learns faster the more agents share the brain. See <a href="exploration.html#many-agents"><u>More agents, faster exploration</u></a>.</li>
+  <li><b>Try the Value Network baseline</b> when the agent starts from many different positions (the Balancing sample uses it). Ping Pong, where every point starts the same way, uses Mean Return.</li>
+  <li>Watch <b>Cumulative Reward</b>, <b>Episode Length</b> and <b>Entropy</b> in the <a href="../../../training/training-monitor.html"><u>Training Monitor</u></a>. Entropy falling to near 0 early means the policy stopped trying things.</li>
+</ul>
+
+<h2 id="samples">Samples that use it</h2>
+<ul>
+  <li><a href="../../../samples/ping-pong.html"><u>Ping Pong</u></a>: 32 paddles share one brain and learn to return the ball (discrete choices: stay, up, down). Round Interval 4, Mean Return baseline.</li>
+  <li><a href="../../../samples/balancing.html"><u>Balancing</u></a>: the scene has a brain set to Policy Gradient (Value Network baseline) next to one set to PPO, so you can compare them.</li>
+</ul>
+
+<h2 id="related">Related pages</h2>
+<ul>
+  <li><a href="a2c.html"><u>A2C Trainer</u></a>: the same idea with a critic, for fewer episodes.</li>
+  <li><a href="exploration.html"><u>Exploration and Learning Settings</u></a>: noise, ignorance rate, discount factor.</li>
+  <li><a href="../../../components/agent-rl.html"><u>AgentRL</u></a>: writing the agent.</li>
+</ul>
+          <div class="pager"><a href="index.html"><small>Previous</small>Reinforcement Learning</a><a class="next" href="a2c.html"><small>Next</small>A2C Trainer</a></div>
+        </article>
+      </div>
+    </div>
+  </section>
+</main>
+<footer>
+  <div class="container">
+    <span>&copy; 2026 Gtion Production</span>
+    <span><a href="https://discord.gg/cDRUHZj9ks">Discord</a> &nbsp;&middot;&nbsp; <a href="#">Privacy Policy</a> &nbsp;&middot;&nbsp; <a href="#">Terms</a></span>
+  </div>
+</footer>
+<script src="../../../../../../assets/js/mobile-nav.js"></script>
+</body>
+</html>

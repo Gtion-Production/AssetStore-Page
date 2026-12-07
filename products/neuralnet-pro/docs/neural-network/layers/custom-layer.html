@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Creating a Custom Layer &ndash; NeuralNet Pro Documentation</title>
+<link rel="icon" type="image/png" href="../../../../../assets/logo/favicon.png">
+<meta name="description" content="Write a layer of your own: it appears in the layer picker, trains, runs on the GPU if you want, and saves with the model.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;700&family=Poppins:wght@600;700&display=optional" rel="stylesheet">
+<link rel="stylesheet" href="../../../../../assets/css/product.css">
+<script src="../../../../../assets/js/docs-nav.js" defer></script>
+</head>
+<body>
+<header>
+  <div class="container">
+    <a class="logo" href="../../../../../index.html" aria-label="GTION Game Studio"><img src="../../../../../assets/logo/gtion-logo.png" alt="GTION Game Studio"></a>
+    <nav>
+      <a href="../../../../../index.html#home">Home</a>
+      <a href="../../../../../index.html#about">About</a>
+      <a class="active" href="../../../../../index.html#products">Products</a>
+      <a href="../../../../../index.html#news">News</a>
+      <a href="../../../../../index.html#contact">Contact Us</a>
+    </nav>
+  </div>
+</header>
+<main>
+  <section>
+    <div class="container wide">
+      <div class="crumbs"><a href="../../../../../index.html#products">Products</a> / <a href="../../../../../products/neuralnet-pro/index.html">NeuralNet Pro</a> / <a href="../../index.html">Documentation</a> / <a href="../index.html">Neural Network</a> / <a href="index.html">Neural Layer</a> / Creating a Custom Layer</div>
+      <div class="docs">
+        <aside class="toc tree" aria-label="Documentation">
+          <b>Documentation</b>
+          <a class=" d0" href="../../index.html">Overview</a><details class="grp" data-k="getting-started/index"><summary><a class=" d0" href="../../getting-started/index.html">Getting Started</a></summary><a class=" d1" href="../../getting-started/installation.html">Installation</a><a class=" d1" href="../../getting-started/quick-start.html">Quick Start</a><a class=" d1" href="../../getting-started/core-concepts.html">Core Concepts</a><a class=" d1" href="../../getting-started/glossary.html">Glossary</a></details><details class="grp" data-k="benchmark/index"><summary><a class=" d0" href="../../benchmark/index.html">Benchmark</a></summary><a class=" d1" href="../../benchmark/execution-modes.html">Execution Modes</a><a class=" d1" href="../../benchmark/inference.html">Inference Speed</a><a class=" d1" href="../../benchmark/training.html">Training Speed</a><a class=" d1" href="../../benchmark/compare.html">Compare</a></details><details class="grp" data-k="components/index"><summary><a class=" d0" href="../../components/index.html">Unity Components</a></summary><a class=" d1" href="../../components/neural-brain.html">NeuralBrain</a><a class=" d1" href="../../components/brain-as-function.html">Brain as a Function</a><a class=" d1" href="../../components/neural-brain-component.html">NeuralBrainComponent</a><a class=" d1" href="../../components/agent.html">Agent</a><a class=" d1" href="../../components/agent-sl.html">AgentSL</a><a class=" d1" href="../../components/agent-rl.html">AgentRL</a></details><details class="grp" data-k="neural-network/index" open><summary><a class="anc d0" href="../index.html">Neural Network</a></summary><details class="grp" data-k="neural-network/learning/index"><summary><a class=" d1" href="../learning/index.html">Learning</a></summary><details class="grp" data-k="neural-network/learning/supervised/index"><summary><a class=" d2" href="../learning/supervised/index.html">Supervised Learning</a></summary><a class=" d3" href="../learning/supervised/imitation-trainer.html">Imitation Trainer</a><a class=" d3" href="../learning/supervised/datasets.html">Training from a Dataset</a><a class=" d3" href="../learning/supervised/supervised-trainer.html">Supervised Trainer</a><a class=" d3" href="../learning/supervised/dataset-round-trainer.html">Dataset Round Trainer</a></details><details class="grp" data-k="neural-network/learning/unsupervised/index"><summary><a class=" d2" href="../learning/unsupervised/index.html">Unsupervised Learning</a></summary><a class=" d3" href="../learning/unsupervised/autoencoder-trainer.html">Autoencoder Trainer</a></details><details class="grp" data-k="neural-network/learning/reinforcement/index"><summary><a class=" d2" href="../learning/reinforcement/index.html">Reinforcement Learning</a></summary><a class=" d3" href="../learning/reinforcement/policy-gradient.html">Policy Gradient Trainer</a><a class=" d3" href="../learning/reinforcement/a2c.html">A2C Trainer</a><a class=" d3" href="../learning/reinforcement/ppo.html">PPO Trainer</a><a class=" d3" href="../learning/reinforcement/replay-buffer.html">Replay Buffer Trainer</a><a class=" d3" href="../learning/reinforcement/experience-replay.html">Experience Replay Trainer</a><a class=" d3" href="../learning/reinforcement/exploration.html">Exploration and Learning Settings</a><a class=" d3" href="../learning/reinforcement/memory.html">Memory in Reinforcement Learning</a></details></details><details class="grp" data-k="neural-network/io/index"><summary><a class=" d1" href="../io/index.html">Neural I/O</a></summary><a class=" d2" href="../io/neural-input.html">Neural Input</a><a class=" d2" href="../io/input-images.html">Image Input</a><a class=" d2" href="../io/input-rays.html">Ray Sensor Input</a><a class=" d2" href="../io/input-sensors.html">Sensor Inputs</a><a class=" d2" href="../io/input-text-audio.html">Text and Audio Input</a><a class=" d2" href="../io/hidden-layer.html">Hidden Layer</a><a class=" d2" href="../io/neural-output.html">Neural Output</a></details><details class="grp" data-k="neural-network/layers/index" open><summary><a class="anc d1" href="index.html">Neural Layer</a></summary><a class=" d2" href="hidden-layers.html">Hidden Layers</a><a class=" d2" href="sequence-layers.html">Sequence and Memory Layers</a><a class=" d2" href="attention-layers.html">Attention Layers</a><a class="cur d2" href="custom-layer.html">Creating a Custom Layer</a><a class=" d2" href="activation-functions.html">Activation Functions</a></details></details><details class="grp" data-k="training/index"><summary><a class=" d0" href="../../training/index.html">Training</a></summary><a class=" d1" href="../../training/execution.html">Training Execution Mode</a><a class=" d1" href="../../training/self-training.html">Self-Training</a><a class=" d1" href="../../training/low-level.html">Low-Level Training</a><a class=" d1" href="../../training/models.html">Model Files</a><a class=" d1" href="../../training/training-monitor.html">Training Monitor</a></details><details class="grp" data-k="advanced-inference/index"><summary><a class=" d0" href="../../advanced-inference/index.html">Advanced Inference</a></summary><a class=" d1" href="../../advanced-inference/inference-engine.html">Unity Inference Engine</a><a class=" d1" href="../../advanced-inference/onnx-models.html">ONNX Models</a><a class=" d1" href="../../advanced-inference/hugging-face.html">Hugging Face</a><a class=" d1" href="../../advanced-inference/built-in-models.html">Built-in Models</a><a class=" d1" href="../../advanced-inference/speech.html">Speech</a></details><details class="grp" data-k="neural-texture/index"><summary><a class=" d0" href="../../neural-texture/index.html">Neural Texture Compression <span class="badge">Experimental</span></a></summary><a class=" d1" href="../../neural-texture/bake.html">Baking a Neural Texture</a><a class=" d1" href="../../neural-texture/rendering.html">Showing a Neural Texture</a></details><a class=" d0" href="../../common-problems/index.html">Common Problems</a><details class="grp" data-k="samples/index"><summary><a class=" d0" href="../../samples/index.html">Samples</a></summary><a class=" d1" href="../../samples/logic-operation.html">Logic Operation</a><a class=" d1" href="../../samples/diabetes.html">Diabetes Prediction</a><a class=" d1" href="../../samples/autoencoder.html">Autoencoder</a><a class=" d1" href="../../samples/path-finding.html">Path Finding</a><a class=" d1" href="../../samples/balancing.html">Balancing</a><a class=" d1" href="../../samples/ping-pong.html">Ping Pong</a><a class=" d1" href="../../samples/shape-recognition.html">Shape Recognition</a><a class=" d1" href="../../samples/number-recognition.html">Number Recognition</a><a class=" d1" href="../../samples/image-autoencoder.html">Image Autoencoder</a><a class=" d1" href="../../samples/racing-2d.html">Racing 2D</a><a class=" d1" href="../../samples/attention.html">Attention</a><a class=" d1" href="../../samples/custom-layer.html">Custom Layer</a><a class=" d1" href="../../samples/speech-similarity.html">Speech Similarity</a><a class=" d1" href="../../samples/whisper-speech.html">Whisper Speech</a><a class=" d1" href="../../samples/neural-texture.html">Neural Texture <span class="badge">Experimental</span></a></details><details class="grp" data-k="reference/index"><summary><a class=" d0" href="../../reference/index.html">Reference</a></summary><a class=" d1" href="../../reference/api.html">API Cheat Sheet</a><a class=" d1" href="../../reference/assemblies.html">Assemblies</a><a class=" d1" href="../../reference/faq.html">FAQ</a><a class=" d1" href="../../reference/changelog.html">Changelog</a></details>
+          <script>
+(function () {
+  var K = "neuralnet-docs-folds", saved = {};
+  try { saved = JSON.parse(sessionStorage.getItem(K) || "{}"); } catch (e) {}
+  var ds = document.querySelectorAll(".toc.tree details.grp");
+  ds.forEach(function (d) {
+    var k = d.getAttribute("data-k"), forced = d.querySelector("a.cur, a.anc");
+    if (!forced && k in saved) d.open = saved[k];
+    d.addEventListener("toggle", function () {
+      saved[k] = d.open;
+      try { sessionStorage.setItem(K, JSON.stringify(saved)); } catch (e) {}
+    });
+  });
+})();
+</script>
+        </aside>
+        <article class="doc-body">
+<h1>Creating a Custom Layer</h1>
+<p class="lead muted">Write a layer of your own: it appears in the layer picker, trains, runs on the GPU if you want, and saves with the model.</p>
+<p>A layer is one C# class. Mark it with <code>[GraphLayerType]</code>, give it a public constructor <code>(int[] inShape, LayerArgs args)</code> and write its <code>Forward</code> and <code>Backward</code>. Nothing else needs registering: NeuralNet Pro finds the class, lists it in the <b>+ Add Layer</b> picker of a Layer Stack, builds it, trains it and saves it in the <code>.gnn3</code> model like a built-in layer.</p>
+<p>This page uses the <b>Gain</b> layer of the <a href="../../samples/custom-layer.html"><u>Custom Layer</u></a> sample (<code>Sample/CustomLayer/GainLayer.cs</code>) as the worked example. It learns one gain and one bias for every value: <code>y = x * gain + bias</code>.</p>
+
+<h2 id="step-1">1. Create the script</h2>
+<p>Start from the template: copy <code>NeuralNetPro/Editor/CustomLayer/CustomLayerTemplate.cs.txt</code> into your project as a <code>.cs</code> file (for example <code>MyLayer.cs</code>) and replace every <code>#SCRIPTNAME#</code> with the class name. The template is a working layer (a learned scale per value) with comments on every part. Or copy <code>GainLayer.cs</code>: give the copy a new class name, Id and <code>Label</code> (two layers with the same Id cannot both register), and if you keep its GPU part, copy <code>Resources/GainLayerGpu.compute</code> too and load your copy.</p>
+<p><b>Where it can live.</b> In <code>Assembly-CSharp</code> (any folder without an asmdef) it works as it is. In an assembly of your own, reference <code>Gtion.NeuralNetPro.Core</code>, plus <code>Gtion.NeuralNetPro.Runtime</code> for GPU training and <code>Gtion.NeuralNetPro.Engine</code> for Inference Engine (both below).</p>
+
+<h2 id="step-2">2. Register it with [GraphLayerType]</h2>
+<pre><code>[GraphLayerType("Gain", Label = "Gain (sample)", Category = LayerCategory.Processing, Fields = "value:Start gain=1")]
+public sealed class GainLayer : GraphLayer, IGpuLayer</code></pre>
+<table>
+  <tr><th>Part</th><th>What it is</th></tr>
+  <tr><td>Id (first argument)</td><td>The name saved in assets and models. Keep it when you rename the class, or saved models say the layer's script is missing. Without it, the class name without a trailing "Layer".</td></tr>
+  <tr><td><code>Label</code></td><td>The name in the picker. Without it, the Id.</td></tr>
+  <tr><td><code>Category</code></td><td><code>LayerCategory.Processing</code> (learns or transforms the data) or <code>LayerCategory.Utility</code> (shapes or routes it). The picker path is <code>Processing &rsaquo; Gain (sample)</code>.</td></tr>
+  <tr><td><code>Fields</code></td><td>Which values of the layer row the Inspector shows and what they are called, as <code>field:Label=default</code>, separated by commas. The first is the main value, shown next to the layer name. Fields: <code>size</code>, <code>kernel</code>, <code>stride</code>, <code>padding</code>, <code>value</code>, <code>from</code>, <code>activation</code>. <code>size:Units=*</code> starts with the size of the layer above.</td></tr>
+  <tr><td><code>Hidden</code></td><td><code>true</code> keeps the layer out of the picker (it still builds and loads), for layers only a script creates.</td></tr>
+</table>
+<p>The values arrive in the constructor as <code>LayerArgs</code> (<code>args.size</code>, <code>args.kernel</code>, <code>args.stride</code>, <code>args.padding</code>, <code>args.from</code>, <code>args.value</code>, <code>args.activation</code>). A layer that reads several tensors (like Residual) cannot be a picker layer. In a build with code stripping, add <code>[UnityEngine.Scripting.Preserve]</code> to the class.</p>
+
+<h2 id="step-3">3. Write the layer</h2>
+<pre><code>public readonly float StartGain;
+public readonly float[] Gain, Bias, dGain, dBias;
+private float[][] ps, gs;
+
+public override string Kind =&gt; "Gain";
+public override string Signature =&gt; Kind + ":" + StartGain;
+public override float[][] Params =&gt; ps ?? (ps = new[] { Gain, Bias });
+public override float[][] Grads =&gt; gs ?? (gs = new[] { dGain, dBias });
+
+public GainLayer(int[] inShape, LayerArgs args) : base(args) // base(args): the row values are saved with the model
+{
+    InShape = (int[])inShape.Clone(); OutShape = (int[])inShape.Clone();
+    int n = InSize;
+    StartGain = args.value;
+    Gain = new float[n]; Bias = new float[n]; dGain = new float[n]; dBias = new float[n];
+    Init(null);
+}
+
+public override void Init(System.Random rng)
+{
+    Array.Fill(Gain, StartGain);
+    Array.Clear(Bias, 0, Bias.Length);
+}
+
+public override void Forward(float[] x, float[] y, bool training)
+{
+    for (int i = 0; i &lt; Gain.Length; i++) y[i] = x[i] * Gain[i] + Bias[i];
+}
+
+public override void Backward(float[] x, float[] y, float[] dy, float[] dx)
+{
+    for (int i = 0; i &lt; Gain.Length; i++)
+    {
+        dGain[i] += dy[i] * x[i];
+        dBias[i] += dy[i];
+        if (dx != null) dx[i] = dy[i] * Gain[i];
+    }
+}
+
+public override GraphLayer Clone() { var c = new GainLayer(InShape, new LayerArgs { value = StartGain }); c.CopyParamsFrom(this); return c; }</code></pre>
+<table>
+  <tr><th>Member</th><th>Rule</th></tr>
+  <tr><td>Constructor</td><td>Call <code>base(args)</code> so a saved model remembers the row values. Set <code>InShape</code> and <code>OutShape</code>. Throw an <code>ArgumentException</code> when the input does not fit: the Inspector shows its message under the stack.</td></tr>
+  <tr><td><code>Kind</code></td><td>A short name of the layer type, used in its <code>Signature</code> and in messages. Required.</td></tr>
+  <tr><td><code>Params</code> / <code>Grads</code></td><td>The learned numbers and their <a href="../../getting-started/glossary.html#gradient"><u>gradients</u></a>, same order and sizes. Only <code>Params</code> are saved. A layer that learns nothing can leave them out.</td></tr>
+  <tr><td><code>Signature</code></td><td>The settings that are not parameters. A saved model refuses to load into a layer whose signature changed.</td></tr>
+  <tr><td><code>Init</code></td><td>Sets the starting parameters.</td></tr>
+  <tr><td><code>Forward</code></td><td>Reads <code>x</code>, writes <code>y</code>. Outside training it must give the same output for the same input. <code>training</code> is true while training (Dropout uses it).</td></tr>
+  <tr><td><code>Backward</code></td><td><b>Adds</b> the gradient of every parameter to <code>Grads</code> and <b>writes</b> the gradient of the input to <code>dx</code> (which can be null). This is <a href="../../getting-started/glossary.html#backpropagation"><u>backpropagation</u></a>: how a change of each number would change the error.</td></tr>
+  <tr><td><code>Clone</code></td><td>A new layer with copied parameters and its own gradient arrays. Training on several threads uses one clone per thread, so keep <code>Forward</code> and <code>Backward</code> free of static or shared buffers.</td></tr>
+</table>
+<p>Optional overrides: <code>ReadsCategoryIds</code> (true: the brain never normalizes the values that feed this layer, like Embedding), <code>SupportsParallelTraining</code> (false when the training pass changes state shared by all samples) and <code>RecurrentProblem</code> (a reason the layer cannot be in a stack with a memory). For speed on big layers, call the Burst kernels in <code>GraphKernels.Current</code> (dense, convolution, activations) or write your own Burst job.</p>
+
+<h2 id="step-4">4. Use it in a brain</h2>
+<p>After the scripts compile, set the brain's <b>Layer Type</b> to <b>Layer Stack</b>, press <b>+ Add Layer</b> and pick <code>Processing &rsaquo; Gain (sample)</code>. The row shows <b>Start gain</b> next to the name.</p>
+<img src="img/custom-layer-in-stack.png" alt="Neural Hidden Layers with Layer Type Layer Stack: rows MLP: Dense 32, Gain (sample) with Start gain 1, MLP: Dense 32" style="cursor:zoom-in;display:block;width:100%;max-width:560px;height:auto;border-radius:4px;margin:10px 0 0">
+<p>A class with <code>[GraphLayerType]</code> that cannot be registered (abstract, no matching constructor, an id used twice, an unknown field) is not listed. The reason is logged in the Console with a <code>[Gtion]</code> prefix and shown in the picker under <b>Problem</b>.</p>
+
+<h2 id="step-5">5. Check the gradients</h2>
+<p>A wrong <code>Backward</code> trains badly without any error. <code>GraphLayerCheck.Run</code> compares it with numerical differentiation (nudging each number and measuring the change) and checks the other rules: a deterministic <code>Forward</code>, gradients added and not overwritten, a real <code>Clone</code>, and a save that loads back with the same output. It returns <code>null</code> when all is well, else a sentence that says what is wrong.</p>
+<pre><code>var layer = new GainLayer(new[] { 8 }, new LayerArgs { value = 1f });
+string problem = GraphLayerCheck.Run(layer);    // null = all is well
+Debug.Log(problem ?? "Gain layer is fine");</code></pre>
+<p>It re-initializes the layer, so pass a <code>Clone()</code> to keep trained weights. Give it a valid <code>input</code> array when random values from -1 to 1 do not suit your layer (ids for an embedding-like layer).</p>
+
+<h2 id="gpu">6. Train it on the GPU (IGpuLayer)</h2>
+<p>Without more work a stack with your layer trains on CPU worker threads. To train it on the GPU (when the <a href="../../training/execution.html"><u>Training Execution Mode</u></a> trains on the GPU), implement <code>IGpuLayer</code> with two methods that dispatch your own compute shader on the trainer's buffers. The layer stays the owner of its parameters and save format.</p>
+<pre><code>private static ComputeShader gpu;
+private static int kFwd, kBwdX, kBwdW;
+
+[RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+private static void ResetStatics() { gpu = null; }
+
+private static void Bind(GpuLayerContext c, int n)
+{
+    if (gpu == null) { gpu = Resources.Load&lt;ComputeShader&gt;("GainLayerGpu"); kFwd = gpu.FindKernel("Fwd"); kBwdX = gpu.FindKernel("BwdX"); kBwdW = gpu.FindKernel("BwdW"); }
+    foreach (int k in new[] { kFwd, kBwdX, kBwdW })
+    {
+        gpu.SetBuffer(k, "acts", c.Acts); gpu.SetBuffer(k, "deltas", c.Deltas); gpu.SetBuffer(k, "paramsBuf", c.Params); gpu.SetBuffer(k, "gradsBuf", c.Grads);
+    }
+    gpu.SetInt("n", n); gpu.SetInt("count", c.BatchCount); gpu.SetInt("nodeStride", c.NodeStride);
+    gpu.SetInt("inOff", c.InOffset); gpu.SetInt("outOff", c.OutOffset);
+    gpu.SetInt("gainOff", c.ParamOffsets[0]); gpu.SetInt("biasOff", c.ParamOffsets[1]);
+}
+
+public void GpuForward(GpuLayerContext c)
+{
+    Bind(c, Gain.Length);
+    GpuLayerContext.Dispatch(gpu, kFwd, c.BatchCount * Gain.Length);
+}
+
+public void GpuBackward(GpuLayerContext c)
+{
+    Bind(c, Gain.Length);
+    if (c.NeedInputGradient) GpuLayerContext.Dispatch(gpu, kBwdX, c.BatchCount * Gain.Length);
+    GpuLayerContext.Dispatch(gpu, kBwdW, Gain.Length);
+}</code></pre>
+<p><code>GpuLayerContext</code> holds what one call works on:</p>
+<table>
+  <tr><th>Member</th><th>What it is</th></tr>
+  <tr><td><code>Acts</code> / <code>Deltas</code></td><td>The values and the gradients of every row of every sample. A sample's row starts at <code>sample * NodeStride + offset</code>.</td></tr>
+  <tr><td><code>Params</code> / <code>Grads</code></td><td>The parameters of all layers, flat, and their gradients. <code>ParamOffsets[i]</code> is where your <code>Params[i]</code> starts.</td></tr>
+  <tr><td><code>InOffset</code>, <code>InSize</code>, <code>OutOffset</code>, <code>OutSize</code></td><td>Where your input and output rows are inside a sample.</td></tr>
+  <tr><td><code>BatchCount</code>, <code>NodeStride</code></td><td>Samples in this batch, and the floats between two samples.</td></tr>
+  <tr><td><code>NeedInputGradient</code></td><td>False when your layer is the first one: skip the gradient of the input.</td></tr>
+  <tr><td><code>Training</code></td><td>True in a training batch.</td></tr>
+  <tr><td><code>Dispatch(shader, kernel, threads)</code></td><td>Dispatches a <code>[numthreads(64,1,1)]</code> kernel over that many threads.</td></tr>
+</table>
+<p>The same rules as on the CPU apply: <code>GpuBackward</code> <b>adds</b> to the deltas of the input row and to <code>Grads</code>. The sample's shader is <code>Sample/CustomLayer/Resources/GainLayerGpu.compute</code>; its weight kernel loops over the batch with one thread per value, so it needs no atomics. A layer with a memory cannot use <code>IGpuLayer</code>.</p>
+
+<h2 id="onnx">7. Saving and ONNX export</h2>
+<p>Nothing to write. By default the layer is saved in the model's <a href="../../getting-started/glossary.html#onnx"><u>ONNX</u></a> data as one node of the domain <code>gtion.custom</code>, holding the row values, the parameters and the signature. NeuralNet Pro loads it back through the registry. Other ONNX tools and Unity Inference Engine do not know that node, so they cannot run the model. State that is not in <code>Params</code> is not saved.</p>
+<p>To make the model readable by other tools, override <code>ToOnnx(OnnxGraph graph, ref string current, string name)</code> and write standard ONNX operators instead.</p>
+
+<h2 id="engine">8. Inference Engine (optional)</h2>
+<p>A stack with your layer runs on NeuralNet Pro's own CPU runtime, also when an Inference Engine execution mode is chosen. To let it run on Inference Engine, implement <code>IEngineLayer</code> (in an assembly that references <code>Gtion.NeuralNetPro.Engine</code> and <code>Unity.InferenceEngine</code>): <code>FunctionalTensor BuildEngine(FunctionalTensor x)</code> gets the input as a tensor of shape [batch, ...InShape] and returns the output, built with Inference Engine's <code>Functional</code> operators. See <a href="../../advanced-inference/inference-engine.html"><u>Unity Inference Engine</u></a>.</p>
+          <div class="pager"><a href="attention-layers.html"><small>Previous</small>Attention Layers</a><a class="next" href="activation-functions.html"><small>Next</small>Activation Functions</a></div>
+        </article>
+      </div>
+    </div>
+  </section>
+</main>
+<footer>
+  <div class="container">
+    <span>&copy; 2026 Gtion Production</span>
+    <span><a href="https://discord.gg/cDRUHZj9ks">Discord</a> &nbsp;&middot;&nbsp; <a href="#">Privacy Policy</a> &nbsp;&middot;&nbsp; <a href="#">Terms</a></span>
+  </div>
+</footer>
+<script src="../../../../../assets/js/mobile-nav.js"></script>
+</body>
+</html>

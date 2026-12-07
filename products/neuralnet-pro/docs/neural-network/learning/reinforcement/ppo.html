@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PPO Trainer &ndash; NeuralNet Pro Documentation</title>
+<link rel="icon" type="image/png" href="../../../../../../assets/logo/favicon.png">
+<meta name="description" content="A2C that studies every batch of episodes several times, with a clip that stops the policy from moving too far in one round.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;700&family=Poppins:wght@600;700&display=optional" rel="stylesheet">
+<link rel="stylesheet" href="../../../../../../assets/css/product.css">
+<script src="../../../../../../assets/js/docs-nav.js" defer></script>
+</head>
+<body>
+<header>
+  <div class="container">
+    <a class="logo" href="../../../../../../index.html" aria-label="GTION Game Studio"><img src="../../../../../../assets/logo/gtion-logo.png" alt="GTION Game Studio"></a>
+    <nav>
+      <a href="../../../../../../index.html#home">Home</a>
+      <a href="../../../../../../index.html#about">About</a>
+      <a class="active" href="../../../../../../index.html#products">Products</a>
+      <a href="../../../../../../index.html#news">News</a>
+      <a href="../../../../../../index.html#contact">Contact Us</a>
+    </nav>
+  </div>
+</header>
+<main>
+  <section>
+    <div class="container wide">
+      <div class="crumbs"><a href="../../../../../../index.html#products">Products</a> / <a href="../../../../../../products/neuralnet-pro/index.html">NeuralNet Pro</a> / <a href="../../../index.html">Documentation</a> / <a href="../../index.html">Neural Network</a> / <a href="../index.html">Learning</a> / <a href="index.html">Reinforcement Learning</a> / PPO Trainer</div>
+      <div class="docs">
+        <aside class="toc tree" aria-label="Documentation">
+          <b>Documentation</b>
+          <a class=" d0" href="../../../index.html">Overview</a><details class="grp" data-k="getting-started/index"><summary><a class=" d0" href="../../../getting-started/index.html">Getting Started</a></summary><a class=" d1" href="../../../getting-started/installation.html">Installation</a><a class=" d1" href="../../../getting-started/quick-start.html">Quick Start</a><a class=" d1" href="../../../getting-started/core-concepts.html">Core Concepts</a><a class=" d1" href="../../../getting-started/glossary.html">Glossary</a></details><details class="grp" data-k="benchmark/index"><summary><a class=" d0" href="../../../benchmark/index.html">Benchmark</a></summary><a class=" d1" href="../../../benchmark/execution-modes.html">Execution Modes</a><a class=" d1" href="../../../benchmark/inference.html">Inference Speed</a><a class=" d1" href="../../../benchmark/training.html">Training Speed</a><a class=" d1" href="../../../benchmark/compare.html">Compare</a></details><details class="grp" data-k="components/index"><summary><a class=" d0" href="../../../components/index.html">Unity Components</a></summary><a class=" d1" href="../../../components/neural-brain.html">NeuralBrain</a><a class=" d1" href="../../../components/brain-as-function.html">Brain as a Function</a><a class=" d1" href="../../../components/neural-brain-component.html">NeuralBrainComponent</a><a class=" d1" href="../../../components/agent.html">Agent</a><a class=" d1" href="../../../components/agent-sl.html">AgentSL</a><a class=" d1" href="../../../components/agent-rl.html">AgentRL</a></details><details class="grp" data-k="neural-network/index" open><summary><a class="anc d0" href="../../index.html">Neural Network</a></summary><details class="grp" data-k="neural-network/learning/index" open><summary><a class="anc d1" href="../index.html">Learning</a></summary><details class="grp" data-k="neural-network/learning/supervised/index"><summary><a class=" d2" href="../supervised/index.html">Supervised Learning</a></summary><a class=" d3" href="../supervised/imitation-trainer.html">Imitation Trainer</a><a class=" d3" href="../supervised/datasets.html">Training from a Dataset</a><a class=" d3" href="../supervised/supervised-trainer.html">Supervised Trainer</a><a class=" d3" href="../supervised/dataset-round-trainer.html">Dataset Round Trainer</a></details><details class="grp" data-k="neural-network/learning/unsupervised/index"><summary><a class=" d2" href="../unsupervised/index.html">Unsupervised Learning</a></summary><a class=" d3" href="../unsupervised/autoencoder-trainer.html">Autoencoder Trainer</a></details><details class="grp" data-k="neural-network/learning/reinforcement/index" open><summary><a class="anc d2" href="index.html">Reinforcement Learning</a></summary><a class=" d3" href="policy-gradient.html">Policy Gradient Trainer</a><a class=" d3" href="a2c.html">A2C Trainer</a><a class="cur d3" href="ppo.html">PPO Trainer</a><a class=" d3" href="replay-buffer.html">Replay Buffer Trainer</a><a class=" d3" href="experience-replay.html">Experience Replay Trainer</a><a class=" d3" href="exploration.html">Exploration and Learning Settings</a><a class=" d3" href="memory.html">Memory in Reinforcement Learning</a></details></details><details class="grp" data-k="neural-network/io/index"><summary><a class=" d1" href="../../io/index.html">Neural I/O</a></summary><a class=" d2" href="../../io/neural-input.html">Neural Input</a><a class=" d2" href="../../io/input-images.html">Image Input</a><a class=" d2" href="../../io/input-rays.html">Ray Sensor Input</a><a class=" d2" href="../../io/input-sensors.html">Sensor Inputs</a><a class=" d2" href="../../io/input-text-audio.html">Text and Audio Input</a><a class=" d2" href="../../io/hidden-layer.html">Hidden Layer</a><a class=" d2" href="../../io/neural-output.html">Neural Output</a></details><details class="grp" data-k="neural-network/layers/index"><summary><a class=" d1" href="../../layers/index.html">Neural Layer</a></summary><a class=" d2" href="../../layers/hidden-layers.html">Hidden Layers</a><a class=" d2" href="../../layers/sequence-layers.html">Sequence and Memory Layers</a><a class=" d2" href="../../layers/attention-layers.html">Attention Layers</a><a class=" d2" href="../../layers/custom-layer.html">Creating a Custom Layer</a><a class=" d2" href="../../layers/activation-functions.html">Activation Functions</a></details></details><details class="grp" data-k="training/index"><summary><a class=" d0" href="../../../training/index.html">Training</a></summary><a class=" d1" href="../../../training/execution.html">Training Execution Mode</a><a class=" d1" href="../../../training/self-training.html">Self-Training</a><a class=" d1" href="../../../training/low-level.html">Low-Level Training</a><a class=" d1" href="../../../training/models.html">Model Files</a><a class=" d1" href="../../../training/training-monitor.html">Training Monitor</a></details><details class="grp" data-k="advanced-inference/index"><summary><a class=" d0" href="../../../advanced-inference/index.html">Advanced Inference</a></summary><a class=" d1" href="../../../advanced-inference/inference-engine.html">Unity Inference Engine</a><a class=" d1" href="../../../advanced-inference/onnx-models.html">ONNX Models</a><a class=" d1" href="../../../advanced-inference/hugging-face.html">Hugging Face</a><a class=" d1" href="../../../advanced-inference/built-in-models.html">Built-in Models</a><a class=" d1" href="../../../advanced-inference/speech.html">Speech</a></details><details class="grp" data-k="neural-texture/index"><summary><a class=" d0" href="../../../neural-texture/index.html">Neural Texture Compression <span class="badge">Experimental</span></a></summary><a class=" d1" href="../../../neural-texture/bake.html">Baking a Neural Texture</a><a class=" d1" href="../../../neural-texture/rendering.html">Showing a Neural Texture</a></details><a class=" d0" href="../../../common-problems/index.html">Common Problems</a><details class="grp" data-k="samples/index"><summary><a class=" d0" href="../../../samples/index.html">Samples</a></summary><a class=" d1" href="../../../samples/logic-operation.html">Logic Operation</a><a class=" d1" href="../../../samples/diabetes.html">Diabetes Prediction</a><a class=" d1" href="../../../samples/autoencoder.html">Autoencoder</a><a class=" d1" href="../../../samples/path-finding.html">Path Finding</a><a class=" d1" href="../../../samples/balancing.html">Balancing</a><a class=" d1" href="../../../samples/ping-pong.html">Ping Pong</a><a class=" d1" href="../../../samples/shape-recognition.html">Shape Recognition</a><a class=" d1" href="../../../samples/number-recognition.html">Number Recognition</a><a class=" d1" href="../../../samples/image-autoencoder.html">Image Autoencoder</a><a class=" d1" href="../../../samples/racing-2d.html">Racing 2D</a><a class=" d1" href="../../../samples/attention.html">Attention</a><a class=" d1" href="../../../samples/custom-layer.html">Custom Layer</a><a class=" d1" href="../../../samples/speech-similarity.html">Speech Similarity</a><a class=" d1" href="../../../samples/whisper-speech.html">Whisper Speech</a><a class=" d1" href="../../../samples/neural-texture.html">Neural Texture <span class="badge">Experimental</span></a></details><details class="grp" data-k="reference/index"><summary><a class=" d0" href="../../../reference/index.html">Reference</a></summary><a class=" d1" href="../../../reference/api.html">API Cheat Sheet</a><a class=" d1" href="../../../reference/assemblies.html">Assemblies</a><a class=" d1" href="../../../reference/faq.html">FAQ</a><a class=" d1" href="../../../reference/changelog.html">Changelog</a></details>
+          <script>
+(function () {
+  var K = "neuralnet-docs-folds", saved = {};
+  try { saved = JSON.parse(sessionStorage.getItem(K) || "{}"); } catch (e) {}
+  var ds = document.querySelectorAll(".toc.tree details.grp");
+  ds.forEach(function (d) {
+    var k = d.getAttribute("data-k"), forced = d.querySelector("a.cur, a.anc");
+    if (!forced && k in saved) d.open = saved[k];
+    d.addEventListener("toggle", function () {
+      saved[k] = d.open;
+      try { sessionStorage.setItem(K, JSON.stringify(saved)); } catch (e) {}
+    });
+  });
+})();
+</script>
+        </aside>
+        <article class="doc-body">
+<h1>PPO Trainer</h1>
+<p class="lead muted">A2C that studies every batch of episodes several times, with a clip that stops the policy from moving too far in one round.</p>
+<p>In the <b>Trainer</b> dropdown this trainer is called <b>Proximal Policy Optimization (PPO)</b>. It is a common choice for deep reinforcement learning on continuous and long tasks. It builds on the <a href="a2c.html"><u>A2C Trainer</u></a>, so read that page first if the words actor, critic and advantage are new.</p>
+
+<h2 id="what-it-does">What it does</h2>
+<p>PPO judges steps exactly like A2C: a critic predicts how good each state is, and every step gets an <a href="../../../getting-started/glossary.html#advantage"><u>advantage</u></a> (better or worse than expected). The difference is what happens next.</p>
+<ul>
+  <li><b>Several passes.</b> A2C learns from a batch of episodes once. PPO goes through the same batch several times: the brain's <a href="../../../getting-started/glossary.html#epoch"><u>Epochs</u></a> are how many times each step is used. That gets more learning out of every episode.</li>
+  <li><b>A clip.</b> Studying the same batch again and again is risky: the batch only describes how the <i>old</i> policy played. So PPO measures, for every step, how much more or less likely its action has become since the batch was played. Once a good action has become more than <b>Clip Range</b> (default 20%) more likely, or a bad one 20% less likely, that step stops teaching. This limit is the <a href="../../../getting-started/glossary.html#clip"><u>clip</u></a>.</li>
+  <li><b>Small passes.</b> The batch is trained in many small <i>passes</i>. A pass is one random slice of <b>Updates Per Pass</b> x <b>Batch Size</b> steps, after which the clip is checked again. A pass that is too big could move the policy far past the clip before anyone checks, and the next pass would then have to undo it. When the brain trains a layer stack on the GPU, the clip is checked at every batch instead.</li>
+</ul>
+<p>A round ends when every step has been used Epochs times, or earlier when every step of a pass has already moved as far as the clip allows. A bad step's weight is also capped, so one step cannot take over a pass.</p>
+
+<h2 id="analogy">Analogy</h2>
+<p>Imagine learning a game with a coach who tells you, for every move, whether it was better or worse than expected. After each batch of games you study your notes several times, because one reading is not enough to learn everything in them. There is one safety rule: once a note has already changed a habit by about 20%, you stop studying that note, because the notes only describe how you used to play. That way you learn a lot from every game without overreacting to any single one.</p>
+
+<h2 id="when">When to use it</h2>
+<ul>
+  <li><b>Use it</b> for continuous control and long tasks where Policy Gradient is unsteady: driving a racing line, balancing, locomotion, a robot arm reaching a moving target. It learns more from every episode, and the clip keeps one bad round from wrecking a good policy.</li>
+  <li><b>Do not use it</b> for tiny tasks (the logic gates), where Policy Gradient is as good, or when episodes are very slow to play and the network is big: every pass runs the network over its slice of the batch.</li>
+</ul>
+
+<h2 id="settings">Settings</h2>
+<p>PPO has all the settings of <a href="a2c.html#settings"><u>A2C</u></a> (Rounds, Rewards, Judging Actions, Exploration, Evaluation) plus two groups of its own: <b>Policy Update</b> and <b>Self-Imitation</b>.</p>
+<img src="img/ppo-settings.png" alt="PROXIMAL POLICY OPTIMIZATION (PPO) trainer section of the Racing 2D brain with the Rounds, Judging Actions, Policy Update (Clip Range, Updates Per Pass) and Self-Imitation groups expanded. Auto Round shows on because the sample turns it off from its script when it trains in heats" style="cursor:zoom-in;display:block;width:100%;max-width:520px;height:auto;border-radius:4px;margin:10px 0 0">
+<table>
+  <tr><th>Setting</th><th>Default</th><th>What it does</th><th>Raise / lower</th></tr>
+  <tr><td colspan="4"><b>Rounds</b></td></tr>
+  <tr><td><b>Auto Round</b></td><td>On</td><td>Rounds start by themselves. Off: only when your code calls <code>TrainRound()</code>.</td><td></td></tr>
+  <tr><td><b>Round Interval (episodes)</b></td><td>25</td><td>Finished episodes in one batch.</td><td>8 or more steadies PPO.</td></tr>
+  <tr><td><b>Min Round Steps</b></td><td>5000</td><td>A round also waits for this many steps. 0 = only the episode count decides.</td><td>Higher: bigger, steadier batches, fewer rounds.</td></tr>
+  <tr><td><b>Max Round Steps</b></td><td>30000</td><td>The most steps one round trains on (the newest are kept). 0 = no limit.</td><td>Keep it above Min Round Steps.</td></tr>
+  <tr><td><b>Piece Steps</b></td><td>0</td><td>A running episode hands its steps over every this many steps and goes on. 0 = only whole episodes.</td><td>For very long runs. Not used with a <a href="memory.html"><u>memory</u></a>.</td></tr>
+  <tr><td colspan="4"><b>Rewards</b></td></tr>
+  <tr><td><b>Discount Factor</b></td><td>0.9</td><td>How much later rewards count. See <a href="exploration.html#discount-factor"><u>Discount factor</u></a>.</td><td>Long tasks need it high (Racing uses 0.995).</td></tr>
+  <tr><td><b>Max Episode Length</b></td><td>10000</td><td>Episodes longer than this many <a href="../../../components/agent.html"><u>agent steps</u></a> are cut. 0 = no limit.</td><td></td></tr>
+  <tr><td colspan="4"><b>Judging Actions</b></td></tr>
+  <tr><td><b>Value Network Size</b></td><td>16</td><td>Nodes of the hidden layer of the critic.</td><td>Raise for tasks with many different situations.</td></tr>
+  <tr><td><b>Gae Lambda</b></td><td>0.95</td><td>How far a step looks ahead when it is judged (0 = only the next step, 1 = the whole rest of the episode).</td><td>Low: trust the critic's guess. High: trust what really happened. 0.9 to 0.97 is usual.</td></tr>
+  <tr><td colspan="4"><b>Policy Update</b></td></tr>
+  <tr><td><b>Clip Range</b></td><td>0.2</td><td>How far the policy may move from the one that played the batch: a step stops teaching once its action is this share (0.2 = 20%) more likely (good step) or less likely (bad step) than when it was played. From 0.02 to 0.5.</td><td>Smaller: safer and slower. Larger: faster, but a round can push the policy off its data. 0.2 is the usual value.</td></tr>
+  <tr><td><b>Updates Per Pass</b></td><td>8</td><td>Weight updates (of Batch Size steps each) in one pass, between two checks of the clip.</td><td>Smaller: the clip is checked more often and cannot be overshot (steadier, a little slower to compute). If the Clip Fraction chart is mostly high, lower this or the Learning Rate.</td></tr>
+  <tr><td colspan="4"><b>Exploration</b> and <b>Evaluation</b></td></tr>
+  <tr><td><b>Action Noise Range</b>, <b>Noise Decay Episodes</b>, <b>Entropy Bonus</b>, <b>Evaluation Mode</b></td><td>0.02 to 0.1, 5000, 0.1, Off</td><td>As for <a href="policy-gradient.html#settings"><u>Policy Gradient</u></a>.</td><td></td></tr>
+  <tr><td colspan="4"><b>Self-Imitation</b></td></tr>
+  <tr><td><b>Self Imitation</b></td><td>Off</td><td>The trainer keeps the steps of the last rounds, and every round it also learns to repeat the ones that went better than the critic now expects. Steps that went worse are never imitated.</td><td>Turn on when learning stalls. Not used by a policy with a <a href="memory.html"><u>memory</u></a>, or when the brain trains a layer stack on the GPU.</td></tr>
+  <tr><td><b>Self Imitation Steps</b></td><td>50000</td><td>How many past steps are kept to imitate (at least 1000; the oldest are dropped).</td><td>Larger: remembers good moves for longer, but they come from older policies.</td></tr>
+  <tr><td><b>Self Imitation Share</b></td><td>0.25</td><td>Rows of good past steps added to every pass, as a share of the pass's own rows (0 to 1).</td><td>Higher: leans more on the past.</td></tr>
+  <tr><td><b>Self Imitation Weight</b></td><td>0.5</td><td>How strongly a good past step teaches, compared with a normal PPO step of the same advantage (0 to 2).</td><td>Higher: stronger pull toward old good moves.</td></tr>
+</table>
+<p>How much bad steps count is set by the <a href="exploration.html#ignorance-rate"><u>Ignorance Rate</u></a> (the Racing sample ships with 0.003).</p>
+
+<h2 id="tips">Tips</h2>
+<ul>
+  <li><b>Epochs.</b> In PPO the brain's Epochs are how many times each step of a batch is used; 3 to 10 is usual. A round then has about <code>Epochs x steps in the batch / (Updates Per Pass x Batch Size)</code> passes, and can stop early when the clip has stopped every step of a pass.</li>
+  <li><b>Learning Rate</b>: low, 0.0003 to 0.01 (Racing uses 0.0003). See <a href="exploration.html#trainer-config"><u>Learning settings</u></a>.</li>
+  <li><b>Watch the Clip Fraction.</b> The <a href="../../../training/training-monitor.html"><u>Training Monitor</u></a> charts <b>Clip Fraction (PPO)</b>: the share of steps that stopped teaching in a pass. A little clipping is normal. Mostly high means each pass moves the policy too far: lower <b>Updates Per Pass</b> or the <b>Learning Rate</b>.</li>
+  <li><b>When reward falls instead of rising,</b> the passes are usually too big for the learning rate. Lower Updates Per Pass first.</li>
+  <li><b>Self-Imitation</b> helps when the agent found a good move once by luck and then lost it, because the exploration noise did not find it again. The <b>Self-Imitation Share</b> chart shows what share of the kept steps beat the critic's guess in a round.</li>
+  <li><b>Train in heats</b> when long good runs matter: turn <b>Auto Round</b> off and call <code>TrainRound()</code> yourself once every agent's run has ended, so every run of a round was played by the same policy. The Racing 2D sample does this.</li>
+</ul>
+<img src="img/ppo-clip-fraction-chart.png" alt="Training Monitor while Racing 2D trains, first rounds: the Training group with the Clip Fraction (PPO), Loss, Accuracy and Self-Imitation Share charts" style="cursor:zoom-in;display:block;width:100%;max-width:760px;height:auto;border-radius:4px;margin:10px 0 0">
+
+<h2 id="samples">Samples that use it</h2>
+<ul>
+  <li><a href="../../../samples/racing-2d.html"><u>Racing 2D</u></a>: many cars share one brain and learn to drive a track. Self-Imitation on, Discount Factor 0.995, Value Network Size 64, Min Round Steps 30000, trained in heats.</li>
+  <li><a href="../../../samples/balancing.html"><u>Balancing</u></a>: one of the scene's two brains uses PPO (Clip Range 0.3, Gae Lambda 0.98), the other Policy Gradient.</li>
+  <li><a href="../../../samples/attention.html"><u>Attention</u></a>: the Grid world tab trains a PPO agent whose network sees the grid as a picture (Conv2D layers).</li>
+</ul>
+
+<h2 id="related">Related pages</h2>
+<ul>
+  <li><a href="a2c.html"><u>A2C Trainer</u></a>: the critic and advantages PPO uses.</li>
+  <li><a href="exploration.html"><u>Exploration and Learning Settings</u></a>.</li>
+  <li><a href="memory.html"><u>Memory in Reinforcement Learning</u></a>: PPO with a GRU or Context Attention.</li>
+  <li><a href="../../../training/execution.html"><u>Training Execution Mode</u></a>: where the passes are trained (CPU or GPU).</li>
+</ul>
+          <div class="pager"><a href="a2c.html"><small>Previous</small>A2C Trainer</a><a class="next" href="replay-buffer.html"><small>Next</small>Replay Buffer Trainer</a></div>
+        </article>
+      </div>
+    </div>
+  </section>
+</main>
+<footer>
+  <div class="container">
+    <span>&copy; 2026 Gtion Production</span>
+    <span><a href="https://discord.gg/cDRUHZj9ks">Discord</a> &nbsp;&middot;&nbsp; <a href="#">Privacy Policy</a> &nbsp;&middot;&nbsp; <a href="#">Terms</a></span>
+  </div>
+</footer>
+<script src="../../../../../../assets/js/mobile-nav.js"></script>
+</body>
+</html>
