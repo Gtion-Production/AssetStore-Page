@@ -61,7 +61,7 @@
   <li><b>Rounds.</b> It derives from <a href="dataset-round-trainer.html"><u>DatasetRoundTrainer</u></a>, which starts the rounds (collect, clean, build, train), keeps the shared settings, and cancels a round when training is switched off.</li>
 </ul>
 <h2 id="analogy">Analogy</h2>
-<p>Think of a study routine that is already fixed: worked examples arrive one by one, and every so many examples there is a study session over a stack of them. A supervised trainer is the person who decides which examples go into the stack. The Imitation Trainer keeps the newest ones; your trainer could keep only the recent ones, only the hard ones, or an equal number of each answer. The study session itself (how the weights change) is the same for all of them.</p>
+<p>Think of a study routine that is already fixed: worked examples arrive one by one, and every so many examples there is a study session over a stack of them. A supervised trainer is the person who decides which examples go into the stack. The Imitation Trainer keeps the newest ones and studies all of them every session; your trainer could study only the ones that arrived since the last session, only the hard ones, or an equal number of each answer. The study session itself (how the weights change) is the same for all of them.</p>
 <h2>When to write one</h2>
 <ul>
   <li>You want to keep samples in a different way than first in, first out: for example an equal number per answer, so a rare answer is not drowned out.</li>

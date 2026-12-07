@@ -61,7 +61,7 @@
   <tr><td><b>ReLU</b></td><td><code>max(0, x)</code></td><td>0 and up</td><td>Hidden layers, especially with several of them: fast and learns quickly. As an output, only for amounts that can never be negative. With a too high <a href="../../getting-started/glossary.html#learning-rate"><u>learning rate</u></a> (how big a step each training update takes) some neurons can "die": they give 0 for every input and stop learning. Lower the learning rate if accuracy stalls early.</td></tr>
   <tr><td><b>Tanh</b></td><td><code>tanh(x)</code></td><td>-1 to 1</td><td>Hidden layers of small networks, and outputs that can go both ways, like steering from -1 (left) to 1 (right).</td></tr>
   <tr><td><b>Linear</b></td><td><code>x</code></td><td>any number</td><td>The output layer when the answer is a number with no fixed range (a price, a distance, a score). Not useful in hidden layers.</td></tr>
-  <tr><td><b>Softmax</b></td><td><code>e^xi / sum(e^xj)</code> over the whole layer</td><td>0 to 1, all outputs add up to 1</td><td>The output layer only, when the outputs are options and exactly one is right (a class, an action). See <a href="#softmax"><u>Softmax</u></a>.</td></tr>
+  <tr><td><b>Softmax</b></td><td><code>e^xi / sum(e^xj)</code> over the whole layer</td><td>0 to 1, all outputs add up to 1</td><td>Usually the output layer only, when the outputs are options and exactly one is right (a class, an action). See <a href="#softmax"><u>Softmax</u></a>.</td></tr>
 </table>
 <p>The range of the output activation must fit the values you train it to give: a Sigmoid output can never reach a target of 5 or -1. Values that fall outside are a common reason a brain does not learn. See <a href="../io/neural-output.html"><u>Neural Output</u></a>.</p>
 
@@ -74,7 +74,7 @@
 <h2 id="softmax">Softmax</h2>
 <p>Softmax looks at the whole output layer at once and turns it into probabilities: each output is from 0 to 1 and together they add up to 1. A higher sum gives a higher share. The brain trains it with cross-entropy, the error measure made for probabilities, so it learns faster on choices than a Sigmoid output.</p>
 <ul>
-  <li>It can only be the <b>Output</b> activation. As <b>Hidden</b> the brain refuses to build: "Softmax can only be used as the output activation."</li>
+  <li>In an MLP it can only be the <b>Output</b> activation. As <b>Hidden</b> the brain refuses to build: "Softmax can only be used as the output activation." In a Layer Stack a Softmax row is allowed, but it turns its whole input into probabilities, so it is rarely what you want before the output.</li>
   <li>It works on the whole layer, so use it when all the outputs are one choice. When the brain has several separate outputs (an Enum and a Float), the probabilities would mix across them.</li>
 </ul>
 

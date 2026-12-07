@@ -71,7 +71,7 @@
   <li>In <b>Testing</b>, pick the model, hold the button and say one of the sentences.</li>
 </ol>
 <p>Nothing is pre-trained: every model comes from your own clips. Sentences, clips and models are kept under <code>Application.persistentDataPath/SpeechSimilarity</code>, so they are still there next time.</p>
-<p><b>Microphone permission:</b> the sample does not request it, so on a platform that requires it (for example a phone) request it yourself first; see <a href="../advanced-inference/speech.html"><u>Speech</u></a>.</p>
+<p><b>Microphone permission:</b> the sample does not request it, so on a platform that requires it (for example a phone) request it yourself before recording, for example with <code>Permission.RequestUserPermission(Permission.Microphone)</code> on Android or <code>Application.RequestUserAuthorization(UserAuthorization.Microphone)</code> on iOS and WebGL.</p>
 
 <h2 id="how-it-works">How it works</h2>
 <p>The brain is a <a href="../components/neural-brain-component.html"><u>NeuralBrainComponent</u></a> on the <b>Neural Brain (Speech Similarity)</b> object. The sample does not train it through an agent: <code>SimilarityNetTrainer</code> turns the clips into samples and trains the brain in the background, so the brain's settings and the <a href="../training/training-monitor.html"><u>Training Monitor</u></a> show the run.</p>
@@ -95,7 +95,7 @@
 <ul>
   <li>Every clip is turned into many varied copies (stretched in time, cut short, with noise and a level change). The network then also learns the start of a sentence, which is what it hears while the player is still talking. <b>Training variation</b> (under <b>Advanced</b>, 0 to 3, default 3) sets how strong the changes are.</li>
   <li>20% of each sentence's clips (when it has at least 4) are kept aside and never trained on, so the accuracy at the end is measured on speech the network did not learn from. A clip recorded with <b>Record as a Test clip</b> is never trained on and is used only to measure.</li>
-  <li><b>Target accuracy (%)</b> (default 80): training goes on until this accuracy is reached.</li>
+  <li><b>Target accuracy (%)</b> (default 80): training goes on until the accuracy on the held-out clips reaches this value. If it never does, press <b>Stop and save</b> to end the run and keep what was learned.</li>
   <li><b>Save as</b> makes a new model or replaces one you have. <b>Start from</b> continues from a model you already trained, for example after recording more clips. The brain needs the same hidden layers as that model.</li>
 </ul>
 <h3>Testing</h3>
@@ -121,7 +121,7 @@ if (result.Accepted)
   <li><b>Record more clips</b> of each sentence in different rooms and at different volumes, then train again with <b>Start from</b> the old model. The accuracy on new speech usually goes up.</li>
   <li><b>Try similar sentences</b> ("open the door" and "close the door"). The bars stay close together until the word that differs.</li>
   <li><b>Change the hidden layers</b> on the brain (for example 64 neurons) and train a new model. Compare the accuracy and the training time.</li>
-  <li><b>Raise Minimum similarity</b> to 0.8 and say sentences that are not in the list. Fewer of them are accepted, but so are fewer of the right ones.</li>
+  <li><b>Raise Minimum similarity</b> to 0.8 and say sentences that are not in the list. Fewer of them are accepted, but fewer of the right sentences are accepted too.</li>
 </ul>
 
 <h2 id="related">Related pages</h2>

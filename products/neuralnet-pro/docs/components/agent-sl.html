@@ -63,7 +63,7 @@
 <p>For the plain classes derive from <code>AgentSL</code>; for your own typed classes, from <code>AgentSL&lt;TInput, TOutput&gt;</code>. Then <code>expected</code> is your output class, so you can give the answer with a property of your own, such as <code>expected.Answer = true</code>.</p>
 
 <h2 id="example">Example: learning an AND gate</h2>
-<p>The brain has two Boolean inputs, <code>A</code> and <code>B</code>, and one Boolean output, <code>Result</code>. Its Learning Type is Supervised with the Imitation Trainer. Each step the agent picks two random bits and says the right answer is <code>A AND B</code>.</p>
+<p>The brain has two Boolean inputs, <code>A</code> and <code>B</code>, and one Boolean output, <code>Answer</code> (the Quick Start brain). Its Learning Type is Supervised with the Imitation Trainer. Each step the agent picks two random bits and says the right answer is <code>A AND B</code>.</p>
 <pre><code>using Gtion.NeuralNetwork;
 using UnityEngine;
 
@@ -83,12 +83,12 @@ public class AndGateAgent : AgentSL
     protected override void OnOutput(NeuralOutput output)
     {
         total++;
-        if (output.GetBool("Result") == (a &amp;&amp; b)) right++;
+        if (output.GetBool("Answer") == (a &amp;&amp; b)) right++;
     }
 
     protected override void OnExpectedOutput(NeuralOutput expected)
     {
-        expected.SetBool("Result", a &amp;&amp; b);   // the right answer for this step
+        expected.SetBool("Answer", a &amp;&amp; b);   // the right answer for this step
     }
 }</code></pre>
 <p>Put it on a GameObject, set its <b>Brain Component</b>, and press Play. With the default <b>Interval</b> (Fixed Update) it makes one sample per physics step. To train faster, set Interval to <b>Manual</b> and call <code>Run()</code> many times per frame from <code>Update</code>, as the <a href="../samples/diabetes.html"><u>Diabetes Prediction</u></a> sample does.</p>

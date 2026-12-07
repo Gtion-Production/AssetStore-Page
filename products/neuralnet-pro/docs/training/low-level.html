@@ -85,7 +85,7 @@ public static class XorTraining
         var training = new TrainingSettings
         {
             config = new TrainerConfig { optimizer = OptimizerType.Adam, learningRate = 0.05f },
-            // 4 samples only: a higher rate and many passes than a real dataset would need
+            // 4 samples only: a higher rate and more passes than a real dataset would need
             batchSize = 4,
             epochs = 2000,
             dontSaveModel = true, // no checkpoint files for this test

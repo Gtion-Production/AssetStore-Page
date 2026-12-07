@@ -90,7 +90,7 @@
 <p><b>Fix:</b> derive your agent from <code>AgentRL</code>. See <a href="../components/agent-rl.html"><u>AgentRL</u></a>. Code from older versions: <code>RLAgent</code> is now <code>AgentRL</code>.</p>
 
 <h3 id="always-same-action">The agents keep doing the same thing and never find better actions</h3>
-<p><b>Cause:</b> <a href="../getting-started/glossary.html#exploration"><u>exploration</u></a> is off. The brain inspector recommends: "Exploration Rate 0: the agents only repeat what they already know and never find better actions. Try 0.1 - 0.3."</p>
+<p><b>Cause (Experience Replay trainer):</b> <a href="../getting-started/glossary.html#exploration"><u>exploration</u></a> is off. The policy trainers (Policy Gradient, A2C, PPO, Replay Buffer) have no Exploration Rate: they explore through Entropy Bonus and Action Noise Range, so check that Entropy Bonus is not 0. For Experience Replay the brain inspector recommends: "Exploration Rate 0: the agents only repeat what they already know and never find better actions. Try 0.1 - 0.3."</p>
 <p><b>Fix:</b> press the recommendation's fix button, or set the Exploration Rate to about 0.2 and let it fall with a Decay mode. See <a href="../neural-network/learning/reinforcement/exploration.html"><u>Exploration and Rewards</u></a>.</p>
 
 <h3 id="policy-saturates">A policy trainer's answers stick at 0 and 1, and some situations stay wrong for good</h3>
@@ -98,11 +98,11 @@
 <p><b>Fix:</b> use the recommendation's fix button, or set a learning rate of 0.005 to 0.02 and 1 to 4 Epochs. (PPO is the exception: there, 3 to 10 Epochs is usual.)</p>
 
 <h3 id="ppo-gets-worse">PPO learns at first, then gets worse the longer it trains</h3>
-<p><b>Cause:</b> each pass moves the policy further than the <a href="../getting-started/glossary.html#clip"><u>clip</u></a> allows, and the next pass has to undo it, so the policy drifts. The <b>Clip Fraction (PPO)</b> chart in the <a href="../training/training-monitor.html"><u>Training Monitor</u></a> stays high when this happens.</p>
-<p><b>Fix:</b> lower the learning rate, or lower <b>Updates Per Pass</b> (default 8) so the clip is checked more often. See <a href="../neural-network/learning/reinforcement/ppo.html"><u>PPO Trainer</u></a>.</p>
+<p><b>Cause:</b> PPO limits how far one round may change the policy (the <a href="../getting-started/glossary.html#clip"><u>clip</u></a>). It checks that limit only between groups of weight updates (passes), so with many updates in one pass the policy moves past the limit and the next pass has to undo it, and the policy drifts. The <b>Clip Fraction (PPO)</b> chart in the <a href="../training/training-monitor.html"><u>Training Monitor</u></a> stays high when this happens.</p>
+<p><b>Fix:</b> lower the learning rate, or lower <b>Updates Per Pass</b> (default 8), the number of weight updates between two checks of the clip. See <a href="../neural-network/learning/reinforcement/ppo.html"><u>PPO Trainer</u></a>.</p>
 
 <h3 id="returns-cut">"... returns were far outside the usual range ... and were cut"</h3>
-<p><b>Cause:</b> a few episodes earned a total <a href="../getting-started/glossary.html#reward"><u>reward</u></a> much larger than the rest (more than 5 spreads from the average). The trainer cuts them so one lucky episode cannot rescale the training.</p>
+<p><b>Cause:</b> a few episodes earned a total <a href="../getting-started/glossary.html#reward"><u>reward</u></a> much larger than the rest (more than 5 times the usual spread, the standard deviation, away from the average). The trainer cuts them so one lucky episode cannot rescale the training.</p>
 <p><b>Fix:</b> keep rare rewards within about 10 to 100 times a normal step's reward. A huge bonus for a rare event teaches less than a moderate one.</p>
 
 <h3 id="gru-experience-replay">"A network with a memory (GRU) learns from episodes"</h3>

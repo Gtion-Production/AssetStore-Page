@@ -60,7 +60,7 @@
 
 <h2 id="step-2">2. Register it with [GraphLayerType]</h2>
 <pre><code>[GraphLayerType("Gain", Label = "Gain (sample)", Category = LayerCategory.Processing, Fields = "value:Start gain=1")]
-public sealed class GainLayer : GraphLayer, IGpuLayer</code></pre>
+public sealed class GainLayer : GraphLayer, IGpuLayer // IGpuLayer is optional; its two methods are in step 6</code></pre>
 <table>
   <tr><th>Part</th><th>What it is</th></tr>
   <tr><td>Id (first argument)</td><td>The name saved in assets and models. Keep it when you rename the class, or saved models say the layer's script is missing. Without it, the class name without a trailing "Layer".</td></tr>

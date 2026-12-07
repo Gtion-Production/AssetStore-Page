@@ -96,7 +96,7 @@
 <p>The <a href="../../samples/logic-operation.html"><u>Logic Operation</u></a> sample (Regular scene) has a button on every gate card that switches between Backpropagation, Hebbian, Evolutionary and Forward-Forward, so you can compare them on the same task.</p>
 
 <h2 id="backpropagation">Backpropagation</h2>
-<p>The network answers an example. The trainer compares that answer with the right one, and the size of the difference is the <a href="../../getting-started/glossary.html#loss"><u>loss</u></a> (here, the mean squared error, or cross-entropy for a Softmax output: lower is better). Backpropagation then works out, for every weight, which way and how much it pushed the answer wrong. That direction is the <a href="../../getting-started/glossary.html#gradient"><u>gradient</u></a>. Finally the <a href="../../getting-started/glossary.html#optimizer"><u>optimizer</u></a> moves every weight a small step against its gradient, so the same example would give a slightly better answer next time.</p>
+<p>The network answers an example. The trainer compares that answer with the right one, and the size of the difference is the <a href="../../getting-started/glossary.html#loss"><u>loss</u></a> (lower is better). For most outputs it is the mean squared error: the differences are squared and averaged, so big mistakes count much more than small ones. For a Softmax output it is cross-entropy, an error measure made for probabilities. Backpropagation then works out, for every weight, which way and how much it pushed the answer wrong. That direction is the <a href="../../getting-started/glossary.html#gradient"><u>gradient</u></a>. Finally the <a href="../../getting-started/glossary.html#optimizer"><u>optimizer</u></a> moves every weight a small step against its gradient, so the same example would give a slightly better answer next time.</p>
 <h3 id="backpropagation-analogy">Analogy</h3>
 <p>A cook tastes the soup and finds it too salty. Instead of starting over, the cook goes back through the recipe and asks how much each ingredient added to the saltiness, then changes each amount a little, most for the ingredients that caused most of it. After many pots, the recipe is right.</p>
 <h3>When to pick it</h3>
@@ -108,7 +108,7 @@
   <tr><td><b>Learning Rate</b></td><td>0.01</td><td>How big every weight change is.</td></tr>
   <tr><td><b>Learning Rate Schedule (rounds)</b></td><td>0 (off)</td><td>Over this many training rounds the learning rate moves in a straight line from <b>Learning Rate</b> to <b>Learning Rate End</b>, then stays there.</td></tr>
   <tr><td><b>Learning Rate End</b></td><td>shown when the schedule is on</td><td>The learning rate after the schedule (usually 10 to 20% of Learning Rate).</td></tr>
-  <tr><td><b>Weight Decay</b></td><td>0 (off)</td><td>Pulls the weights slowly towards 0 on every update to reduce overfitting. Bigger networks need a value closer to 0.</td></tr>
+  <tr><td><b>Weight Decay</b></td><td>0 (off)</td><td>Pulls the weights slowly towards 0 on every update to reduce overfitting. Start small and use a smaller value on bigger networks.</td></tr>
   <tr><td><b>Advanced</b></td><td>usual values</td><td>Momentum, Beta 1, Beta 2, Decay and Epsilon of the chosen optimizer. Leave them alone unless you know the optimizer well.</td></tr>
 </table>
 <p>A <a href="../../getting-started/glossary.html#round"><u>round</u></a> is one cycle of the trainer: it collects data, builds a dataset from it and trains on it. The brain counts rounds for the schedule, <b>Max Rounds</b> and <b>Save Every</b>.</p>
@@ -116,7 +116,7 @@
 <p><a href="../../getting-started/glossary.html#overfitting"><u>Overfitting</u></a> is when the network learns the training examples by heart, including their noise, and then answers new cases badly. Weight Decay is one way to fight it; more varied examples are another.</p>
 
 <h2 id="backpropagation-layers">Backpropagation (Layers)</h2>
-<p>The same idea as Backpropagation, for networks built as a layer stack. It trains every layer a Layer Stack can hold (see <a href="../layers/index.html"><u>Neural Layer</u></a>). The error is sent back through every layer, and the brain's optimizer adjusts every parameter. Where it trains follows the <a href="../../training/execution.html#automatic-stack"><u>Training Execution Mode</u></a>: on Automatic, a stack with a layer that has no GPU version trains on the CPU worker threads, and a stack whose layers all have one trains on the GPU once it reaches the GPU limit in parameters with a Batch Size of 64 or more. A plain dense network is passed to the faster dense Backpropagation.</p>
+<p>The same idea as Backpropagation, for networks built as a layer stack. It trains every layer a Layer Stack can hold (see <a href="../layers/index.html"><u>Neural Layer</u></a>). The error is sent back through every layer, and the brain's optimizer adjusts every parameter. Where it trains follows the <a href="../../training/execution.html#automatic-stack"><u>Training Execution Mode</u></a>: on Automatic, a stack with a layer that has no GPU version trains on the CPU worker threads, and a stack whose layers all have one trains on the GPU once the network has about 100,000 parameters or more (fewer on a machine with few CPU cores) and the Batch Size is 64 or more. A plain dense network is passed to the faster dense Backpropagation.</p>
 <h3 id="backpropagation-layers-analogy">Analogy</h3>
 <p>The same cook, now with a recipe that also has kneading, folding and baking steps. The blame for a bad result is still passed back step by step, through every kind of step, not only through the ingredient amounts.</p>
 <h3>When to pick it</h3>
@@ -135,7 +135,7 @@
   <tr><td><b>Weight Norm</b></td><td>6</td><td>Length the weights of a hidden node settle at. Larger means sharper differences between hidden nodes.</td></tr>
   <tr><td><b>Rival Penalty</b></td><td>0.3</td><td>How strongly the runner-up node is pushed away from the input. 0 = only the winner learns.</td></tr>
   <tr><td><b>Conscience</b></td><td>0.5</td><td>Keeps every hidden node in use: a node that wins too often is handicapped. 0 = off.</td></tr>
-  <tr><td><b>Sliding Threshold</b></td><td>1.6</td><td>Every hidden node subtracts this fraction of its own average input, so it only answers the inputs it is selective for. 0 = off.</td></tr>
+  <tr><td><b>Sliding Threshold</b></td><td>1.6</td><td>Every hidden node subtracts this many times its own average input (1.6 = 160%), so it only answers the inputs it is selective for. 0 = off.</td></tr>
 </table>
 
 <h2 id="evolutionary">Evolutionary</h2>

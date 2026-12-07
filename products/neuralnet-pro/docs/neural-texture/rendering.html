@@ -109,7 +109,7 @@ float4 second = NtcTexel(s, 1);</code></pre>
 <p>Shader Graph: use the sub graph <b>NtcSurface</b> (<code>Shaders/NtcSurface.shadersubgraph</code>, listed under Gtion &rsaquo; Neural Texture). It takes a UV and gives the PBR surface. To set it up:</p>
 <ol>
   <li>Add the sub graph to your graph and connect its outputs to the master stack.</li>
-  <li>Add two properties to the Blackboard: <code>_NtcLatents</code> (Texture2DArray) and <code>_NtcData</code>.</li>
+  <li>Add two properties to the Blackboard: <code>_NtcLatents</code> (Texture2DArray) and <code>_NtcDataTex</code> (Texture2D).</li>
   <li>Enable the keyword of the texture's network size on the graph (the Large network needs none). At runtime <code>NeuralTexture.Bind(material)</code> sets it on the material.</li>
 </ol>
 <p>Materials made with <code>Gtion/NeuralTexture/Lit</code> need none of this.</p>

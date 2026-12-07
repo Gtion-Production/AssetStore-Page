@@ -56,7 +56,7 @@
 <h2 id="what-you-will-see">What you will see</h2>
 <p>A 5 x 5 board with three players that start in the top-left corner. The green cell in the bottom-right corner is the goal, and three red cells sit in the way. At first the players wander and step on red cells. After some training they walk straight around the red cells to the goal. The panel shows the training state, the number of <a href="../getting-started/glossary.html#episode"><u>episodes</u></a> (one walk from the start until the goal or a red cell), how many reached the goal and how many stepped on red, and the success rate over each agent's last 20 episodes.</p>
 <img src="img/path-finding-game-view.png" alt="Path Finding sample after its 2500 training rounds finished: the board with an agent on the +100 goal and the panel with the episode counts and a success rate of 8 %" style="cursor:zoom-in;display:block;width:100%;max-width:900px;height:auto;border-radius:4px;margin:10px 0 0">
-<p>The success rate can stay low for a long time. Exploration falls from fully random over 10000 episodes, and the 2500 rounds in this picture took only about 1,250 episodes, so most moves were still random (8 % here). Press <b>Train more</b> to keep training.</p>
+<p>The success rate can stay low for a long time. Exploration falls from fully random over 10000 episodes, and the 2500 rounds in this picture took only about 1,250 episodes, so about 88 % of moves were still random and the success rate was only 8 %. Press <b>Train more</b> to keep training; once exploration has fallen, the success rate climbs.</p>
 
 <h2 id="run-it">Run it</h2>
 <ol>
@@ -95,9 +95,10 @@
   <li><b>Round Interval (experiences)</b> 7 and <b>Samples Per Round</b> 4: a round starts after 7 new scored steps and trains on 4 remembered states.</li>
   <li><b>Discount Factor</b> 0.9 (the default). The <a href="../getting-started/glossary.html#discount-factor"><u>discount factor</u></a> sets how much a later reward counts for a move made now. It is what lets the goal's reward reach the first moves of the walk. Lower it and the agent cares only about the next cell; raise it toward 1 and it plans further.</li>
   <li><b>Max Episode Length</b> 100 moves.</li>
-  <li><b>Exploration</b>: <b>Exploration Rate</b> Decay over Episodes, <b>Rate</b> from 1 (right handle, start) to 0 (left handle, end), <b>Decay Over</b> 10000. <a href="../getting-started/glossary.html#exploration"><u>Exploration</u></a> is how often the agent moves at random instead of following the network. It starts fully random and falls to never random over 10000 episodes. Explore too little and the agent may never find the goal; too much and it keeps stepping on red after it has learned.</li>
+  <li><b>Exploration</b>: <b>Exploration Rate</b> Decay over Episodes, <b>Rate</b> falls from 1 at the start to 0 at the end (on its range slider the right handle is the start value, the left handle the end value), <b>Decay Over</b> 10000. <a href="../getting-started/glossary.html#exploration"><u>Exploration</u></a> is how often the agent moves at random instead of following the network. It starts fully random and falls to never random over 10000 episodes. Explore too little and the agent may never find the goal; too much and it keeps stepping on red after it has learned.</li>
   <li><b>Experience Buffer Size</b> 15, <b>State Precision</b> 0 (each cell is its own state), <b>Bad Actions Per State</b> 4, <b>Reward Weighting</b> on.</li>
 </ul>
+<p>The inspector shows Recommendations for this brain (learning rate, Experience Buffer Size, Round Interval). They are general advice for bigger tasks; this tiny grid was tuned with these values, so leave them as they are while you follow this page.</p>
 <p>Moves that would leave the grid are masked: the agent tells the brain they are not allowed, so it never picks them.</p>
 <h3>Rewards</h3>
 <ul>

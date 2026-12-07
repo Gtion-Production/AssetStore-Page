@@ -95,7 +95,7 @@
   <li><b>Action Noise Range</b> 0.02 to 0.1, <b>Noise Decay Episodes</b> 5000 (PPO) and 4000 (Policy Gradient). Noise is added to the tilts so the agent tries new values (<a href="../getting-started/glossary.html#exploration"><u>exploration</u></a>). It starts at 0.1 and falls to 0.02, so the agent can settle once it knows what works.</li>
   <li><b>Entropy Bonus</b> 0.1 (it only acts on discrete outputs, so it has no effect here).</li>
 </ul>
-<p>PPO adds <b>Gae Lambda</b> 0.98, <b>Clip Range</b> 0.3 and <b>Updates Per Pass</b> 8. <b>Gae Lambda</b> sets how a step is judged: low values trust the critic's guess of what comes next, high values trust what really happened in the rest of the episode. The <a href="../getting-started/glossary.html#clip"><u>clip</u></a> limits how far one round can move the <a href="../getting-started/glossary.html#policy"><u>policy</u></a> (the network's way of choosing actions) away from the one that played. A smaller value is safer and slower; the default is 0.2.</p>
+<p>PPO adds <b>Gae Lambda</b> 0.98, <b>Clip Range</b> 0.3 and <b>Updates Per Pass</b> 8. <b>Gae Lambda</b> sets how a step is judged: low values trust the value network's guess of what comes next, high values trust what really happened in the rest of the episode. The <a href="../getting-started/glossary.html#clip"><u>clip</u></a> limits how far one round can move the <a href="../getting-started/glossary.html#policy"><u>policy</u></a> (the network's way of choosing actions) away from the one that played. A smaller value is safer and slower; the default is 0.2.</p>
 <h3>Rewards</h3>
 <p>The reward is small and comes every step, so the trainer can tell a good tilt from a bad one at once:</p>
 <ul>

@@ -106,7 +106,7 @@
 <ul>
   <li><b>Discount Factor</b> 0.995. The <a href="../getting-started/glossary.html#discount-factor"><u>discount factor</u></a> sets how much later rewards count for an action now. A lap lasts thousands of decisions, so it is close to 1: braking now pays off only several seconds later. The default is 0.9.</li>
   <li><b>Max Episode Length</b> 8000 steps.</li>
-  <li><b>Baseline</b> Value Network, <b>Value Network Size</b> 64. A second network (the critic) learns how good each situation is, its <a href="../getting-started/glossary.html#value"><u>value</u></a>, and a step counts as good when it beat that guess.</li>
+  <li><b>Baseline</b> Value Network, <b>Value Network Size</b> 64. A second network (the value network, also called the critic) learns how good each situation is, its <a href="../getting-started/glossary.html#value"><u>value</u></a>, and a step counts as good when it beat that guess.</li>
   <li><b>Ignorance Rate</b> 0.003: a bad step counts 0.3% as much as a good one (default 0.03). See <a href="../getting-started/glossary.html#ignorance-rate"><u>ignorance rate</u></a>.</li>
   <li><b>Action Noise Range</b> 0.03 to 0.15, <b>Noise Decay Episodes</b> 100000: random noise added to Steer and Throttle so the cars try new lines (<a href="../getting-started/glossary.html#exploration"><u>exploration</u></a>). It falls slowly from 0.15 to 0.03.</li>
   <li><b>Min Round Steps</b> 30000: a round trains on at least 30000 steps of driving.</li>

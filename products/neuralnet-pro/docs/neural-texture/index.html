@@ -57,7 +57,7 @@
 <h2 id="trade-off">What you gain and what it costs</h2>
 <ul>
   <li><b>Smaller:</b> a 2048 x 2048 test material of five maps, baked in the default Unity style, makes a 2.7 MB file.</li>
-  <li><b>Less exact:</b> that bake is about 34 dB from the source textures (higher is closer to the source). Ordinary block compression of the same maps scores higher (the color in BC1: 39 to 42 dB; the whole set in BC7 and BC5: about 47.5 dB) but that full set takes about 16.8 MB with mips, against 2.7 MB. NTC wins on size only, never on quality. (dB is explained on <a href="bake.html#quality"><u>Baking a Neural Texture</u></a>.)</li>
+  <li><b>Less exact:</b> that bake is about 34 dB from the source textures (higher is closer to the source; measured with the full step schedule, see <a href="bake.html"><u>Bake</u></a>). Ordinary block compression of the same maps scores higher (the color in BC1: 39 to 42 dB; the whole set in BC7 and BC5: about 47.5 dB) but that full set takes about 16.8 MB with mips, against 2.7 MB. NTC wins on size only, never on quality. (dB is explained on <a href="bake.html#quality"><u>Baking a Neural Texture</u></a>.)</li>
   <li><b>Slower to draw:</b> every texture read runs the network. With the default bilinear filter, the Lit shader costs about three times as much as URP Lit on a full 4K screen. <a href="rendering.html#stream-tiles"><u>Stream Tiles</u></a> makes each read much cheaper while playing.</li>
 </ul>
 <p>Use it where texture memory or download size is the limit, not shader time. At runtime NTC needs neither the Unity Inference Engine nor any other part of NeuralNet Pro (the baker uses NeuralNet Pro's training in the Editor).</p>

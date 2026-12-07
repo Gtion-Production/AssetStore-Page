@@ -82,7 +82,7 @@
   <tr><td><code>512-1024-1024-64</code></td><td><b>74.9</b></td><td>59.2</td><td>126.7</td><td>84.4</td><td>117.4</td></tr>
 </table>
 <p>Up to 1,000,000 weights, Job Burst runs a single answer as one pass on the calling thread, with no job scheduling. Above that, it runs one job per layer spread over the worker threads, which wins from about 1.6 million weights.</p>
-<p>Half-precision weights (<code>HalfWeights</code>, off by default) store each weight in 16 bits instead of 32. They are about 1.3 to 2 times faster from 128-wide networks up, and change nothing on tiny ones. The answers differ slightly (about 3e-4 to 4.5e-4 relative on these random networks), so check an important model on its own data first.</p>
+<p>Half-precision weights (the <code>HalfWeights</code> property of the Job Burst and Compute Shader networks, set from code, off by default) store each weight in 16 bits instead of 32. They are about 1.3 to 2 times faster from 128-wide networks up, and change nothing on tiny ones. The answers differ slightly (about 3e-4 to 4.5e-4 relative on these random networks), so check an important model on its own data first.</p>
 
 <h2 id="batch">A batch of 64 answers</h2>
 <p>Microseconds for 64 samples in one call (<code>RunBatchImmediate</code>). Job Burst runs small batches on the calling thread and spreads larger ones over the worker threads by itself.</p>
@@ -132,7 +132,7 @@
 <h3>Where the GPU stands against Job Burst</h3>
 <table>
   <tr><th>Case</th><th>Job Burst</th><th>Compute Shader</th><th>Faster</th></tr>
-  <tr><td>One answer, any network above</td><td>0.003 to 0.12 ms</td><td>about 0.2 ms</td><td>Job Burst</td></tr>
+  <tr><td>One answer, any network above</td><td>0.003 to 0.12 ms</td><td>about 0.35 ms or more</td><td>Job Burst</td></tr>
   <tr><td><code>24-64-64-8</code>, 64 agents</td><td>0.04 ms</td><td>0.39 ms</td><td>Job Burst, about 10x</td></tr>
   <tr><td><code>128-256-256-16</code>, 64 agents</td><td>0.08 ms</td><td>0.49 ms</td><td>Job Burst, about 6x</td></tr>
   <tr><td><code>256-256-256-256</code>, 64 agents</td><td>0.13 ms</td><td>0.57 ms</td><td>Job Burst, about 4x</td></tr>
@@ -143,9 +143,9 @@
 
 <h2 id="conclusions">What to take from it</h2>
 <ul>
-  <li><b>Job Burst is the right default.</b> It answers a small network in a few microseconds and was ahead of every other mode on every network up to 200,000 weights.</li>
+  <li><b>Job Burst is the right default.</b> It answers a small network in a few microseconds and was ahead of every other measured mode (Inference Engine CPU and GPU, Compute Shader) on every network up to 200,000 weights.</li>
   <li><b>Batching pays off on every mode.</b> 64 agents in one batch cost 6 to 60 times less than 64 separate calls. Agents that share a brain get this automatically.</li>
-  <li><b>The GPU has a fixed cost.</b> Every call that waits for an answer costs about 0.2 to 0.3 ms, whatever the network. It only wins on networks of about a million weights answering groups of a few hundred.</li>
+  <li><b>The GPU has a fixed cost.</b> Every call that waits for an answer costs at least about 0.3 ms, whatever the network. It only wins on networks of about a million weights answering groups of a few hundred.</li>
   <li><b>Inference Engine is for models NeuralNet Pro does not run itself.</b> For a plain dense network, Job Burst is faster.</li>
   <li>Against ONNX Runtime on the same CPU, Job Burst's default path was faster or level on every row of the single-answer and batch tables (for the smallest network the default batch path is the one-thread column). ONNX Runtime ran from Python and Job Burst from the Editor, so treat this as a rough check, not a contest.</li>
 </ul>

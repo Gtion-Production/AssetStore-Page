@@ -108,11 +108,12 @@
 <p>A round's dataset holds 1,000 samples, <b>Batch Size</b> is 32 and <b>Epochs</b> is 4. That round trains 4,000 samples (1,000 four times) and makes about 125 batch steps (4,000 / 32). The round counter goes up by one. With <b>Max Rounds</b> at 1000, training stops after 1,000 such rounds.</p>
 
 <h3 id="starting-values">What to try first</h3>
+<p>Words used in the table: the <a href="../getting-started/glossary.html#loss"><u>loss</u></a> is the network's average error (lower is better). For reinforcement trainers, the <a href="../getting-started/glossary.html#policy"><u>policy</u></a> is the network's rule for picking actions, and PPO's <a href="../getting-started/glossary.html#clip"><u>clip</u></a> limits how far one pass can change it.</p>
 <table>
   <tr><th>Learning</th><th>Batch Size</th><th>Epochs</th></tr>
   <tr><td>Supervised (Imitation Trainer), unsupervised</td><td>32 (the default). With Adam keep it at 8 to 64; below 4 the inspector warns that the gradient is very noisy.</td><td>4 (the default). Raise it when the loss is still falling at the end of each round and the dataset is large; lower it when accuracy on new samples gets worse while the loss keeps falling (overfitting).</td></tr>
   <tr><td>PPO Trainer</td><td>32</td><td>3 to 10 is usual: Epochs are the passes over each batch of episodes, and the clip stops a pass from moving the policy too far.</td></tr>
-  <tr><td>Policy Gradient, A2C</td><td>32</td><td>1 to 4, with a low learning rate (0.005 to 0.02). Above 8 the inspector warns that the policy stops exploring, and offers to set Epochs to 2.</td></tr>
+  <tr><td>Policy Gradient, A2C</td><td>32</td><td>1 to 4, with a low learning rate (0.005 to 0.02). Above 8 the inspector warns that the policy stops exploring, and offers to set Epochs to 2 (and the learning rate to 0.01 if it is above 0.02).</td></tr>
   <tr><td>Experience Replay Trainer</td><td>32</td><td>4 or more. With a small experience table, 10 to 20 learns noticeably faster (the inspector suggests it below 4).</td></tr>
 </table>
 <p>Change one value at a time and compare the runs in the <a href="training-monitor.html"><u>Training Monitor</u></a>. Raise <b>Batch Size</b> to 128 or more only when you want the GPU to train (see <a href="execution.html"><u>Training Execution Mode</u></a>): a bigger batch means fewer weight changes per round, so learning per round can slow down even when each round is faster.</p>

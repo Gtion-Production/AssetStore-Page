@@ -72,7 +72,7 @@
 <p>The <b>Ignorance Rate</b> is how much a bad step still counts compared with a good one. Despite the name, a higher value means less ignoring: 0 ignores every mistake, 1 ignores none. The default is 0.03: a bad step counts 3% as much as a good one.</p>
 <ul>
   <li><b>0</b>: learn only from the good steps.</li>
-  <li><b>0.03</b> (default): mistakes count a little. Stable; the usual value. The Racing sample ships with 0.003.</li>
+  <li><b>0.03</b> (default): mistakes count a little. Stable; the usual value. The Racing sample ships with 0.003; Ping Pong, a short and simple task, uses 1.</li>
   <li><b>1</b>: bad steps count as much as good ones. Learns most from mistakes, but a policy can push itself into a corner it cannot leave.</li>
 </ul>
 <p>Think of a coach who praises good moves fully but mentions mistakes only in passing, so you never become afraid to try. Raise the rate when the agent keeps repeating a clear mistake; lower it when training collapses after a run of bad episodes. It can be changed while playing. Experience Replay does not use it: it keeps punished actions in its table instead.</p>

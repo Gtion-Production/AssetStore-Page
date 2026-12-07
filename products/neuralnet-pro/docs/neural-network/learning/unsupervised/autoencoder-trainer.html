@@ -85,7 +85,7 @@
   <tr><td>Data</td><td><b>Shuffle</b></td><td>On</td><td>Visit the observations in a new random order every epoch.</td></tr>
   <tr><td>Data</td><td><b>Validation Split</b></td><td>0</td><td>Share of the observations not trained on, used to check how well new ones are rebuilt. 0.2 = 20%.</td></tr>
   <tr><td>Data</td><td><b>Max Samples</b></td><td>10000</td><td>Most observations kept. When full, the oldest are dropped.</td></tr>
-  <tr><td>Denoising</td><td><b>Input Noise</b></td><td>0 (off)</td><td>Random noise added to the network's input in every round; the target stays clean. In input units: 0.1 is a tenth of a unit of the input range. Range 0 to 1.</td></tr>
+  <tr><td>Denoising</td><td><b>Input Noise</b></td><td>0 (off)</td><td>Random noise added to the network's input in every round; the target stays clean. It is the typical size of the random change added to each input value, in the network's input units: with inputs from 0 to 1, 0.1 moves a value by about a tenth of its range. Range 0 to 1.</td></tr>
   <tr><td>Denoising</td><td><b>Input Dropout</b></td><td>0 (off)</td><td>Share of the input values set to 0 in every round; the target stays clean. 0.2 = one value in five. Range 0 to 0.9.</td></tr>
 </table>
 <p>The brain's <b>Epochs</b>, <b>Batch Size</b> and <b>Frame Budget (ms)</b> shape each round as for the <a href="../supervised/imitation-trainer.html"><u>Imitation Trainer</u></a>. An <a href="../../../getting-started/glossary.html#epoch"><u>epoch</u></a> is one pass over every kept observation; more epochs learn more per round but make rounds longer.</p>

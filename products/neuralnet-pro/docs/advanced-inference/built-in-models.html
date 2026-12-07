@@ -68,7 +68,7 @@
   <li>Set <b>Refresh Every</b> (default 1) to look at the picture only every N calls. The other calls keep the last result, which is the cheap way to look less often.</li>
   <li>In your agent, give the picture with <code>SetImage("name", texture)</code>. <code>SetImageAsync</code> lets the frame go on while the GPU works and fills the input a frame or two later.</li>
 </ol>
-<img src="img/image-input-mobilenet.png" alt="Neural Input section in Generic mode with a Camera input of type MobileNetV3-Small (Inference Engine) unfolded: Size 128, Refresh Every 1 and the Model field set to MobileNetV3-Small" style="cursor:zoom-in;display:block;width:100%;max-width:620px;height:auto;border-radius:4px;margin:10px 0 0">
+<img src="img/image-input-mobilenet.png" alt="Neural Input section in Generic mode with an input named Camera of type Image/MobileNetV3-Small (Inference Engine) unfolded: Size 128, Refresh Every 1 and the Model field set to MobileNetV3-Small" style="cursor:zoom-in;display:block;width:100%;max-width:620px;height:auto;border-radius:4px;margin:10px 0 0">
 <p>The <a href="../neural-network/io/input-images.html"><u>Image Input</u></a> page covers image inputs in full, including normalization and the options shared with <b>Image/Raw Pixels</b>.</p>
 <h2 id="speed">Speed</h2>
 <p>Measured in the Editor on an RTX 3060 Laptop GPU (D3D12): about 3 to 4 ms per picture. Each call waits for the GPU result, so this is the delay of one call, not how many pictures per second the GPU can handle. Use <code>SetImageAsync</code> or a higher <b>Refresh Every</b> when many agents look at pictures.</p>

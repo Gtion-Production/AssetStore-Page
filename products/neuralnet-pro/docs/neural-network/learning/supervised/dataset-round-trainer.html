@@ -63,7 +63,7 @@
 <p>Collecting never stops. Data that arrives during a round waits for the next one. When the round ends it counts towards the brain's <b>Max Rounds</b> and <b>Save Every</b>. When training is switched off, a running round is cancelled and does not count.</p>
 <p>The trainer only controls its brain: it never calls an agent. The agents send data, and the trainer hands the brain a dataset.</p>
 <h2 id="analogy">Analogy</h2>
-<p>A bakery bakes in batches. Orders come in all day. When enough new orders are waiting, the baker tidies the counter, puts the dough for all the open orders on one tray, and puts it in the oven. Orders that come in while the oven is busy wait for the next tray.</p>
+<p>A teacher keeps a folder of exercises. Every time a few new exercises have been added, the teacher takes out the ones no longer needed, and the class works through the whole folder again, old and new, in one session. Exercises handed in during the session wait for the next one.</p>
 <h2>When to use it</h2>
 <p>You use it every time you pick the Imitation Trainer or the Autoencoder Trainer. Derive from it indirectly when you write a trainer of your own: derive from <a href="supervised-trainer.html"><u>SupervisedTrainer</u></a> (labeled samples) or <code>UnsupervisedTrainer</code> (observations, override <code>OnCollect(float[] input)</code>), not from <code>DatasetRoundTrainer</code> itself.</p>
 <h2 id="settings">Settings</h2>
