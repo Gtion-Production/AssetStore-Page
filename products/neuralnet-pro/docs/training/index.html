@@ -112,7 +112,7 @@
 <table>
   <tr><th>Learning</th><th>Batch Size</th><th>Epochs</th></tr>
   <tr><td>Supervised (Imitation Trainer), unsupervised</td><td>32 (the default). With Adam keep it at 8 to 64; below 4 the inspector warns that the gradient is very noisy.</td><td>4 (the default). Raise it when the loss is still falling at the end of each round and the dataset is large; lower it when accuracy on new samples gets worse while the loss keeps falling (overfitting).</td></tr>
-  <tr><td>PPO Trainer</td><td>32</td><td>3 to 10 is usual: Epochs are the passes over each batch of episodes, and the clip stops a pass from moving the policy too far.</td></tr>
+  <tr><td>PPO Trainer</td><td>32</td><td>3 to 10 is usual: Epochs are the passes over each batch of episodes, and the clip keeps those passes together from moving the policy too far in one round.</td></tr>
   <tr><td>Policy Gradient, A2C</td><td>32</td><td>1 to 4, with a low learning rate (0.005 to 0.02). Above 8 the inspector warns that the policy stops exploring, and offers to set Epochs to 2 (and the learning rate to 0.01 if it is above 0.02).</td></tr>
   <tr><td>Experience Replay Trainer</td><td>32</td><td>4 or more. With a small experience table, 10 to 20 learns noticeably faster (the inspector suggests it below 4).</td></tr>
 </table>
