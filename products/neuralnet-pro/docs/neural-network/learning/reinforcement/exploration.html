@@ -53,6 +53,9 @@
 <p class="lead muted">The settings that decide how strongly each round changes the network, how an agent tries new things, and how it values rewards that come later.</p>
 <p>This page explains the numbers you will tune most often with any reinforcement trainer. Each trainer page lists its own settings; here they are explained in plain words, with what happens when you raise or lower them. If the basic loop (observe, act, reward, learn) is new to you, read <a href="index.html"><u>Reinforcement Learning</u></a> first.</p>
 
+<h2 id="analogy">Analogy</h2>
+<p>Think of someone new in town looking for a good place to eat. The <b>learning rate</b> is how much one meal changes their opinion of a place. <b>Exploration</b> is how often they try a new place instead of going back to their favourite. The <b>discount factor</b> is how much they care about later: a meal tonight against a better one after a long walk. Each section below covers one of these settings.</p>
+
 <h2 id="trainer-config">Learning settings on the brain</h2>
 <p>A few settings of the brain itself decide how strongly each round changes the network. They are in the brain inspector's training block: <b>Learning Rate</b> and <b>Ignorance Rate</b> in the <b>Low-Level Learning</b> section, <b>Batch Size</b> and <b>Epochs</b> in <b>General Settings</b>.</p>
 <img src="img/rl-trainer-config.png" alt="TRAINING section of the Policy Gradient brain (Balancing sample) with Low-Level Learning (Optimizer, Learning Rate, schedules, Weight Decay, Ignorance Rate) and General Settings (Batch Size, Epochs, Frame Budget) expanded" style="cursor:zoom-in;display:block;width:100%;max-width:520px;height:auto;border-radius:4px;margin:10px 0 0">
