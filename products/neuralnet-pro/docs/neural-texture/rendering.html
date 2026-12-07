@@ -110,7 +110,7 @@ float4 second = NtcTexel(s, 1);</code></pre>
 <ol>
   <li>Add the sub graph to your graph and connect its outputs to the master stack.</li>
   <li>Add two properties to the Blackboard: <code>_NtcLatents</code> (Texture2DArray) and <code>_NtcDataTex</code> (Texture2D).</li>
-  <li>Enable the keyword of the texture's network size on the graph (the Large network needs none). At runtime <code>NeuralTexture.Bind(material)</code> sets it on the material.</li>
+  <li>Add the keyword that matches the texture's network size (one of the <code>NTC_PROFILE_...</code> keywords, for example <code>NTC_PROFILE_UNITY</code>) to the graph and enable it. The largest network size, Large, is the shader's default and needs no keyword. At runtime <code>NeuralTexture.Bind(material)</code> sets it on the material.</li>
 </ol>
 <p>Materials made with <code>Gtion/NeuralTexture/Lit</code> need none of this.</p>
 <h2 id="urp-lit">Matching URP Lit</h2>

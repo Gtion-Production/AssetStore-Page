@@ -125,7 +125,7 @@
 
 <h3 id="engine-mode-training">"Inference Engine execution modes are for running models, not for training: this brain trains with Job Burst."</h3>
 <p><b>Cause:</b> the brain's Execution Mode is Inference Engine CPU or GPU, and the brain trains. Those modes only run models.</p>
-<p><b>Fix:</b> set a dense mode (Job Burst, Compute Shader) while training. Switch to an Inference Engine mode afterwards if you only run the model.</p>
+<p><b>Fix:</b> set the Execution Mode to Job Burst or Compute Shader while training. Switch to an Inference Engine mode afterwards if you only run the model.</p>
 
 <h3 id="frame-stalls">The game freezes for a moment every time a training round runs</h3>
 <p><b>Cause:</b> the training Frame Budget is 0, so a whole round trains inside one frame. The inspector recommends: "Frame Budget 0 trains a whole round inside one frame: the frame stalls as long as the round takes. Try 2 ms."</p>
@@ -189,7 +189,7 @@
 
 <h3 id="not-plain-layers">"This model is not a plain sequence of layers: it runs on Inference Engine and can't be trained, so training is switched off."</h3>
 <p><b>Cause:</b> the brain's model holds operations NeuralNet Pro cannot train, so it runs on the Inference Engine for inference only.</p>
-<p><b>Fix:</b> to train, build the network in the brain's inspector (dense layers or a layer stack) instead of loading this model. To only run it, turn training off.</p>
+<p><b>Fix:</b> to train, build the network in the brain's inspector (an MLP or a Layer Stack) instead of loading this model. To only run it, turn training off.</p>
 
 <h3 id="model-mismatch">"Unable to load Neural Model, the model isn't matches with Input/Output of NeuralInput"</h3>
 <p><b>Cause:</b> the brain's input or output entries changed after the model was saved, so the model's sizes no longer fit.</p>

@@ -90,7 +90,7 @@
 <h3 id="epoch">Epoch and Epochs</h3>
 <p>An <a href="../getting-started/glossary.html#epoch"><u>epoch</u></a> is one pass through all the samples of a dataset. <b>Epochs</b> is how many passes the brain makes over the dataset of each round. With 4, every sample of the round is seen four times, in a new random order each time.</p>
 <ul>
-  <li><b>More epochs</b>: the brain learns more from each round's data. Too many on a small dataset and it starts to memorize those exact samples instead of the general rule (<a href="../getting-started/glossary.html#overfitting"><u>overfitting</u></a>). Trainers that learn a <a href="../getting-started/glossary.html#policy"><u>policy</u></a> need fewer passes (see <a href="#starting-values"><u>What to try first</u></a>).</li>
+  <li><b>More epochs</b>: the brain learns more from each round's data. Too many on a small dataset and it starts to memorize those exact samples instead of the general rule (<a href="../getting-started/glossary.html#overfitting"><u>overfitting</u></a>). Policy Gradient and A2C, which learn a <a href="../getting-started/glossary.html#policy"><u>policy</u></a>, need fewer passes; PPO's clip lets it take a few more (see <a href="#starting-values"><u>What to try first</u></a>).</li>
   <li><b>Fewer epochs</b>: each round changes the network less, so learning is steadier but slower.</li>
 </ul>
 <p>The default is 4.</p>

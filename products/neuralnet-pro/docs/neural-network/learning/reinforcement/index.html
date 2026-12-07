@@ -82,7 +82,7 @@
   <li><b>Reward the goal.</b> Give a clear reward when the task is done (the ball settled, the finish line crossed).</li>
   <li><b>Punish only what must never happen</b> (falling, crashing). Small mistakes are best ignored: the agent drifts away from them anyway, and many small punishments can teach it that doing nothing is safest.</li>
   <li><b>Make trying worth more than giving up.</b> If standing still costs less than the punishment for a crash, the agent learns to stand still. Small rewards for progress (getting closer, moving forward) help it find the goal in the first place.</li>
-  <li><b>Keep the sizes in proportion.</b> A rare big reward should stay within about 10 to 100 times a normal step reward. Policy Gradient and Replay Buffer with the Value Network baseline cut returns that are far outside the usual range and log a warning; A2C and PPO quietly limit the critic's targets; with Mean Return or None nothing is cut. In every policy trainer one step's lesson is capped at 3 times the usual size.</li>
+  <li><b>Keep the sizes in proportion.</b> A rare big reward should stay within about 10 to 100 times a normal step reward. The trainers protect themselves against rewards far outside the usual range in different ways (each trainer page says how), and in every policy trainer one step can never teach more than 3 times as strongly as a usual step. Reward sizes far outside that range still make learning slower and noisier.</li>
   <li><b>Later rewards count less.</b> A reward also counts for the steps that led to it, reduced by the <a href="exploration.html#discount-factor"><u>Discount Factor</u></a>.</li>
 </ul>
 <pre><code>protected override bool TracksSuccess =&gt; true;
@@ -125,7 +125,7 @@ protected override void EvaluateReward()
   <tr><td><b>Round Interval</b></td><td>Trainer, <b>Rounds</b> group</td><td>How much new data starts a round. The unit is in the label and differs per trainer: episodes, steps or experiences.</td></tr>
   <tr><td><b>Discount Factor</b></td><td>Trainer, <b>Rewards</b> group</td><td>How much later rewards count for the steps before them. See <a href="exploration.html#discount-factor"><u>Discount factor</u></a>.</td></tr>
   <tr><td><b>Max Episode Length</b></td><td>Trainer, <b>Rewards</b> group</td><td>Episodes longer than this many agent steps are ended by force. 0 = no limit.</td></tr>
-  <tr><td><b>Epochs</b>, <b>Batch Size</b>, <b>Learning Rate</b></td><td>Brain, <b>General Settings</b> and <b>Low-Level Learning</b></td><td>How each round trains the network. See <a href="../../../training/low-level.html"><u>Low-Level Training</u></a>; each trainer page says what suits it.</td></tr>
+  <tr><td><b>Epochs</b>, <b>Batch Size</b>, <b>Learning Rate</b></td><td>Brain, <b>General Settings</b> and <b>Low-Level Learning</b></td><td>How each round trains the network. See <a href="exploration.html#trainer-config"><u>Learning settings on the brain</u></a>; each trainer page says what suits it.</td></tr>
 </table>
 
 <h2 id="pages">In this section</h2>

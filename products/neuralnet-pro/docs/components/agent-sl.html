@@ -91,7 +91,7 @@ public class AndGateAgent : AgentSL
         expected.SetBool("Answer", a &amp;&amp; b);   // the right answer for this step
     }
 }</code></pre>
-<p>Put it on a GameObject, set its <b>Brain Component</b>, and press Play. With the default <b>Interval</b> (Fixed Update) it makes one sample per physics step. To train faster, set Interval to <b>Manual</b> and call <code>Run()</code> many times per frame from <code>Update</code>, as the <a href="../samples/diabetes.html"><u>Diabetes Prediction</u></a> sample does.</p>
+<p>Put it on a GameObject, set its <b>Brain Component</b>, and press Play. With the default <b>Interval</b> (Fixed Update) it runs once per physics step; on the default Job Burst mode a single agent's answer often arrives on the next run, so about every second step makes a new sample (see <a href="agent.html#timing"><u>When OnOutput comes</u></a>). To train faster, set Interval to <b>Manual</b> and call <code>Run()</code> many times per frame from <code>Update</code>, as the <a href="../samples/diabetes.html"><u>Diabetes Prediction</u></a> sample does.</p>
 
 <h2 id="training">What happens while the brain trains</h2>
 <p>On every step, after <code>OnInput</code>, the agent calls <code>OnExpectedOutput</code>. The pair (what it observed, the right answer) is one labeled <a href="../getting-started/glossary.html#sample"><u>sample</u></a>, and the agent hands it to the brain's trainer. The agent still acts on the network's own answer, and tells the brain whether that answer was right. The share of right answers is the live <b>Accuracy</b> in the brain's Overview.</p>
