@@ -103,7 +103,7 @@
 <h2 id="runtime">Running in a game</h2>
 
 <h3 id="mobile">Does it work on mobile?</h3>
-<p>Yes. The CPU modes (Main Thread, Parallel Thread and Job Burst) are plain C# and Burst code, which run on mobile. On a device without compute shader support, training set to Compute Shader falls back to Job Burst. The speed figures in these docs were measured on a desktop laptop, so measure on your target phone before you rely on a network size. See <a href="../benchmark/execution-modes.html"><u>Execution Modes</u></a>.</p>
+<p>Yes. The CPU modes (Main Thread and Job Burst) are plain C# and Burst code, which run on mobile. On a device without compute shader support, training set to Compute Shader falls back to Job Burst. The speed figures in these docs were measured on a desktop laptop, so measure on your target phone before you rely on a network size. See <a href="../benchmark/execution-modes.html"><u>Execution Modes</u></a>.</p>
 
 <h3 id="share-brain">Can several characters share one brain?</h3>
 <p>Yes. Point the <b>Brain Component</b> field of every agent at the same <b>NeuralBrainComponent</b> (or set <code>agent.Brain</code> in code). They share one trained network, and each agent keeps its own input. Agents that run in the same update phase are answered together in one batched run, which is much cheaper than one run each. See <a href="../components/agent.html"><u>Agent</u></a>.</p>

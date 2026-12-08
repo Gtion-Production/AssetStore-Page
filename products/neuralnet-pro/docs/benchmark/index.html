@@ -51,35 +51,43 @@
         <article class="doc-body">
 <h1>Benchmark</h1>
 <p class="lead muted">How fast NeuralNet Pro runs and trains networks on each execution mode, and which mode to pick.</p>
-<p>This section collects the speed measurements behind the defaults: why Job Burst is the default <a href="execution-modes.html"><u>execution mode</u></a>, when the GPU pays off, and how <b>Automatic</b> training picks. It ends with a comparison against Unity ML-Agents and Unity Inference Engine.</p>
-
-<h2 id="machine">How the numbers were measured</h2>
-<table>
-  <tr><th></th><th></th></tr>
-  <tr><td>Dates</td><td>2026-11-28 to 2026-12-05</td></tr>
-  <tr><td>CPU</td><td>AMD Ryzen 7 5800H laptop, 8 cores / 16 threads (15 job worker threads), AVX2 and FMA</td></tr>
-  <tr><td>GPU</td><td>NVIDIA GeForce RTX 3060 Laptop GPU, Direct3D 12</td></tr>
-  <tr><td>Unity</td><td>6000.6.8f1, measured in the Editor (not a player build)</td></tr>
-  <tr><td>Networks</td><td>Dense networks with random weights, written as layer sizes: <code>24-64-64-8</code> is 24 inputs, two hidden layers of 64, 8 outputs</td></tr>
-</table>
-<div class="note">All numbers are Editor timings from one laptop. Read them as relative: which mode is faster, and by roughly how much. A player build, another CPU or another GPU gives other absolute numbers, and can move the points where one mode overtakes another. If a number matters for your game, measure your own network on your target device.</div>
+<p>This section collects the speed measurements behind the defaults: why Job Burst is the default <a href="execution-modes.html"><u>execution mode</u></a>, when the GPU pays off, and how fast training runs on each. It ends with a comparison against Unity ML-Agents and Unity Inference Engine.</p>
 
 <h2 id="summary">The short answer</h2>
+<h3 id="summary-inference">Running a network (inference)</h3>
+<p>Set in the brain's Setup section: <b>Execution Mode</b>.</p>
 <table>
   <tr><th>Your case</th><th>Pick</th></tr>
   <tr><td>Agents deciding with a NeuralNet Pro network (most games)</td><td><b>Job Burst</b> (the default)</td></tr>
-  <tr><td>An imported ONNX model</td><td><b>Inference Engine CPU</b> or <b>GPU</b></td></tr>
-  <tr><td>Training</td><td>Training Execution Mode <b>Automatic</b></td></tr>
+  <tr><td>A network of about a million weights or more, or about 4,000 agents or more deciding in the same frame on a network with few outputs</td><td><b>Compute Shader</b> (measure it)</td></tr>
+  <tr><td>An imported ONNX model, or a layer NeuralNet Pro does not run itself</td><td style="white-space:nowrap"><b>Inference Engine CPU</b> or <b>GPU</b> <a class="badge" href="../getting-started/installation.html#inference-engine" title="Install the optional com.unity.ai.inference package">Needs Unity Inference Engine</a></td></tr>
+</table>
+<h3 id="summary-training">Training a network</h3>
+<p>Set in the brain's TRAINING section: <b>Execution Mode</b>.</p>
+<table>
+  <tr><th>Your case</th><th>Pick</th></tr>
+  <tr><td>A network of up to about 100,000 weights</td><td><b>Automatic</b> (the default)</td></tr>
+  <tr><td>A bigger network</td><td><b>Compute Shader</b> (Automatic keeps it on Job Burst below a Batch Size of 64, see <a href="training.html#dense"><u>Training Speed</u></a>)</td></tr>
 </table>
 <p>Every mode, and when another one pays off: <a href="execution-modes.html"><u>Execution Modes</u></a>. Training: <a href="../training/execution.html"><u>Training Execution Mode</u></a>.</p>
 
 <h2 id="pages">In this section</h2>
 <div class="features">
-  <a class="feature" href="execution-modes.html"><h3>Execution Modes</h3><p>The six ways to run a network, and which one fits yours.</p></a>
+  <a class="feature" href="execution-modes.html"><h3>Execution Modes</h3><p>What each mode is, and how fast it runs.</p></a>
   <a class="feature" href="inference.html"><h3>Inference Speed</h3><p>One answer, a batch of answers, every mode, and the GPU.</p></a>
-  <a class="feature" href="training.html"><h3>Training Speed</h3><p>Burst jobs against the GPU, for plain networks and layer stacks.</p></a>
+  <a class="feature" href="training.html"><h3>Training Speed</h3><p>Burst jobs against the GPU, for plain networks.</p></a>
   <a class="feature" href="compare.html"><h3>Compare</h3><p>NeuralNet Pro, Unity ML-Agents and Unity Inference Engine.</p></a>
 </div>
+<h2 id="test-setup">Test setup</h2>
+<table>
+  <tr><th></th><th></th></tr>
+  <tr><td>Dates</td><td>2026-11-28 to 2026-12-08</td></tr>
+  <tr><td>CPU</td><td>AMD Ryzen 7 5800H laptop, 8 cores / 16 threads (15 job worker threads), AVX2 and FMA</td></tr>
+  <tr><td>GPU</td><td>NVIDIA GeForce RTX 3060 Laptop GPU, Direct3D 12</td></tr>
+  <tr><td>System</td><td>Windows 11, laptop on mains power</td></tr>
+  <tr><td>Unity</td><td>6000.6.8f1, measured in the Editor (not a player build)</td></tr>
+</table>
+<div class="note">All numbers are Editor timings from one laptop. Read them as relative: which mode is faster, and by roughly how much. A player build, another CPU or another GPU gives other absolute numbers, and can move the points where one mode overtakes another. If a number matters for your game, measure your own network on your target device.</div>
           <div class="pager"><a href="../getting-started/glossary.html"><small>Previous</small>Glossary</a><a class="next" href="execution-modes.html"><small>Next</small>Execution Modes</a></div>
         </article>
       </div>

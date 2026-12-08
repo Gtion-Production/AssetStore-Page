@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>NeuralNet Pro Documentation</title>
 <link rel="icon" type="image/png" href="../../../assets/logo/favicon.png">
-<meta name="description" content="Neural networks inside Unity: set up a brain in the Inspector, give it what your game sees, and let it learn or run a ready-made model.">
+<meta name="description" content="NeuralNet Pro documentation.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;700&family=Poppins:wght@600;700&display=optional" rel="stylesheet">
 <link rel="stylesheet" href="../../../assets/css/product.css">
@@ -49,15 +49,30 @@
 </script>
         </aside>
         <article class="doc-body">
-<h1>Overview</h1>
-<p class="lead muted">Neural networks inside Unity: set up a brain in the Inspector, give it what your game sees, and let it learn or run a ready-made model.</p>
+<div class="ov-hero">
+<div class="ov-hero-art"><img src="img/overview-hero.jpg" alt="NeuralNet Pro by Gtion Production"></div>
+<div class="ov-hero-info">
+<h1>NeuralNet Pro</h1>
+<div class="ov-bar">Documentation</div>
+<p>Neural networks inside Unity: set up a brain in the Inspector, give it what your game sees, and let it learn or run a ready-made model.</p>
 <p>NeuralNet Pro is a machine learning package for Unity 6. It runs neural networks in your game and trains them there: from examples that come with the right answer, from data alone, or from rewards. It can also run models made elsewhere and saved as ONNX (a standard file format for neural networks), for example models from Hugging Face (a public model library).</p>
+<div class="ov-hero-btns"><a class="btn" href="getting-started/quick-start.html">Quick Start</a><a class="btn outline" href="samples/index.html">Samples</a></div>
+</div>
+</div>
+<div class="ov-stats">
+  <div><b>&lt; 1 µs</b><span>to answer an agent-sized network on Job Burst</span></div>
+  <div><b>In the game</b><span>trains in Play mode and in builds, on the player's device</span></div>
+  <div><b>No Python</b><span>everything in C#, set up in the Inspector</span></div>
+  <div><b>ONNX</b><span>runs models from PyTorch and Hugging Face</span></div>
+</div>
 
 <h2 id="a-network-is-a-function">A network is a function</h2>
 <p>Think of a <a href="getting-started/glossary.html#neural-network"><u>neural network</u></a> as a function. You give it numbers, the <a href="getting-started/glossary.html#input"><u>inputs</u></a> (a position, a health value, "is the door open"), and it gives numbers back, the <a href="getting-started/glossary.html#output"><u>outputs</u></a> (a direction, a choice, yes or no).</p>
 <p>The difference from a function you write by hand: nobody writes its rules. The network finds them by <a href="getting-started/glossary.html#training"><u>training</u></a>, which means adjusting its inner numbers a little at a time until its answers are good. Asking a network for an answer is called <a href="getting-started/glossary.html#inference"><u>inference</u></a>. A brain can answer while it learns, or only answer once it has learned.</p>
 
 <h2>The main parts</h2>
+<div class="ov-split">
+<div>
 <ul>
   <li><b>Brain</b>: the network and everything around it (inputs, outputs, how it learns, where it runs). Add a <code>NeuralBrainComponent</code> to a GameObject with <code>Add Component &rsaquo; NeuralNet Pro &rsaquo; NeuralBrain</code> and set it up in the Inspector. See <a href="components/neural-brain.html"><u>NeuralBrain</u></a>.</li>
   <li><b>Agents</b>: your scripts that use a brain in the game. An agent tells the brain what it observes, gets the answer and acts on it, every time it runs (by default once per physics step). Several agents can share one brain. See <a href="components/agent.html"><u>Agent</u></a>.</li>
@@ -65,16 +80,29 @@
   <li><b>Trainers</b>: the trainer decides what the brain learns from. The Imitation Trainer learns from examples with the right answer, the Autoencoder Trainer from data alone, and the reinforcement learning trainers (PPO and others) from rewards. See <a href="neural-network/learning/index.html"><u>Learning</u></a>.</li>
   <li><b>Advanced Inference</b>: a brain mode that runs an <code>.onnx</code> model made elsewhere, like a function, without training. It needs the optional Unity Inference Engine package. See <a href="advanced-inference/index.html"><u>Advanced Inference</u></a>.</li>
 </ul>
+</div>
+<figure><img src="components/img/brain-overview.png" alt="A NeuralBrain in the Inspector: Setup, Network, Architecture and Training sections"><figcaption>A brain in the Inspector</figcaption></figure>
+</div>
 <p>You can also call a brain straight from code, with no agent: <code>brain.Input()</code>, then <code>brain.Run</code> or <code>await brain.RunAsync</code>. See <a href="components/brain-as-function.html"><u>Brain as a Function</u></a>.</p>
 
 <h2>Where do you want to start?</h2>
-<div class="features">
-  <a class="feature" href="getting-started/index.html"><h3>I am new to machine learning</h3><p>Install the package, train a first brain in a few minutes and learn the words.</p></a>
-  <a class="feature" href="neural-network/learning/supervised/index.html"><h3>I have examples with answers</h3><p>Supervised learning: teach a brain from examples that come with the right answer.</p></a>
-  <a class="feature" href="neural-network/learning/reinforcement/index.html"><h3>I want a character that learns</h3><p>Reinforcement learning: agents that learn by trying and being rewarded.</p></a>
-  <a class="feature" href="advanced-inference/index.html"><h3>I want to run a ready-made model</h3><p>Run an <code>.onnx</code> model, or install one from Hugging Face.</p></a>
-  <a class="feature" href="samples/index.html"><h3>I want to see it working</h3><p>Sample scenes: logic gates, drawing recognition, racing cars, speech and more.</p></a>
-  <a class="feature" href="common-problems/index.html"><h3>Something does not work</h3><p>The problems people run into most often, and how to fix them.</p></a>
+<div class="features ov-cards">
+  <a class="feature ov-card" href="getting-started/index.html"><img src="samples/img/logic-operation-cards.png" alt=""><h3>I am new to machine learning</h3><p>Install the package, train a first brain in a few minutes and learn the words.</p></a>
+  <a class="feature ov-card" href="neural-network/learning/supervised/index.html"><img src="samples/img/number-recognition.png" alt=""><h3>I have examples with answers</h3><p>Supervised learning: teach a brain from examples that come with the right answer.</p></a>
+  <a class="feature ov-card" href="neural-network/learning/reinforcement/index.html"><img src="samples/img/racing-2d-game-view.png" alt=""><h3>I want a character that learns</h3><p>Reinforcement learning: agents that learn by trying and being rewarded.</p></a>
+  <a class="feature ov-card" href="advanced-inference/index.html"><img src="advanced-inference/img/hf-window.png" alt=""><h3>I want to run a ready-made model</h3><p>Run an <code>.onnx</code> model, or install one from Hugging Face.</p></a>
+  <a class="feature ov-card" href="samples/index.html"><img src="samples/img/balancing-game-view.png" alt=""><h3>I want to see it working</h3><p>Sample scenes: logic gates, drawing recognition, racing cars, speech and more.</p></a>
+  <a class="feature ov-card" href="common-problems/index.html"><img src="training/img/training-overview.png" alt=""><h3>Something does not work</h3><p>The problems people run into most often, and how to fix them.</p></a>
+</div>
+
+<h2 id="in-action">See it in action</h2>
+<div class="ov-gallery">
+  <a href="samples/ping-pong.html"><img src="samples/img/ping-pong-game-view.png" alt="Ping Pong sample" loading="lazy"><b>Ping Pong</b><span>Paddles that learn from rewards</span></a>
+  <a href="samples/shape-recognition.html"><img src="samples/img/shape-recognition.png" alt="Shape Recognition sample" loading="lazy"><b>Shape Recognition</b><span>Draw a shape, the brain names it</span></a>
+  <a href="samples/attention.html"><img src="samples/img/attention-entity.png" alt="Attention sample" loading="lazy"><b>Attention</b><span>Pick the most valuable entity</span></a>
+  <a href="samples/image-autoencoder.html"><img src="samples/img/image-autoencoder.png" alt="Image Autoencoder sample" loading="lazy"><b>Image Autoencoder</b><span>Squeeze a picture, then rebuild it</span></a>
+  <a href="samples/path-finding.html"><img src="samples/img/path-finding-game-view.png" alt="Path Finding sample" loading="lazy"><b>Path Finding</b><span>An agent learns its way to the goal</span></a>
+  <a href="samples/neural-texture.html"><img src="samples/img/neural-texture-split.png" alt="Neural Texture sample" loading="lazy"><b>Neural Texture</b><span>Textures stored as a small network</span></a>
 </div>
 
 <h2>Quick answers</h2>

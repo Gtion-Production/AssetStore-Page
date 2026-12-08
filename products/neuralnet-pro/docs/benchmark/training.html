@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Training Speed &ndash; NeuralNet Pro Documentation</title>
 <link rel="icon" type="image/png" href="../../../../assets/logo/favicon.png">
-<meta name="description" content="How fast a dataset trains on Burst jobs and on the GPU, for plain networks and layer stacks, and the rules Automatic takes from it.">
+<meta name="description" content="How fast a dataset trains on Burst jobs and on the GPU.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;700&family=Poppins:wght@600;700&display=optional" rel="stylesheet">
 <link rel="stylesheet" href="../../../../assets/css/product.css">
@@ -50,84 +50,46 @@
         </aside>
         <article class="doc-body">
 <h1>Training Speed</h1>
-<p class="lead muted">How fast a dataset trains on Burst jobs and on the GPU, for plain networks and layer stacks, and the rules Automatic takes from it.</p>
-<p>These measurements are behind the <b>Automatic</b> setting of <a href="../training/execution.html"><u>Training Execution Mode</u></a>. They time Backpropagation training a <a href="../getting-started/glossary.html#dataset"><u>dataset</u></a>: the trainer alone, without the agents, the Training Monitor or saving.</p>
-
-<h2 id="setup">Setup</h2>
-<table>
-  <tr><th></th><th></th></tr>
-  <tr><td>Dates</td><td>2026-11-28 (Burst split), 2026-12-05 (GPU trainers)</td></tr>
-  <tr><td>Machine</td><td>AMD Ryzen 7 5800H laptop, 8 cores / 16 threads (15 job worker threads); NVIDIA GeForce RTX 3060 Laptop GPU, 6 GB, Direct3D 12</td></tr>
-  <tr><td>Unity</td><td>6000.6.8f1, measured in the Editor</td></tr>
-  <tr><td>Optimizer</td><td>Adam</td></tr>
-  <tr><td>Repeats</td><td>One run per cell: differences under about 10 percent are noise</td></tr>
-</table>
-<div class="note">Editor timings on one laptop, so read them as relative. A real game also runs agents, rendering and other jobs at the same time, so expect smaller gaps there. A stronger GPU, or a CPU with fewer cores, makes the GPU pay off sooner.</div>
+<p class="lead muted">How fast a dataset trains on Burst jobs and on the GPU.</p>
+<p>These measurements compare the two hardware choices of <a href="../training/execution.html"><u>Training Execution Mode</u></a>. They time Backpropagation training a <a href="../getting-started/glossary.html#dataset"><u>dataset</u></a> with the trainer alone, without the agents, the Training Monitor or saving. The test machine and the networks are listed under <a href="#test-setup"><u>Test setup</u></a> at the end of the page.</p>
 
 <h2 id="dense">Plain networks: Burst jobs against the GPU</h2>
-<p>Milliseconds to train one <a href="../getting-started/glossary.html#epoch"><u>epoch</u></a> of 4,096 samples (lower is faster), including scheduling and handing the new weights back to the network. Measured 2026-12-05.</p>
+<p>Milliseconds to train one <a href="../getting-started/glossary.html#epoch"><u>epoch</u></a> of 4,096 samples (lower is faster), including scheduling and handing the new weights back to the network. The trainer runs the whole epoch at once here, with no frame budget. Measured 2026-12-08.</p>
 <table>
   <tr><th>Network</th><th>Weights</th><th>Batch</th><th>Job Burst</th><th>Compute Shader</th><th>GPU speed-up</th></tr>
-  <tr><td><code>24-64-64-8</code></td><td>6,144</td><td>256</td><td><b>3.4</b></td><td>7.0</td><td>0.5x</td></tr>
-  <tr><td><code>24-64-64-8</code></td><td>6,144</td><td>1024</td><td><b>2.1</b></td><td>3.8</td><td>0.55x</td></tr>
-  <tr><td><code>128-256-256-16</code></td><td>102,400</td><td>256</td><td>20.9</td><td><b>6.5</b></td><td>3.2x</td></tr>
-  <tr><td><code>128-256-256-16</code></td><td>102,400</td><td>1024</td><td>18.9</td><td><b>6.3</b></td><td>3.0x</td></tr>
-  <tr><td><code>256-256-256-256</code></td><td>196,608</td><td>256</td><td>45.5</td><td><b>7.5</b></td><td>6.1x</td></tr>
-  <tr><td><code>512-1024-1024-64</code></td><td>1,638,400</td><td>256</td><td>1,783</td><td><b>40.9</b></td><td>44x</td></tr>
-  <tr><td><code>512-1024-1024-64</code></td><td>1,638,400</td><td>1024</td><td>1,857</td><td><b>39.0</b></td><td>48x</td></tr>
+  <tr><td rowspan="3"><code>24-64-64-8</code></td><td rowspan="3">6,144</td><td>32</td><td>20.6 ms</td><td><b class="win">14.0 ms</b></td><td>1.5x</td></tr>
+  <tr><td>256</td><td><b class="win">3.5 ms</b></td><td>4.9 ms</td><td>0.7x</td></tr>
+  <tr><td>1,024</td><td><b class="win">2.1 ms</b></td><td>2.7 ms</td><td>0.8x</td></tr>
+  <tr><td rowspan="3"><code>128-256-256-16</code></td><td rowspan="3">102,400</td><td>32</td><td>63.7 ms</td><td><b class="win">20.4 ms</b></td><td>3.1x</td></tr>
+  <tr><td>256</td><td>23.6 ms</td><td><b class="win">5.8 ms</b></td><td>4.1x</td></tr>
+  <tr><td>1,024</td><td>20.8 ms</td><td><b class="win">6.2 ms</b></td><td>3.4x</td></tr>
+  <tr><td rowspan="3"><code>256-256-256-256</code></td><td rowspan="3">196,608</td><td>32</td><td>112 ms</td><td><b class="win">28.0 ms</b></td><td>4x</td></tr>
+  <tr><td>256</td><td>45.6 ms</td><td><b class="win">6.9 ms</b></td><td>6.6x</td></tr>
+  <tr><td>1,024</td><td>35.1 ms</td><td><b class="win">7.0 ms</b></td><td>5x</td></tr>
+  <tr><td rowspan="3"><code>512-1024-1024-64</code></td><td rowspan="3">1,638,400</td><td>32</td><td>2,115 ms</td><td><b class="win">107 ms</b></td><td>20x</td></tr>
+  <tr><td>256</td><td>1,976 ms</td><td><b class="win">34.7 ms</b></td><td>57x</td></tr>
+  <tr><td>1,024</td><td>1,599 ms</td><td><b class="win">30.3 ms</b></td><td>53x</td></tr>
+  <tr><td rowspan="3"><code>1024-2048-2048-256</code></td><td rowspan="3">6,815,744</td><td>32</td><td>10,211 ms</td><td><b class="win">350 ms</b></td><td>29x</td></tr>
+  <tr><td>256</td><td>9,242 ms</td><td><b class="win">138 ms</b></td><td>67x</td></tr>
+  <tr><td>1,024</td><td>9,000 ms</td><td><b class="win">151 ms</b></td><td>60x</td></tr>
 </table>
 <ul>
-  <li>From about 100,000 weights the GPU trains about 3 times faster, and the gap grows with the network: over 40 times at 1.6 million weights, where the Burst jobs slow down because the weights no longer fit in the CPU cache.</li>
-  <li>On a small network the GPU's fixed cost per batch dominates, and the Burst jobs win this timing.</li>
+  <li>At 100,000 to 200,000 weights the GPU trains 3 to 6.6 times faster, already at the default Batch Size of 32. The gap grows with the network: 20 to 67 times from 1.6 million weights, where the Burst jobs slow down because the weights no longer fit in the CPU cache.</li>
+  <li>On the small network the two are close. The GPU was ahead at a batch of 32 here, and the Burst jobs at 256 and 1,024.</li>
 </ul>
+<div class="note"><b>A bigger batch is faster per epoch, not faster to learn.</b> Every <a href="../getting-started/glossary.html#batch"><u>batch</u></a> ends in one weight change, and each change has a fixed cost: the optimizer updates every weight, and the jobs or the GPU are started and waited for. An epoch of 4,096 samples makes 128 weight changes at a batch of 32, but only 4 at 1,024, so it pays that cost far less often. The work per sample stays about the same. Fewer weight changes also means the network learns less per epoch. A large batch usually needs more epochs, or a higher Learning Rate, to reach the same quality. These tables measure how fast samples are processed. Batch Size is a training setting: the default of 32 usually learns well per sample.</div>
 
-<h2 id="small">Small networks with big batches</h2>
-<p>An earlier run (2026-11-28) measured steady speed instead of one epoch: thousands of samples per second (higher is faster), after a 1.2 second warm-up, for networks of three equal layers. In that run the GPU's fused path for small networks was faster than the parallel Burst jobs once the batch reached 512:</p>
+<h2 id="test-setup">Test setup</h2>
 <table>
-  <tr><th>Network</th><th>Weights</th><th>Batch</th><th>Job Burst, parallel</th><th>Compute Shader</th></tr>
-  <tr><td><code>16-16-16</code></td><td>512</td><td>32</td><td><b>1,192k</b></td><td>635k</td></tr>
-  <tr><td><code>16-16-16</code></td><td>512</td><td>512</td><td>5,374k</td><td><b>8,604k</b></td></tr>
-  <tr><td><code>16-16-16</code></td><td>512</td><td>4096</td><td>7,922k</td><td><b>14,244k</b></td></tr>
-  <tr><td><code>64-64-64</code></td><td>8,192</td><td>32</td><td><b>300k</b></td><td>296k</td></tr>
-  <tr><td><code>64-64-64</code></td><td>8,192</td><td>512</td><td>1,008k</td><td><b>1,380k</b></td></tr>
+  <tr><th></th><th></th></tr>
+  <tr><td>Dates</td><td>2026-12-08</td></tr>
+  <tr><td>Machine</td><td>AMD Ryzen 7 5800H laptop, 8 cores / 16 threads (15 job worker threads); NVIDIA GeForce RTX 3060 Laptop GPU, 6 GB, Direct3D 12</td></tr>
+  <tr><td>System</td><td>Windows 11, laptop on mains power</td></tr>
+  <tr><td>Unity</td><td>6000.6.8f1, measured in the Editor</td></tr>
+  <tr><td>Optimizer</td><td>Adam</td></tr>
+  <tr><td>Repeats</td><td>Median of 5 epochs after a warm-up of at least 2 epochs and half a second (keeps the GPU at full clock speed). Differences under about 10 percent are noise</td></tr>
 </table>
-<p>The two runs measure differently (one epoch with its start-up, against steady speed after a warm-up), and they disagree for small networks with big batches. Either way the difference there is small in absolute time: a small network trains fast on both.</p>
-
-<h2 id="burst-split">Splitting a batch over the worker threads</h2>
-<p>Job Burst can train a batch in one job, or split it over the worker threads. Thousands of samples per second, 2026-11-28:</p>
-<table>
-  <tr><th>Network</th><th>Batch</th><th>One job</th><th>Split over the threads</th><th>Gain</th></tr>
-  <tr><td><code>64-64-64</code></td><td>32</td><td>264k</td><td>300k</td><td>1.1x</td></tr>
-  <tr><td><code>64-64-64</code></td><td>512</td><td>284k</td><td>1,008k</td><td>3.5x</td></tr>
-  <tr><td><code>128-128-128</code></td><td>512</td><td>93k</td><td>324k</td><td>3.5x</td></tr>
-  <tr><td><code>256-256-256</code></td><td>512</td><td>27k</td><td>114k</td><td>4.2x</td></tr>
-  <tr><td><code>256-256-256</code></td><td>4096</td><td>28k</td><td>128k</td><td>4.6x</td></tr>
-</table>
-<p>Splitting gains little at a batch of 32 and pays off clearly from about 128, more with larger batches. Job Burst splits by itself once a batch has 32 samples or more and enough work; nothing to set.</p>
-
-<h2 id="stacks">Layer stacks</h2>
-<p>A layer stack trains on the CPU worker threads or on the GPU. Milliseconds per epoch, 2026-12-05.</p>
-<h3>Residual network</h3>
-<p>Three blocks of (LayerNorm, Dense, ReLU, Dense, Add), batch 256, 2,048 samples per epoch.</p>
-<table>
-  <tr><th>Width</th><th>Parameters</th><th>CPU threads</th><th>GPU</th><th>GPU speed-up</th></tr>
-  <tr><td>64</td><td>30k</td><td><b>26.6</b></td><td>29.5</td><td>0.9x</td></tr>
-  <tr><td>256</td><td>466k</td><td>685</td><td><b>66</b></td><td>10x</td></tr>
-  <tr><td>512</td><td>1.85M</td><td>2,844</td><td><b>51</b></td><td>56x</td></tr>
-  <tr><td>1024</td><td>7.4M</td><td>11,277</td><td><b>147</b></td><td>77x</td></tr>
-</table>
-<h3>Transformer</h3>
-<p>16 <a href="../getting-started/glossary.html#token"><u>tokens</u></a>, two <a href="../getting-started/glossary.html#attention"><u>attention</u></a> blocks, batch 128, 1,024 samples per epoch.</p>
-<table>
-  <tr><th>Token width</th><th>Parameters</th><th>CPU threads</th><th>GPU</th><th>GPU speed-up</th></tr>
-  <tr><td>32</td><td>26k</td><td>128.6</td><td><b>37.7</b></td><td>3.4x</td></tr>
-  <tr><td>64</td><td>101k</td><td>301.8</td><td><b>44.9</b></td><td>6.7x</td></tr>
-  <tr><td>128</td><td>399k</td><td>861.4</td><td><b>103.9</b></td><td>8.3x</td></tr>
-</table>
-<p>The residual stack breaks even at about 30,000 parameters. A transformer gains from the GPU already at 26,000, because attention does a lot of work per parameter. The GPU epoch never went below about 30 ms here (about 38 ms for the transformer): each batch takes many small GPU dispatches.</p>
-
-<h2 id="automatic">What Automatic does with this</h2>
-<p>Automatic turns these numbers into size and batch limits, with the GPU from about 100,000 weights and a batch of 64; the small-network rule (batch 128 or more) comes from the 2026-11-28 run, which the 2026-12-05 epoch timing did not confirm. The full rules are on <a href="../training/execution.html#automatic"><u>How Automatic decides</u></a>.</p>
+<div class="note">Editor timings on one laptop, so read them as relative. A real game also runs agents, rendering and other jobs at the same time, so expect smaller gaps there. A stronger GPU, or a CPU with fewer cores, makes the GPU pay off sooner.</div>
           <div class="pager"><a href="inference.html"><small>Previous</small>Inference Speed</a><a class="next" href="compare.html"><small>Next</small>Compare</a></div>
         </article>
       </div>

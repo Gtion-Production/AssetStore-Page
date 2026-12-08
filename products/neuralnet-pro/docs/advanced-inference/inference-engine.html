@@ -64,7 +64,7 @@
 </ul>
 <h2 id="what-does-not">What works without it</h2>
 <ul>
-  <li>Building and <a href="../getting-started/glossary.html#training"><u>training</u></a> your own networks: dense networks on Main Thread, Parallel Thread, Job Burst and Compute Shader, and every trainer.</li>
+  <li>Building and <a href="../getting-started/glossary.html#training"><u>training</u></a> your own networks: dense networks on Main Thread, Job Burst and Compute Shader, and every trainer.</li>
   <li>Layer stacks, including memory (GRU) layers. When the package is installed, a layer stack without memory runs on the engine for <a href="../getting-started/glossary.html#inference"><u>inference</u></a>; without it, the same stack runs on NeuralNet Pro's own code. The answers are the same (up to rounding); only the speed differs.</li>
   <li>Agents, datasets, the Training Monitor and <code>.gnn3</code> model files.</li>
   <li>All other inputs: primitives, transforms, rays and sensors, text, audio (including <b>Speech features</b>) and <b>Image/Raw Pixels</b>, which resizes the picture on the GPU without a model.</li>

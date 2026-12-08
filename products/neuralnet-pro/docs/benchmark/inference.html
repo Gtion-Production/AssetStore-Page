@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Inference Speed &ndash; NeuralNet Pro Documentation</title>
 <link rel="icon" type="image/png" href="../../../../assets/logo/favicon.png">
-<meta name="description" content="How long a network takes to answer: one sample, a batch of samples, every execution mode, and the GPU.">
+<meta name="description" content="How long a network takes to answer: NeuralNet Pro against other inference engines, every execution mode, and Job Burst against the GPU.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;700&family=Poppins:wght@600;700&display=optional" rel="stylesheet">
 <link rel="stylesheet" href="../../../../assets/css/product.css">
@@ -50,105 +50,159 @@
         </aside>
         <article class="doc-body">
 <h1>Inference Speed</h1>
-<p class="lead muted">How long a network takes to answer: one sample, a batch of samples, every execution mode, and the GPU.</p>
-<p><a href="../getting-started/glossary.html#inference"><u>Inference</u></a> means running a trained network to get an answer. This page measures it for dense networks (layers of nodes) with random weights. For which mode to pick, see <a href="execution-modes.html"><u>Execution Modes</u></a>.</p>
+<p class="lead muted">How long a network takes to answer: NeuralNet Pro against other inference engines, every execution mode, and Job Burst against the GPU.</p>
+<p><a href="../getting-started/glossary.html#inference"><u>Inference</u></a> means running a trained network to get an answer. This page measures it for dense networks (layers of nodes) with random weights. For which mode to pick, see <a href="execution-modes.html"><u>Execution Modes</u></a>. The test machine and the networks are listed under <a href="#test-setup"><u>Test setup</u></a> at the end of the page.</p>
 
-<h2 id="setup">Setup</h2>
+<h2 id="engines">vs Other Inference Engines</h2>
+<p>Four engines run the same dense networks: three small ones with one hidden layer (two layers of weights), the size of a typical game agent's brain, and below them four larger ones with two hidden layers. Each engine uses its own fastest setting:</p>
+<ul>
+  <li><b>NeuralNet Pro</b>: Job Burst, its default and fastest CPU mode (32-bit weights).</li>
+  <li><b>ONNX Runtime</b>: Microsoft's engine, run from Python outside Unity. The faster of 1 thread and all threads, with the 9.3 microseconds that each call from Python costs taken off.</li>
+  <li><b>Unity Inference Engine</b>: Unity's own engine, in the Editor like NeuralNet Pro, the faster of its CPU and GPU modes.</li>
+  <li><b>NumPy</b>: plain matrix maths in Python (OpenBLAS), the faster of 1 thread and all threads. Python's own cost per call is part of using NumPy, so it stays in.</li>
+</ul>
+
+<h3 id="engines-one">One answer</h3>
+<p>Microseconds per call (µs; 1,000 µs = 1 ms), lower is faster.</p>
+<table>
+  <tr><th>Network</th><th>NeuralNet Pro</th><th>ONNX Runtime</th><th>Unity Inference Engine</th><th>NumPy</th></tr>
+  <tr><td><code>8-16-4</code></td><td><b class="win">0.16 µs</b> (CPU)</td><td>1.8 µs (CPU)</td><td>21 µs (CPU)</td><td>6.2 µs (CPU)</td></tr>
+  <tr><td><code>24-32-8</code></td><td><b class="win">0.19 µs</b> (CPU)</td><td>2.0 µs (CPU)</td><td>20 µs (CPU)</td><td>6.4 µs (CPU)</td></tr>
+  <tr><td><code>24-64-8</code></td><td><b class="win">0.26 µs</b> (CPU)</td><td>1.9 µs (CPU)</td><td>25 µs (CPU)</td><td>6.4 µs (CPU)</td></tr>
+  <tr><td><code>24-64-64-8</code></td><td><b class="win">0.5 µs</b> (CPU)</td><td>3.2 µs (CPU)</td><td>31 µs (CPU)</td><td>10.0 µs (CPU)</td></tr>
+  <tr><td><code>128-256-256-16</code></td><td><b class="win">6.2 µs</b> (CPU)</td><td>11.8 µs (CPU)</td><td>94 µs (CPU)</td><td>15.9 µs (CPU)</td></tr>
+  <tr><td><code>256-256-256-256</code></td><td><b class="win">13.3 µs</b> (CPU)</td><td>16.6 µs (CPU)</td><td>103 µs (CPU)</td><td>22.9 µs (CPU)</td></tr>
+  <tr><td><code>512-1024-1024-64</code></td><td><b class="win">70.8 µs</b> (CPU)</td><td>75.1 µs (CPU)</td><td>217 µs (CPU)</td><td>103.8 µs (CPU)</td></tr>
+</table>
+
+<h3 id="engines-batch">64 answers in one call</h3>
+<p>Microseconds per call (µs; 1,000 µs = 1 ms), lower is faster. NeuralNet Pro decides by itself whether a batch runs on the calling thread (small batches) or is spread over the worker threads (larger ones); there is nothing to set.</p>
+<table>
+  <tr><th>Network</th><th>NeuralNet Pro</th><th>ONNX Runtime</th><th>Unity Inference Engine</th><th>NumPy</th></tr>
+  <tr><td><code>8-16-4</code></td><td><b class="win">2.6 µs</b> (CPU)</td><td>3.7 µs (CPU)</td><td>55 µs (CPU)</td><td>10.5 µs (CPU)</td></tr>
+  <tr><td><code>24-32-8</code></td><td><b class="win">3.3 µs</b> (CPU)</td><td>5.5 µs (CPU)</td><td>56 µs (CPU)</td><td>11.9 µs (CPU)</td></tr>
+  <tr><td><code>24-64-8</code></td><td><b class="win">5.1 µs</b> (CPU)</td><td>9.2 µs (CPU)</td><td>60 µs (CPU)</td><td>15.0 µs (CPU)</td></tr>
+  <tr><td><code>24-64-64-8</code></td><td><b class="win">11.6 µs</b> (CPU)</td><td>16.2 µs (CPU)</td><td>101 µs (CPU)</td><td>28.6 µs (CPU)</td></tr>
+  <tr><td><code>128-256-256-16</code></td><td><b class="win">57 µs</b> (CPU)</td><td>109.5 µs (CPU)</td><td>270 µs (CPU)</td><td>199.1 µs (CPU)</td></tr>
+  <tr><td><code>256-256-256-256</code></td><td><b class="win">91 µs</b> (CPU)</td><td>194.6 µs (CPU)</td><td>433 µs (CPU)</td><td>355.0 µs (CPU)</td></tr>
+  <tr><td><code>512-1024-1024-64</code></td><td><b class="win">531 µs</b> (CPU)</td><td>773.1 µs (CPU)</td><td>1,203 µs (GPU)</td><td>1,572.7 µs (CPU)</td></tr>
+</table>
+<p>On the small networks almost all of the time is the fixed cost of a call, not the arithmetic, and that is where the gap is widest. On the larger ones the arithmetic takes over and the engines come closer: for one answer on <code>512-1024-1024-64</code>, NeuralNet Pro and ONNX Runtime are about level. NeuralNet Pro's figures include its own call cost from C#, while ONNX Runtime's Python call cost (about 9 µs) is taken off. Unity Inference Engine's CPU mode was its faster one everywhere except 64 answers on <code>512-1024-1024-64</code>, where its GPU mode was faster.</p>
+
+<h3 id="why-faster">Why NeuralNet Pro is faster here</h3>
+<p>NeuralNet Pro is a small inference and training module built for one job: the networks it creates and trains itself. A general engine is built to run any model, and pays for that on every call.</p>
+<ul>
+  <li><b>One compiled pass.</b> A network of up to 1,000,000 weights runs as a single Burst-compiled pass on the calling thread, with no graph to walk and no job to schedule.</li>
+  <li><b>Nothing to set up per call.</b> A general engine prepares each call for an arbitrary graph (convolutions, attention, imported models). On a small network that fixed cost is larger than the work itself.</li>
+  <li><b>Inside the game.</b> It runs in the game's own C# and Burst code, next to the trainer that changes its weights.</li>
+</ul>
+<p class="note">The other side: ONNX Runtime and Inference Engine run models NeuralNet Pro does not, such as convolutional networks and imported ONNX files. For those they are the right tool, and NeuralNet Pro hands them to Inference Engine through <a href="../advanced-inference/index.html"><u>Advanced Inference</u></a>.</p>
+
+<h2 id="single">Job Burst: one answer at a time</h2>
+<p>Microseconds per call, lower is faster.</p>
+<table>
+  <tr><th>Network</th><th>Job Burst</th><th>Job Burst, half-precision weights</th></tr>
+  <tr><td><code>24-64-64-8</code></td><td>0.5</td><td>0.5</td></tr>
+  <tr><td><code>128-256-256-16</code></td><td>6.2</td><td><b class="win">4.2</b></td></tr>
+  <tr><td><code>256-256-256-256</code></td><td>13.3</td><td><b class="win">8.3</b></td></tr>
+  <tr><td><code>512-1024-1024-64</code></td><td>70.8</td><td><b class="win">63.8</b></td></tr>
+</table>
+<p>Up to 1,000,000 weights, a single RunImmediate call on Job Burst runs as one direct Burst call on the calling thread, with no job to schedule (a single agent's Run() is still scheduled as a job, see <a href="../components/agent.html#timing"><u>Agent</u></a>). Above that, it runs one job per layer spread over the worker threads, which wins from about 1.6 million weights.</p>
+<p>Half-precision weights (the <code>HalfWeights</code> property of the Job Burst and Compute Shader networks, set from code, off by default) store each weight in 16 bits instead of 32. They are about 1.5 to 1.6 times faster on the 128- and 256-wide networks, about 1.1 times on the 512-wide one, and change nothing on tiny ones. The answers differ slightly (about 3e-4 to 4.5e-4 relative on these random networks), so check an important model on its own data first.</p>
+
+<h2 id="modes">Every execution mode</h2>
+<p>Milliseconds per frame. <b>1 agent</b> is a single call. <b>64 agents, one batch</b> is one frame with 64 decisions answered together, as agents sharing a brain are. <b>64 agents, one by one</b> is 64 separate calls. This run used Tanh hidden layers and a Softmax output, so compare the rows of this table with each other, not with the tables above.</p>
+<table class="modes-table">
+  <tr><th>Network</th><th>Engine</th><th>Mode</th><th>1 agent</th><th>64 agents, one batch</th><th>64 agents, one by one</th></tr>
+  <tr class="group"><td rowspan="4"><code>24-64-64-8</code></td><td rowspan="2">NeuralNet Pro</td><td>Job Burst (CPU)</td><td><b class="win">0.002</b></td><td><b class="win">0.017</b></td><td>0.096</td></tr>
+  <tr><td>Compute Shader (GPU)</td><td>0.337</td><td>0.506</td><td>30.180</td></tr>
+  <tr class="engine"><td rowspan="2">Unity Inference Engine</td><td>CPU</td><td>0.053</td><td>0.123</td><td>3.461</td></tr>
+  <tr><td>GPU</td><td>0.549</td><td>0.875</td><td>29.369</td></tr>
+  <tr class="group"><td rowspan="4"><code>128-256-256-16</code></td><td rowspan="2">NeuralNet Pro</td><td>Job Burst (CPU)</td><td><b class="win">0.009</b></td><td><b class="win">0.067</b></td><td>0.726</td></tr>
+  <tr><td>Compute Shader (GPU)</td><td>0.364</td><td>0.842</td><td>32.287</td></tr>
+  <tr class="engine"><td rowspan="2">Unity Inference Engine</td><td>CPU</td><td>0.111</td><td>0.321</td><td>7.113</td></tr>
+  <tr><td>GPU</td><td>0.974</td><td>1.013</td><td>35.620</td></tr>
+  <tr class="group"><td rowspan="4"><code>256-256-256-256</code></td><td rowspan="2">NeuralNet Pro</td><td>Job Burst (CPU)</td><td><b class="win">0.016</b></td><td><b class="win">0.104</b></td><td>1.126</td></tr>
+  <tr><td>Compute Shader (GPU)</td><td>0.363</td><td>1.402</td><td>28.969</td></tr>
+  <tr class="engine"><td rowspan="2">Unity Inference Engine</td><td>CPU</td><td>0.120</td><td>0.485</td><td>7.413</td></tr>
+  <tr><td>GPU</td><td>0.946</td><td>1.199</td><td>34.410</td></tr>
+  <tr class="group"><td rowspan="4"><code>512-1024-1024-64</code></td><td rowspan="2">NeuralNet Pro</td><td>Job Burst (CPU)</td><td><b class="win">0.094</b></td><td><b class="win">0.675</b></td><td>5.538</td></tr>
+  <tr><td>Compute Shader (GPU)</td><td>0.904</td><td>1.890</td><td>28.834</td></tr>
+  <tr class="engine"><td rowspan="2">Unity Inference Engine</td><td>CPU</td><td>0.223</td><td>2.329</td><td>15.540</td></tr>
+  <tr><td>GPU</td><td>1.687</td><td>1.024</td><td>31.937</td></tr>
+</table>
+<p>Measured 2026-12-03; the Job Burst rows were measured again on 2026-12-08, after the batch path and single calls were made faster. The Compute Shader batch kernels were rewritten two days after the first run, and the GPU was measured again on 2026-12-08 with a warm-up and repeats. The next section has those numbers; use them instead of the Compute Shader rows here.</p>
+
+<h2 id="gpu">Job Burst against the GPU (Compute Shader)</h2>
+<p>Measured 2026-12-08. Every cell is the median of 7 timed blocks, after a warm-up that brings the GPU up to full clock speed. The whole sweep ran twice. Most cells agreed within about 15%; 13 of 50 differed by up to about 1.6 times, and one cell that read 10 ms in the first run and 1.1 ms in the second uses the second run. Treat the speed-ups as rough: a gap under about 1.5 times can flip between runs. The Job Burst column was measured again later that day, after the batch path and single calls were made faster (median of 7 timed blocks). ReLU hidden layers, linear output, random weights.</p>
+
+<p>Agents that share a brain are answered in one batch, and the frame waits until the answers are back (<code>RunBatchImmediate</code>). On the GPU that wait includes sending the inputs, running the network and copying the answers back to the CPU. Batch 1 is a single <code>RunImmediate</code> call. Microseconds per call, lower is faster. One call answers the whole batch: 76 at batch 1,024 is 76 microseconds for all 1,024 samples.</p>
+<table>
+  <tr><th>Network</th><th>Batch</th><th>Job Burst</th><th>Compute Shader</th><th>Faster</th></tr>
+  <tr><td rowspan="5"><code>24-64-64-8</code></td><td>1</td><td><b class="win">0.5</b></td><td>350</td><td>Job Burst, about 700x</td></tr>
+  <tr><td>64</td><td><b class="win">11.6</b></td><td>383</td><td>Job Burst, about 33x</td></tr>
+  <tr><td>256</td><td><b class="win">47</b></td><td>229</td><td>Job Burst, about 4.9x</td></tr>
+  <tr><td>1,024</td><td><b class="win">76</b></td><td>260</td><td>Job Burst, about 3.4x</td></tr>
+  <tr><td>4,096</td><td><b class="win">188</b></td><td>442</td><td>Job Burst, about 2.4x</td></tr>
+  <tr><td rowspan="5"><code>128-256-256-16</code></td><td>1</td><td><b class="win">6.1</b></td><td>187</td><td>Job Burst, about 31x</td></tr>
+  <tr><td>64</td><td><b class="win">57</b></td><td>348</td><td>Job Burst, about 6x</td></tr>
+  <tr><td>256</td><td><b class="win">122</b></td><td>292</td><td>Job Burst, about 2.4x</td></tr>
+  <tr><td>1,024</td><td><b class="win">374</b></td><td>532</td><td>Job Burst, about 1.4x</td></tr>
+  <tr><td>4,096</td><td>1,575</td><td><b class="win">1,331</b></td><td>GPU, about 1.2x</td></tr>
+  <tr><td rowspan="5"><code>256-256-256-256</code></td><td>1</td><td><b class="win">12.8</b></td><td>192</td><td>Job Burst, about 15x</td></tr>
+  <tr><td>64</td><td><b class="win">91</b></td><td>381</td><td>Job Burst, about 4.2x</td></tr>
+  <tr><td>256</td><td><b class="win">216</b></td><td>683</td><td>Job Burst, about 3.2x</td></tr>
+  <tr><td>1,024</td><td><b class="win">710</b></td><td>1,968</td><td>Job Burst, about 2.8x</td></tr>
+  <tr><td>4,096</td><td><b class="win">3,474</b></td><td>5,374</td><td>Job Burst, about 1.5x</td></tr>
+  <tr><td rowspan="5"><code>512-1024-1024-64</code></td><td>1</td><td><b class="win">64</b></td><td>290</td><td>Job Burst, about 4.5x</td></tr>
+  <tr><td>64</td><td>531</td><td>488</td><td>Level (GPU about 10% ahead)</td></tr>
+  <tr><td>256</td><td>1,601</td><td><b class="win">993</b></td><td>GPU, about 1.6x</td></tr>
+  <tr><td>1,024</td><td>6,098</td><td><b class="win">3,049</b></td><td>GPU, about 2x</td></tr>
+  <tr><td>4,096</td><td>23,835</td><td><b class="win">17,045</b></td><td>GPU, about 1.4x</td></tr>
+  <tr><td rowspan="5"><code>1024-2048-2048-256</code></td><td>1</td><td>462</td><td><b class="win">360</b></td><td>GPU, about 1.3x</td></tr>
+  <tr><td>64</td><td>2,376</td><td><b class="win">1,091</b></td><td>GPU, about 2.2x</td></tr>
+  <tr><td>256</td><td>7,435</td><td><b class="win">3,457</b></td><td>GPU, about 2.2x</td></tr>
+  <tr><td>1,024</td><td>29,479</td><td><b class="win">12,272</b></td><td>GPU, about 2.4x</td></tr>
+  <tr><td>4,096</td><td>126,897</td><td><b class="win">52,310</b></td><td>GPU, about 2.4x</td></tr>
+</table>
+<p>Two costs decide these rows:</p>
+<ul>
+  <li><b>The wait.</b> A call that waits for the GPU costs about 0.2 to 0.4 ms however small the network is. A small network on Job Burst answers in far less, so the GPU only catches up when the batch is big enough to fill that time: about 4,000 samples for <code>128-256-256-16</code> (and not at all for <code>24-64-64-8</code> up to 4,096), about 64 for the 1.6-million-weight network, and a single sample for the 6.8-million-weight one.</li>
+  <li><b>Copying the answers back.</b> Every answer value travels from the GPU back to the CPU. <code>256-256-256-256</code> has 256 outputs, so 1,024 samples send back 262,144 values. The GPU work itself took about 0.56 ms there, and the copy about 1.4 ms more, which is why this network never pulls ahead. A network with few outputs gains much more from the GPU.</li>
+</ul>
+
+<h2 id="conclusions">What to take from it</h2>
+<ul>
+  <li><b>Job Burst is the right default for agents.</b> With the answer awaited it is ahead on every network below about a million weights up to groups of at least 1,000 agents, and it answers a small network in under a microsecond.</li>
+  <li><b>The GPU wins on big networks.</b> At 1.6 million weights it is level at groups of 64 and ahead from 256 (about 1.4 to 2 times), and at 6.8 million weights it is ahead even for a single answer (about 1.3 times, and 2.2 to 2.4 times for groups of 64 and up).</li>
+  <li><b>Crowds of small networks stay on the CPU.</b> At 4,096 agents per frame the GPU was about 1.2 times faster on <code>128-256-256-16</code>, and slower on the two other small networks. Try the GPU for a crowd only when it is very large and the network has few outputs.</li>
+  <li><b>Batching pays off on every mode.</b> 64 agents in one batch cost 6 to 60 times less than 64 separate calls. Agents that share a brain get this automatically.</li>
+  <li><b>Inference Engine is for models NeuralNet Pro does not run itself.</b> For a plain dense network, Job Burst or Compute Shader is faster.</li>
+  <li><b>Against other inference engines,</b> each at its fastest setting, NeuralNet Pro was the fastest of the four in every case on agent-sized networks: about 7 to 11 times faster than ONNX Runtime for one answer on agent-sized networks (about level on the largest one), and about 1.4 to 2.1 times faster for a batch of 64. ONNX Runtime and NumPy ran from Python and NeuralNet Pro from the Editor, so treat this as a rough check, not a contest. See <a href="#engines"><u>vs Other Inference Engines</u></a>.</li>
+</ul>
+<h2 id="test-setup">Test setup</h2>
 <table>
   <tr><th></th><th></th></tr>
-  <tr><td>Dates</td><td>2026-12-03 (CPU tables), 2026-12-05 (GPU tables)</td></tr>
+  <tr><td>Dates</td><td>2026-12-08 (vs Other Inference Engines, Job Burst one answer at a time, the Job Burst rows of Every execution mode, Job Burst against the GPU), 2026-12-03 (the other rows of Every execution mode)</td></tr>
   <tr><td>Machine</td><td>AMD Ryzen 7 5800H laptop (8 cores / 16 threads, AVX2 and FMA); NVIDIA GeForce RTX 3060 Laptop GPU, Direct3D 12</td></tr>
+  <tr><td>System</td><td>Windows 11, laptop on mains power</td></tr>
   <tr><td>Unity</td><td>6000.6.8f1, Burst 2.0.0, measured in the Editor (not a player build)</td></tr>
   <tr><td>Networks</td><td>ReLU hidden layers and a linear output unless stated. Random weights</td></tr>
-  <tr><td>Repeats</td><td>CPU tables: median of 3 runs (runs differ by up to about 15%). GPU tables: one run per cell</td></tr>
-  <tr><td>Reference</td><td>ONNX Runtime 1.32.0 (CPU, driven from Python 3.11) on the same weights, as an outside point of comparison</td></tr>
+  <tr><td>Repeats</td><td>Measured 2026-12-08: median of 5 timed blocks (NeuralNet Pro) or of 5 runs of at least 1 s (Python engines). Measured 2026-12-03: median of 3 runs (runs differ by up to about 15%). Job Burst against the GPU: median of 7 timed blocks after a warm-up, the whole sweep run twice</td></tr>
+  <tr><td>Other engines</td><td>ONNX Runtime 1.32.0, Microsoft's ONNX engine (CPU, driven from Python 3.11, outside Unity; not Unity's Inference Engine), on the same weights. NumPy 2.4.6 with OpenBLAS (Python 3.11), same networks and method. Unity Inference Engine 2.6.1 inside the Editor</td></tr>
 </table>
 <table>
   <tr><th>Network</th><th>Weights</th></tr>
+  <tr><td><code>8-16-4</code></td><td>192 (only in vs Other Inference Engines)</td></tr>
+  <tr><td><code>24-32-8</code></td><td>1,024 (only in vs Other Inference Engines)</td></tr>
+  <tr><td><code>24-64-8</code></td><td>2,048 (only in vs Other Inference Engines)</td></tr>
   <tr><td><code>24-64-64-8</code></td><td>6,144</td></tr>
   <tr><td><code>128-256-256-16</code></td><td>102,400</td></tr>
   <tr><td><code>256-256-256-256</code></td><td>196,608</td></tr>
   <tr><td><code>512-1024-1024-64</code></td><td>1,638,400</td></tr>
+  <tr><td><code>1024-2048-2048-256</code></td><td>6,815,744 (only in the GPU section)</td></tr>
 </table>
 <div class="note">Editor timings on one laptop. Use them to compare modes, not as the speed your game will have. A player build and other hardware give other numbers.</div>
-
-<h2 id="single">One answer at a time</h2>
-<p>Microseconds per call (lower is faster), Job Burst. ONNX Runtime pays about 9.3 microseconds per call for being called from Python; the last column takes that off.</p>
-<table>
-  <tr><th>Network</th><th>Job Burst</th><th>Job Burst, half-precision weights</th><th>ONNX Runtime, 1 thread</th><th>ONNX Runtime, all threads</th><th>ONNX Runtime, 1 thread, without call cost</th></tr>
-  <tr><td><code>24-64-64-8</code></td><td><b>1.7</b></td><td>1.6</td><td>12.5</td><td>13.4</td><td>3.2</td></tr>
-  <tr><td><code>128-256-256-16</code></td><td><b>7.0</b></td><td>5.0</td><td>21.6</td><td>21.1</td><td>12.3</td></tr>
-  <tr><td><code>256-256-256-256</code></td><td><b>13.7</b></td><td>9.1</td><td>30.8</td><td>25.9</td><td>21.5</td></tr>
-  <tr><td><code>512-1024-1024-64</code></td><td><b>74.9</b></td><td>59.2</td><td>126.7</td><td>84.4</td><td>117.4</td></tr>
-</table>
-<p>Up to 1,000,000 weights, a single RunImmediate call on Job Burst runs as one pass on the calling thread, with no job scheduling (a single agent's Run() is still scheduled as a job, see <a href="../components/agent.html#timing"><u>Agent</u></a>). Above that, it runs one job per layer spread over the worker threads, which wins from about 1.6 million weights.</p>
-<p>Half-precision weights (the <code>HalfWeights</code> property of the Job Burst and Compute Shader networks, set from code, off by default) store each weight in 16 bits instead of 32. They are about 1.3 to 1.5 times faster from 128-wide networks up, and change nothing on tiny ones. The answers differ slightly (about 3e-4 to 4.5e-4 relative on these random networks), so check an important model on its own data first.</p>
-
-<h2 id="batch">A batch of 64 answers</h2>
-<p>Microseconds for 64 samples in one call (<code>RunBatchImmediate</code>). Job Burst runs small batches on the calling thread and spreads larger ones over the worker threads by itself.</p>
-<table>
-  <tr><th>Network</th><th>Job Burst, all workers</th><th>Job Burst, one thread</th><th>ONNX Runtime, 1 thread</th><th>ONNX Runtime, all threads</th></tr>
-  <tr><td><code>24-64-64-8</code></td><td>48.5</td><td><b>22.3</b></td><td>26.3</td><td>29.8</td></tr>
-  <tr><td><code>128-256-256-16</code></td><td><b>81.2</b></td><td>134.2</td><td>162.3</td><td>118.8</td></tr>
-  <tr><td><code>256-256-256-256</code></td><td><b>122.5</b></td><td>243.1</td><td>276.7</td><td>203.9</td></tr>
-  <tr><td><code>512-1024-1024-64</code></td><td><b>603.8</b></td><td>1,987.8</td><td>2,186.3</td><td>782.4</td></tr>
-</table>
-<p>For the smallest network the default is the one-thread number: scheduling a tiny batch over the workers costs more than running it.</p>
-
-<h2 id="modes">Every execution mode</h2>
-<p>Milliseconds per frame. <b>1 agent</b> is a single call. <b>64 agents, one batch</b> is one frame with 64 decisions answered together, as agents sharing a brain are. <b>64 agents, one by one</b> is 64 separate calls. This run used Tanh hidden layers and a Softmax output, so compare the rows of this table with each other, not with the tables above.</p>
-<table>
-  <tr><th>Network</th><th>Mode</th><th>1 agent</th><th>64 agents, one batch</th><th>64 agents, one by one</th></tr>
-  <tr><td rowspan="4"><code>24-64-64-8</code></td><td>Job Burst</td><td><b>0.003</b></td><td><b>0.039</b></td><td>0.242</td></tr>
-  <tr><td>Inference Engine CPU</td><td>0.053</td><td>0.123</td><td>3.461</td></tr>
-  <tr><td>Compute Shader</td><td>0.337</td><td>0.506</td><td>30.180</td></tr>
-  <tr><td>Inference Engine GPU</td><td>0.549</td><td>0.875</td><td>29.369</td></tr>
-  <tr><td rowspan="4"><code>128-256-256-16</code></td><td>Job Burst</td><td><b>0.012</b></td><td><b>0.090</b></td><td>0.768</td></tr>
-  <tr><td>Inference Engine CPU</td><td>0.111</td><td>0.321</td><td>7.113</td></tr>
-  <tr><td>Compute Shader</td><td>0.364</td><td>0.842</td><td>32.287</td></tr>
-  <tr><td>Inference Engine GPU</td><td>0.974</td><td>1.013</td><td>35.620</td></tr>
-  <tr><td rowspan="4"><code>256-256-256-256</code></td><td>Job Burst</td><td><b>0.019</b></td><td><b>0.126</b></td><td>1.237</td></tr>
-  <tr><td>Inference Engine CPU</td><td>0.120</td><td>0.485</td><td>7.413</td></tr>
-  <tr><td>Compute Shader</td><td>0.363</td><td>1.402</td><td>28.969</td></tr>
-  <tr><td>Inference Engine GPU</td><td>0.946</td><td>1.199</td><td>34.410</td></tr>
-  <tr><td rowspan="4"><code>512-1024-1024-64</code></td><td>Job Burst</td><td><b>0.118</b></td><td><b>0.672</b></td><td>6.096</td></tr>
-  <tr><td>Inference Engine CPU</td><td>0.223</td><td>2.329</td><td>15.540</td></tr>
-  <tr><td>Compute Shader</td><td>0.904</td><td>1.890</td><td>28.834</td></tr>
-  <tr><td>Inference Engine GPU</td><td>1.687</td><td>1.024</td><td>31.937</td></tr>
-</table>
-<p>Measured 2026-12-03. The Compute Shader batch kernels were rewritten two days later; the next section has the new numbers.</p>
-
-<h2 id="gpu">The GPU (Compute Shader)</h2>
-<p>Measured 2026-12-05, one run per cell. Small differences (under about 50 microseconds) are noise: the same cell read 38 in one run and 63 in another.</p>
-<h3>64 agents as one batch, before and after the rewrite</h3>
-<p>Milliseconds per frame, Tanh hidden layers, Softmax output (the same setup as the table above).</p>
-<table>
-  <tr><th>Network</th><th>Compute Shader before</th><th>Compute Shader now</th><th>Job Burst (same run)</th></tr>
-  <tr><td><code>24-64-64-8</code></td><td>0.506</td><td>0.385</td><td><b>0.037</b></td></tr>
-  <tr><td><code>128-256-256-16</code></td><td>0.842</td><td>0.486</td><td><b>0.076</b></td></tr>
-  <tr><td><code>256-256-256-256</code></td><td>1.402</td><td>0.569</td><td><b>0.130</b></td></tr>
-  <tr><td><code>512-1024-1024-64</code></td><td>1.890</td><td><b>0.607</b></td><td>0.647</td></tr>
-</table>
-<h3>Where the GPU stands against Job Burst</h3>
-<table>
-  <tr><th>Case</th><th>Job Burst</th><th>Compute Shader</th><th>Faster</th></tr>
-  <tr><td>One answer, any network above</td><td>0.003 to 0.12 ms</td><td>about 0.35 ms or more</td><td>Job Burst</td></tr>
-  <tr><td><code>24-64-64-8</code>, 64 agents</td><td>0.04 ms</td><td>0.39 ms</td><td>Job Burst, about 10x</td></tr>
-  <tr><td><code>128-256-256-16</code>, 64 agents</td><td>0.08 ms</td><td>0.49 ms</td><td>Job Burst, about 6x</td></tr>
-  <tr><td><code>256-256-256-256</code>, 64 agents</td><td>0.13 ms</td><td>0.57 ms</td><td>Job Burst, about 4x</td></tr>
-  <tr><td><code>512-1024-1024-64</code>, 64 agents</td><td>0.65 ms</td><td>0.61 ms</td><td>Level (within the noise)</td></tr>
-  <tr><td><code>512-1024-1024-64</code>, 256 agents</td><td>about 1.8 ms (estimated)</td><td>about 1.0 ms</td><td>GPU, about 1.8x</td></tr>
-</table>
-<p>The Job Burst figure for 256 agents is worked out from its measured throughput, not run.</p>
-
-<h2 id="conclusions">What to take from it</h2>
-<ul>
-  <li><b>Job Burst is the right default.</b> It answers a small network in a few microseconds and was ahead of every other measured mode (Inference Engine CPU and GPU, Compute Shader) on every network up to 200,000 weights.</li>
-  <li><b>Batching pays off on every mode.</b> 64 agents in one batch cost 6 to 60 times less than 64 separate calls. Agents that share a brain get this automatically.</li>
-  <li><b>The GPU has a fixed cost.</b> Every call that waits for an answer costs about 0.3 ms or more, whatever the network. It only wins on networks of about a million weights answering groups of a few hundred.</li>
-  <li><b>Inference Engine is for models NeuralNet Pro does not run itself.</b> For a plain dense network, Job Burst is faster.</li>
-  <li>Against ONNX Runtime on the same CPU, Job Burst's default path was faster or level on every row of the single-answer and batch tables (for the smallest network the default batch path is the one-thread column). ONNX Runtime ran from Python and Job Burst from the Editor, so treat this as a rough check, not a contest.</li>
-</ul>
           <div class="pager"><a href="execution-modes.html"><small>Previous</small>Execution Modes</a><a class="next" href="training.html"><small>Next</small>Training Speed</a></div>
         </article>
       </div>

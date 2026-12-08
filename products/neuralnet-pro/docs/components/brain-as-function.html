@@ -134,7 +134,7 @@ public class EnemyDecision : MonoBehaviour
   <li><b>The values are taken at the call.</b> You can fill the same input again right after calling <code>RunAsync</code>, even before awaiting it.</li>
   <li><b>Calls take turns.</b> Several calls can wait at once. They are answered in the order you made them. A call that is cancelled while it waits is skipped.</li>
   <li><b>Cancelling.</b> Pass a <code>CancellationToken</code> (for example <code>destroyCancellationToken</code>). A cancelled call throws <code>OperationCanceledException</code> at the <code>await</code>. Disposing the brain cancels waiting calls too.</li>
-  <li><b>Sometimes it finishes at once.</b> When the network answers right away (Main Thread, Parallel Thread, or a Layer Stack run by NeuralNet Pro's own layer code, which is always the case without the Inference Engine package), when agents also use the brain, when the brain is training, or when the network has memory, <code>RunAsync</code> completes synchronously. Your code works the same either way.</li>
+  <li><b>Sometimes it finishes at once.</b> When the network answers right away (Main Thread, or a Layer Stack run by NeuralNet Pro's own layer code, which is always the case without the Inference Engine package), when agents also use the brain, when the brain is training, or when the network has memory, <code>RunAsync</code> completes synchronously. Your code works the same either way.</li>
 </ul>
 <p>Overloads: <code>RunAsync(input, output, token)</code> fills an output you keep; <code>RunAsync&lt;TOutput&gt;(input, token)</code> and <code>RunAsync(input, token)</code> return a new output.</p>
 

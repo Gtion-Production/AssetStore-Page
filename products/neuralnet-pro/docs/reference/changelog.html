@@ -68,6 +68,7 @@
   <li><b>A bare network no longer trains by itself.</b> <code>IGtionNeuralNetwork.Train</code> and <code>Evaluate</code> are removed, and <code>GtionNetwork.Create</code> no longer takes a <code>TrainerConfig</code>. To do: train through a brain (<code>brain.TrainDataset</code>) or a layer stack. See <a href="../training/low-level.html"><u>Low-Level Training</u></a>.</li>
   <li><b>The learning rate means the same for every batch size.</b> A weight change now uses the mean <a href="../getting-started/glossary.html#gradient"><u>gradient</u></a> of a <a href="../getting-started/glossary.html#batch"><u>batch</u></a> (the samples learned from before each weight change), not the sum. To do: if you tuned SGD, Momentum, RMSprop or Adagrad, raise the learning rate by about the batch size. Adam is hardly affected.</li>
   <li><b>Spelling fixes in the API.</b> <code>Continous</code> is <code>Continuous</code> and <code>RunImmidiate</code> is <code>RunImmediate</code>. To do: rename the calls.</li>
+  <li><b>The Parallel Thread execution mode is removed.</b> Job Burst does the same work on all CPU cores, faster, and runs on every platform Parallel Thread did. A brain still set to it runs on Job Burst and logs a warning; selecting it in the Inspector switches it to Job Burst. <code>ExecutionMode.ParallelThread</code> and <code>GNN_ParallelThread</code> are gone (the other <code>ExecutionMode</code> values keep their numbers). The Neural Texture Compression bake window offers Compute Shader and Burst. To do: in code, use <code>ExecutionMode.JobBurst</code>; open scenes whose brains used Parallel Thread, select those brains so the Inspector switches them, and save.</li>
 </ul>
 
 <h3 id="v2-0-0-new">New</h3>
@@ -94,7 +95,7 @@
 
 <h3 id="v2-0-0-improved">Improved</h3>
 <ul>
-  <li><b>Faster inference.</b> Job Burst answers a single sample about 2 times faster on small and mid-size networks, and runs many agents as one batch. Batched runs on the Compute Shader backend are up to about 3 times faster on large networks. See <a href="../benchmark/inference.html"><u>Inference Speed</u></a>.</li>
+  <li><b>Faster inference.</b> Job Burst runs a single answer or a small batch as one direct Burst call, with no job to schedule. An agent-sized network answers in under a microsecond, and 64 agents sharing a brain in about 3 to 5 microseconds. On these networks it is faster than ONNX Runtime, Unity Inference Engine and NumPy. It also stays ahead of the GPU up to at least 1,000 agents on networks below about a million weights. Batched runs on the Compute Shader backend are up to about 3 times faster on large networks. See <a href="../benchmark/inference.html"><u>Inference Speed</u></a>.</li>
   <li><b>Faster training.</b> Dense networks train 5 to 18 times faster on the GPU than in 1.0.x, and layer stacks (transformers and convolutions included) train on the GPU too. On the CPU, Job Burst splits a large batch over the worker threads. See <a href="../benchmark/training.html"><u>Training Speed</u></a>.</li>
   <li><b>Less garbage.</b> Collecting samples and running a training round allocate almost nothing.</li>
   <li><b>Safer files.</b> Saves replace the old file only once fully written, and a damaged model file throws an error before anything changes.</li>
@@ -103,7 +104,7 @@
 <h3 id="v2-0-0-fixed">Fixed</h3>
 <ul>
   <li>Input normalization: with <b>Stack Count</b> above 1, only the oldest frame was normalized; the saved ranges were never loaded back; one NaN input broke the range for good.</li>
-  <li>Training gave different results from run to run in Parallel Thread, Job Burst and Compute Shader modes.</li>
+  <li>Training gave different results from run to run in Job Burst and Compute Shader modes.</li>
   <li>Compute Shader: loading a model copied only part of the weights; <code>tanh</code> of a very large value gave NaN on some GPUs.</li>
   <li>Job Burst: weights started only in the 0 to 1 range.</li>
   <li>Policy trainers could lock into a wrong answer and never recover; every policy trainer now has an <a href="../getting-started/glossary.html#entropy"><u>entropy</u></a> bonus (default 0.1), a small pull that keeps the policy trying other choices instead of becoming certain too early. See <a href="../neural-network/learning/reinforcement/exploration.html"><u>Exploration and Rewards</u></a>.</li>

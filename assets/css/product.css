@@ -112,6 +112,7 @@ footer a:hover { color: #fff; }
 .toc.tree a.d2 { padding-left: 44px; font-size: 13px; }
 .toc.tree a.d3 { padding-left: 60px; font-size: 13px; }
 .toc.tree .badge { margin: 0 0 0 6px; padding: 0 6px; font-size: 9px; vertical-align: 1px; }
+.doc-body td .badge { margin: 0 0 0 6px; padding: 1px 8px; font-size: 10px; vertical-align: 1px; white-space: nowrap; text-decoration: none; color: inherit; }
 .toc.tree a.anc { color: #000; font-weight: 700; }
 .toc.tree a.cur { color: #000; font-weight: 700; border-color: var(--accent); background: #eef8ff; }
 .doc-body h1 { margin-bottom: 8px; }
@@ -150,3 +151,68 @@ html { scrollbar-gutter: stable; overflow-y: scroll; }
 #overview li { margin-bottom: 6px; }
 #overview .features { grid-template-columns: repeat(3, 1fr); }
 @media (max-width: 768px) { #overview .features { grid-template-columns: 1fr; } }
+/* Execution mode cards */
+/* Fastest result in a benchmark table: bold in the accent blue */
+.doc-body td b.win { color: var(--accent); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 3px; }
+/* Code in table cells (network shapes, API names) as large as the cell text: monospace looks smaller at the same size */
+.doc-body td code { font-size: 16px; }
+/* A cell that spans rows (a network with several agent counts) sits in the middle of its rows */
+.doc-body td[rowspan] { vertical-align: middle; }
+/* Every execution mode table: a thick line between networks, a thin dark one between NeuralNet Pro and Unity Inference Engine */
+/* Any table that groups rows under one first-column cell (a network with several batches or agent counts): a thick line between groups */
+.doc-body table:not(.modes-table) tr:has(> td:first-child[rowspan]) td { border-top: 2px solid #aaa; }
+.doc-body table.modes-table tr.group td { border-top: 2px solid #aaa; }
+.doc-body table.modes-table tr.engine td { border-top: 1px solid #999; }
+.doc-body .features.modes { display: flex; flex-wrap: wrap; justify-content: center; }
+.doc-body .features.modes > .feature { flex: 0 1 calc((100% - 24px) / 2); box-sizing: border-box; }
+@media (max-width: 640px) { .doc-body .features.modes > .feature { flex-basis: 100%; } }
+.feature .runs { font: 700 11px var(--font-heading); text-transform: uppercase; letter-spacing: .04em; color: #777; margin: 0 0 10px; }
+.feature .runs .badge { margin: 0 0 0 4px; padding: 1px 8px; font-size: 10px; color: #000; text-decoration: none; }
+.feature h3 .badge { margin: 0 0 0 6px; padding: 1px 8px; font-size: 10px; vertical-align: 2px; }
+.feature p + p { margin-top: 10px; }
+.feature .note { margin: 10px 0 0; }
+/* Cards: the text grows, so Best for and Cons sit at the bottom and line up across a row */
+.doc-body .features.modes > .feature { display: flex; flex-direction: column; }
+.doc-body .features.modes > .feature .best { margin-top: auto; }
+/* Best for: blue box; Cons: orange box */
+.feature .best { background: #eef8ff; border-left: 4px solid var(--accent); padding: 12px 16px; font-size: 14px; }
+.feature .note.cons { background: #fff4e5; border-left-color: #f59e0b; }
+
+/* NeuralNet Pro docs overview */
+.doc-body .ov-hero { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 40px; align-items: start; margin: 0 0 28px; }
+.doc-body .ov-hero-art img { display: block; width: 100%; height: auto; }
+.doc-body .ov-hero-info { display: flex; flex-direction: column; align-self: stretch; }
+.doc-body .ov-hero-info h1 { margin: 0; font: 700 clamp(24px, 2.3vw, 38px)/1.1 var(--font-heading); text-transform: uppercase; text-align: right; white-space: nowrap; }
+.doc-body .ov-bar { align-self: flex-end; margin-top: 6px; background: var(--accent); font: 700 13px var(--font-heading); text-align: center; padding: 0 24px; min-width: 60%; }
+.doc-body .ov-hero-info p { margin: 18px 0 0; font-size: 15px; line-height: 1.8; }
+.doc-body .ov-hero-info p + p { margin-top: 12px; }
+.doc-body .ov-hero-btns { align-self: flex-end; display: flex; gap: 16px; flex-wrap: wrap; justify-content: flex-end; margin-top: auto; padding-top: 20px; }
+.doc-body .ov-hero-btns a { text-decoration: none; }
+.doc-body .ov-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin: 28px 0 8px; }
+.doc-body .ov-stats > div { background: #eef8ff; border-left: 4px solid var(--accent); padding: 14px 16px; }
+.doc-body .ov-stats b { display: block; font-size: 20px; color: #000; margin-bottom: 4px; }
+.doc-body .ov-stats span { font-size: 13px; line-height: 1.4; color: #444; }
+.doc-body .ov-split { display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: 28px; align-items: start; }
+.doc-body .ov-split ul { margin-top: 0; }
+.doc-body .ov-split figure { margin: 0; }
+.doc-body .ov-split figure img { display: block; width: 100%; height: auto; border-radius: 4px; box-shadow: 0 4px 16px rgba(0,0,0,.15); }
+.doc-body .ov-split figcaption { font-size: 13px; color: #666; margin-top: 8px; text-align: center; }
+.doc-body .ov-cards .ov-card { padding: 0 0 18px; overflow: hidden; transition: border-color .2s, transform .2s, box-shadow .2s; }
+.doc-body .ov-cards .ov-card:hover { transform: translateY(-3px); box-shadow: 0 8px 20px rgba(0,0,0,.12); }
+.doc-body .ov-cards .ov-card img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: contain; background: #282828; border-bottom: 1px solid #e5e5e5; margin: 0 0 14px; }
+.doc-body .ov-cards .ov-card h3, .doc-body .ov-cards .ov-card p { padding: 0 18px; }
+.doc-body .ov-gallery { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 16px; }
+.doc-body .ov-gallery a { display: block; text-decoration: none; color: inherit; background: #fff; border: 1px solid #e5e5e5; overflow: hidden; transition: transform .2s, box-shadow .2s; }
+.doc-body .ov-gallery a:hover { transform: translateY(-3px); box-shadow: 0 8px 20px rgba(0,0,0,.12); }
+.doc-body .ov-gallery img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: contain; background: #282828; }
+.doc-body .ov-gallery b { display: block; padding: 10px 14px 2px; font-size: 15px; }
+.doc-body .ov-gallery span { display: block; padding: 0 14px 12px; font-size: 13px; color: #555; }
+@media (max-width: 900px) {
+  .doc-body .ov-stats { grid-template-columns: repeat(2, 1fr); }
+  .doc-body .ov-split { grid-template-columns: 1fr; }
+  .doc-body .ov-hero { grid-template-columns: 1fr; gap: 20px; }
+  .doc-body .ov-hero-info h1, .doc-body .ov-bar { text-align: left; align-self: flex-start; }
+  .doc-body .ov-hero-btns { align-self: flex-start; justify-content: flex-start; }
+  .doc-body .ov-gallery { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 560px) { .doc-body .ov-stats, .doc-body .ov-gallery { grid-template-columns: 1fr; } }

@@ -61,9 +61,9 @@
 <h2 id="options">The options</h2>
 <table>
   <tr><th>Option</th><th>What it does</th><th>Good for</th></tr>
-  <tr><td><b>Automatic</b> (default)</td><td>Picks Job Burst or Compute Shader from the size of the network, the <b>Batch Size</b> and the learning method. The box under the field says what it picks and why.</td><td>Almost every brain</td></tr>
+  <tr><td><b>Automatic</b> (default)</td><td>Picks Job Burst or Compute Shader from the size of the network, the <b>Batch Size</b> and the learning method. The box under the field says what it picks and why.</td><td>Networks below about 100,000 weights (bigger ones at the default Batch Size: see Which one to pick)</td></tr>
   <tr><td><b>Job Burst</b></td><td>Burst-compiled jobs on the CPU worker threads. A big <a href="../getting-started/glossary.html#batch"><u>batch</u></a> is split over the threads.</td><td>Small and medium networks</td></tr>
-  <tr><td><b>Compute Shader</b></td><td>The GPU trains a whole batch at once. On a device without compute shaders, Job Burst is used instead.</td><td>Big networks with a batch of 64 or more</td></tr>
+  <tr><td><b>Compute Shader</b></td><td>The GPU trains a whole batch at once. On a device without compute shaders, Job Burst is used instead.</td><td>Networks of about 100,000 weights or more, at any Batch Size</td></tr>
 </table>
 <p><b>Hebbian</b>, <b>Forward-Forward</b> and <b>Evolutionary</b> also have compute shaders. They learn one sample at a time, so the GPU has nothing to run side by side: Compute Shader takes their work off the CPU, but it is not faster. A learning method of your own without a Burst version trains on a worker thread.</p>
 <div class="note">The two <b>Inference Engine</b> modes of the Setup section are for running models, not for training. A brain that trains while set to one of them trains with Job Burst instead, and says so in the console.</div>
@@ -108,11 +108,13 @@
   <tr><td>Medium network</td><td>The Burst jobs and the GPU are within about 30 percent of each other, and the Burst jobs usually win.</td></tr>
 </table>
 <p>The box is hidden until the brain's inputs and outputs are set up, because the network size is not known before that.</p>
+<p>These messages come from the earlier measurements. Newer runs disagree in two places (a big network with a Batch Size below 64, and a small network with a big batch): see <a href="../benchmark/training.html#dense"><u>Training Speed</u></a>.</p>
 <img src="img/training-execution-hint.png" alt="TRAINING &gt; General Settings with Execution Mode Automatic and the info box under Batch Size" style="cursor:zoom-in;display:block;width:100%;max-width:620px;height:auto;border-radius:4px;margin:10px 0 0">
 
 <h2 id="choose">Which one to pick</h2>
 <ul>
-  <li><b>Leave it on Automatic</b> unless you have a reason. It follows the measured limits and reacts when you change the network or the batch size.</li>
+  <li><b>Leave it on Automatic</b> for networks below about 100,000 weights. It reacts when you change the network or the batch size.</li>
+  <li><b>Pick Compute Shader</b> for a network of about 100,000 weights or more with a Batch Size below 64 (the default is 32). Automatic keeps it on Job Burst, but newer measurements trained it 3 to 29 times faster on the GPU: see <a href="../benchmark/training.html#dense"><u>Training Speed</u></a>.</li>
   <li><b>Pick Compute Shader</b> when your game is CPU-bound and the GPU has time to spare: training moves off the CPU even where it is not faster.</li>
   <li><b>Pick Job Burst</b> when your game is GPU-bound: training on the GPU takes time away from rendering.</li>
 </ul>

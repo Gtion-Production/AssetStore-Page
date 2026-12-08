@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Compare &ndash; NeuralNet Pro Documentation</title>
 <link rel="icon" type="image/png" href="../../../../assets/logo/favicon.png">
-<meta name="description" content="NeuralNet Pro, Unity ML-Agents and Unity Inference Engine side by side: what each is for and where it trains.">
+<meta name="description" content="NeuralNet Pro, Unity ML-Agents and Unity Inference Engine side by side, for running networks (inference) and for training them.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;700&family=Poppins:wght@600;700&display=optional" rel="stylesheet">
 <link rel="stylesheet" href="../../../../assets/css/product.css">
@@ -50,33 +50,46 @@
         </aside>
         <article class="doc-body">
 <h1>Compare</h1>
-<p class="lead muted">NeuralNet Pro, Unity ML-Agents and Unity Inference Engine side by side: what each is for and where it trains.</p>
+<p class="lead muted">NeuralNet Pro, Unity ML-Agents and Unity Inference Engine side by side, for running networks (inference) and for training them.</p>
 <p>The three tools solve different problems, and they are not rivals in every respect. Unity ML-Agents is a research toolkit that trains agents from a Python process outside the game. Unity Inference Engine runs trained models inside Unity and does no training. NeuralNet Pro builds, trains and runs networks inside the game itself, in C#.</p>
 <p>NeuralNet Pro uses Inference Engine as an optional backend: the <b>Inference Engine CPU</b> and <b>GPU</b> execution modes and <a href="../advanced-inference/index.html"><u>Advanced Inference</u></a> run on it. So the two work together: NeuralNet Pro trains and runs its own networks, and hands imported ONNX models and unusual layers to Inference Engine.</p>
 
-<h2 id="table">Side by side</h2>
+<h2 id="inference">Inference: running a network</h2>
 <table>
   <tr><th></th><th>NeuralNet Pro</th><th>Unity ML-Agents</th><th>Unity Inference Engine</th></tr>
-  <tr><td>What it is for</td><td>Creating, training and running neural networks inside a Unity game</td><td>Training agents in Unity scenes for research and game AI</td><td>Running trained models in Unity</td></tr>
+  <tr><td>What it runs</td><td>Its own networks and layer stacks, and imported <code>.onnx</code> models through <a href="../advanced-inference/index.html"><u>Advanced Inference</u></a></td><td>The models it trained, exported as <code>.onnx</code> and run through Inference Engine</td><td>Imported <code>.onnx</code> models</td></tr>
+  <tr><td>Model formats</td><td><code>.gnn3</code> (ONNX plus game setup), <code>.onnx</code></td><td>An exported <code>.onnx</code></td><td><code>.onnx</code>, imported in the Editor</td></tr>
+  <tr><td>Language</td><td>C#</td><td>C#</td><td>C#</td></tr>
+  <tr><td>Setup</td><td>Import the package and make sure Burst is installed (Package Manager); Inference Engine is optional</td><td>The Unity package and Inference Engine</td><td>The Unity package</td></tr>
+  <tr><td>CPU</td><td>Job Burst on all cores, Main Thread, or Inference Engine CPU</td><td>Through Inference Engine</td><td>CPU backend</td></tr>
+  <tr><td>GPU</td><td>Compute shaders, or Inference Engine GPU</td><td>Through Inference Engine</td><td>GPU backend</td></tr>
+  <tr><td>Speed on agent-sized networks</td><td>Under a microsecond for one answer. See <a href="inference.html#engines"><u>vs Other Inference Engines</u></a></td><td>The speed of Inference Engine</td><td>About 20 to 30 µs for one answer on the CPU</td></tr>
+  <tr><td>Runs in builds</td><td>Yes</td><td>Yes, through Inference Engine</td><td>Yes</td></tr>
+  <tr><td>Platforms</td><td>Unity platforms. Job Burst needs Burst; the GPU modes need compute shaders</td><td>Where Inference Engine runs</td><td>The platforms Unity supports it on (see Unity's documentation)</td></tr>
+</table>
+
+<h2 id="training">Training</h2>
+<table>
+  <tr><th></th><th>NeuralNet Pro</th><th>Unity ML-Agents</th><th>Unity Inference Engine</th></tr>
   <tr><td>Where training happens</td><td>In the game: Editor Play mode and builds, also on the player's device</td><td>An external Python process connected to the Editor or a build on your machine</td><td>None: it does not train</td></tr>
-  <tr><td>Language</td><td>C#</td><td>C# in Unity, Python (PyTorch) for training</td><td>C#</td></tr>
-  <tr><td>Setup</td><td>Import the package and make sure Burst is installed (Package Manager); Inference Engine is optional</td><td>The Unity package plus a Python environment with the ML-Agents Python packages</td><td>The Unity package</td></tr>
+  <tr><td>Language</td><td>C#</td><td>C# in Unity, Python (PyTorch) for training</td><td>No training</td></tr>
+  <tr><td>Setup</td><td>Nothing beyond the package</td><td>A Python environment with the ML-Agents Python packages</td><td>No training</td></tr>
   <tr><td>Supervised learning</td><td>Yes</td><td>Imitation learning from demonstrations</td><td>No training</td></tr>
   <tr><td>Unsupervised learning</td><td>Yes (Autoencoder Trainer)</td><td>No</td><td>No training</td></tr>
   <tr><td>Reinforcement learning</td><td>Yes (Policy Gradient, A2C, PPO, Replay Buffer, Experience Replay)</td><td>Yes (PPO, SAC and more)</td><td>No training</td></tr>
-  <tr><td>Model formats</td><td><code>.gnn3</code> (ONNX plus game setup), <code>.onnx</code></td><td>Training checkpoints, and an exported <code>.onnx</code> to run in Unity</td><td><code>.onnx</code>, imported in the Editor</td></tr>
-  <tr><td>Runs in builds</td><td>Yes, running and training</td><td>The trained model runs in builds; training does not run in a shipped game</td><td>Yes</td></tr>
+  <tr><td>Trains in builds</td><td>Yes</td><td>No: training does not run in a shipped game</td><td>No training</td></tr>
   <tr><td>Resume training</td><td>Yes, from a saved <code>.gnn3</code></td><td>Yes, from its checkpoints</td><td>No training</td></tr>
-  <tr><td>GPU use</td><td>Compute shaders for running and for training; Inference Engine GPU for running</td><td>Training can use the GPU through PyTorch; running in Unity goes through Inference Engine</td><td>CPU and GPU backends</td></tr>
+  <tr><td>GPU</td><td>Compute shaders (see <a href="training.html"><u>Training Speed</u></a>)</td><td>Through PyTorch</td><td>No training</td></tr>
   <tr><td>Training statistics</td><td><a href="../training/training-monitor.html"><u>Training Monitor</u></a> window in the Editor, CSV export</td><td>TensorBoard</td><td>None</td></tr>
-  <tr><td>Platforms</td><td>Unity platforms. Job Burst needs Burst; the GPU modes need compute shaders (training falls back to Job Burst)</td><td>Training on desktop machines with Python; trained models run where Inference Engine runs</td><td>The platforms Unity supports it on (see Unity's documentation)</td></tr>
+  <tr><td>Platforms</td><td>Unity platforms. The GPU modes need compute shaders (training falls back to Job Burst)</td><td>Desktop machines with Python</td><td>No training</td></tr>
 </table>
 
-<h2 id="choose">Which one to use</h2>
+<h2 id="recommendation">Our recommendation: NeuralNet Pro</h2>
+<p>NeuralNet Pro covers the whole job inside Unity: build a network, train it, and run it, all in C#, with no Python, no command line and no separate training process.</p>
 <ul>
-  <li><b>Learning that happens in the game</b>, on the player's device or while you play-test, with no Python: NeuralNet Pro.</li>
-  <li><b>Large reinforcement learning experiments</b> run from Python, with many parallel environments on a workstation, and research tools: ML-Agents.</li>
-  <li><b>Running a model trained elsewhere</b> (an ONNX file from PyTorch, Hugging Face or ML-Agents) with no training in Unity: Inference Engine, either directly or through NeuralNet Pro's <a href="../advanced-inference/index.html"><u>Advanced Inference</u></a>.</li>
+  <li><b>Agents that learn in the game.</b> Supervised, unsupervised and reinforcement learning (Policy Gradient, A2C, PPO and more), trained in Play mode while you play-test, or in a build on the player's device.</li>
+  <li><b>Fast answers.</b> Job Burst answers an agent-sized network in under a microsecond, faster than ONNX Runtime, Unity Inference Engine and NumPy. See <a href="inference.html#engines"><u>vs Other Inference Engines</u></a>.</li>
+  <li><b>Models trained elsewhere as well.</b> Drop an <code>.onnx</code> file from PyTorch or Hugging Face into a brain's <b>Model</b> field and run it through <a href="../advanced-inference/index.html"><u>Advanced Inference</u></a>.</li>
 </ul>
 <p>The ML-Agents and Inference Engine columns describe those products in general terms. Their exact features, versions and platform lists change over time; check Unity's own documentation for the current details.</p>
           <div class="pager"><a href="training.html"><small>Previous</small>Training Speed</a><a class="next" href="../components/index.html"><small>Next</small>Unity Components</a></div>

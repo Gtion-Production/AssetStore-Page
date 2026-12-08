@@ -116,7 +116,7 @@ public class Turret : Agent
 <p><code>OnOutput</code> does not always come inside the same <code>Run()</code> call:</p>
 <table>
   <tr><th>Situation</th><th>When OnOutput is called</th></tr>
-  <tr><td>One agent on the brain, the network finishes at once (Execution Mode <b>Main Thread</b> or <b>Parallel Thread</b>, or a network with memory)</td><td>Inside the same <code>Run()</code></td></tr>
+  <tr><td>One agent on the brain, the network finishes at once (Execution Mode <b>Main Thread</b>, or a network with memory)</td><td>Inside the same <code>Run()</code></td></tr>
   <tr><td>One agent on the brain, another Execution Mode (for example <b>Job Burst</b> or <b>Compute Shader</b>)</td><td>The network is started as a background job (or on the GPU). If it is done before <code>Run()</code> returns, <code>OnOutput</code> comes at once. If not, it comes in a later <code>Run()</code>, and that later call delivers the answer without observing again. So often only about every second call makes a new decision. For a single agent that must decide on every call, use <b>Main Thread</b>.</td></tr>
   <tr><td>An AgentRL while a reinforcement trainer trains</td><td>Inside the same <code>Run()</code>: the trainer picks the action at once, never batched</td></tr>
   <tr><td>Several agents on the brain, run by their Interval</td><td>At the end of the update phase (Update, Fixed Update or Late Update), with one batched run for all of them. Every <code>OnInput</code> of the phase comes before every <code>OnOutput</code>.</td></tr>

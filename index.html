@@ -99,8 +99,8 @@
   .showcase-info .bar { align-self: flex-end; margin-top: 6px; background: var(--accent); font: 700 13px var(--font-heading); text-align: center; padding: 0 24px; min-width: 60%; }
   .showcase-info p { margin-top: 20px; font-size: 15px; line-height: 1.8; }
   .showcase-info p + p { margin-top: 12px; }
-  .showcase-btn { align-self: flex-end; margin-top: auto; padding: 10px 40px; border: 2px solid #8a8a8a; border-radius: 999px; color: #6b6a6a; font: 600 20px var(--font-heading); text-transform: uppercase; letter-spacing: .06em; transition: background .2s, color .2s, border-color .2s; }
-  .showcase-btn:hover { background: #000; border-color: #000; color: #fff; }
+  .showcase-btn { align-self: flex-end; margin-top: auto; display: inline-block; background: transparent; color: #000; box-shadow: inset 0 0 0 2px #000; font: 700 12px var(--font-heading); text-transform: uppercase; letter-spacing: .06em; padding: 14px 28px; border-radius: 2px; transition: background .2s, box-shadow .2s; }
+  .showcase-btn:hover { background: var(--accent); box-shadow: inset 0 0 0 2px var(--accent); }
   .showcase-thumbs { display: flex; gap: 14px; margin-top: 28px; flex-wrap: wrap; }
   .showcase-thumbs button { width: 72px; height: 72px; padding: 0; border: 3px solid #fff; border-radius: 16px; overflow: hidden; cursor: pointer; background: #222; box-shadow: 0 0 0 1px #ddd; opacity: .55; transition: opacity .2s, box-shadow .2s, transform .2s; }
   .showcase-thumbs button img { width: 100%; height: 100%; object-fit: cover; display: block; }
@@ -109,7 +109,7 @@
   @media (max-width: 900px) {
     .showcase-item.active { grid-template-columns: 1fr; gap: 20px; }
     .showcase-info h3, .showcase-info .bar { text-align: left; align-self: flex-start; }
-    .showcase-btn { margin-top: 20px; font-size: 16px; padding: 8px 28px; }
+    .showcase-btn { margin-top: 20px; }
     .showcase-thumbs button { width: 56px; height: 56px; border-radius: 12px; }
   }
 

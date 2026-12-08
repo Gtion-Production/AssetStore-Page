@@ -101,7 +101,7 @@
 <p>Both modes use the same calls: <code>brain.Input()</code>, <code>brain.Run</code> and <code>brain.RunAsync</code>. Use Generic when you can (an <code>.onnx</code> made only of layers NeuralNet Pro understands can be converted, see <a href="#model-files"><u>Model files</u></a>), because only Generic can train. See <a href="../advanced-inference/index.html"><u>Advanced Inference</u></a>.</p>
 
 <h2 id="execution-mode">Execution Mode</h2>
-<p>The <b>Execution Mode</b> in SETUP says where the network runs: <code>Main Thread</code>, <code>Parallel Thread</code>, <code>Job Burst</code> (the default), <code>Compute Shader</code> (the GPU), or the two Inference Engine modes. Training has its own <b>Execution Mode</b> under TRAINING &rsaquo; General Settings (<code>Automatic</code> by default). See <a href="../benchmark/execution-modes.html"><u>Execution Modes</u></a> and <a href="../training/execution.html"><u>Training Execution Mode</u></a>.</p>
+<p>The <b>Execution Mode</b> in SETUP says where the network runs: <code>Main Thread</code>, <code>Job Burst</code> (the default), <code>Compute Shader</code> (the GPU), or the two Inference Engine modes. Training has its own <b>Execution Mode</b> under TRAINING &rsaquo; General Settings (<code>Automatic</code> by default). See <a href="../benchmark/execution-modes.html"><u>Execution Modes</u></a> and <a href="../training/execution.html"><u>Training Execution Mode</u></a>.</p>
 
 <h2 id="learning-types">The three learning types</h2>
 <p>The <b>Learning Type</b> says what kind of data the brain learns from. The <b>Trainer</b> (both in SETUP) handles that data: where it comes from, how it is collected and when it is fed to the network.</p>
