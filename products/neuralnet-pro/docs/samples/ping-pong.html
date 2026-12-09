@@ -49,13 +49,21 @@
 </script>
         </aside>
         <article class="doc-body">
-<h1>Ping Pong</h1>
-<p class="lead muted">32 paddles on 16 tables share one brain and learn to return the ball, choosing stay, up or down every step.</p>
+<div class="nd-hero">
+  <div class="nd-hero-art"><img src="img/ping-pong-game-view.png" alt="Ping Pong sample in Play mode while it trains: the 16 tables with rallies going on and the panel with Hits per point and Longest rally"></div>
+  <div class="nd-hero-info">
+    <div class="nd-kicker">Sample</div>
+    <h1>Ping Pong</h1>
+    <p class="lead muted">32 paddles on 16 tables share one brain and learn to return the ball, choosing stay, up or down every step.</p>
+    <div class="nd-chips"><i class="nd-chip rl">Reinforcement</i></div>
+    <div class="nd-hero-btns"><a class="btn" href="#run-it">Run it</a><a class="btn outline" href="#code">The code</a></div>
+<!--nd-hero-extra-->  </div>
+</div>
+<div class="nd-glance"><div><b>Learning type</b><span>Reinforcement</span></div><div><b>Teaches</b><span>Many agents on one brain, frame stacking and the Policy Gradient Trainer</span></div><div><b>Scene</b><span title="Sample/Simulation/PingPongExample/PingpongExample.unity">PingpongExample.unity</span></div><div><b>Inference Engine</b><span>Not needed</span></div></div>
 <p>This sample shows <a href="../getting-started/glossary.html#reinforcement-learning"><u>reinforcement learning</u></a> with a discrete choice (one of three moves) and many agents feeding one brain. It also shows frame stacking (<b>Stack Count</b>: the network sees several recent observations at once) and how to make the left and right players share a brain: each paddle sees the ball from its own side.</p>
 
 <h2 id="what-you-will-see">What you will see</h2>
 <p>A grid of 16 ping pong tables with a paddle on each side. At first the paddles jitter and miss. As the brain learns, rallies get longer. The panel shows the training state, <b>Hits per point</b> and <b>Longest rally</b>, which grow as the brain improves.</p>
-<img src="img/ping-pong-game-view.png" alt="Ping Pong sample in Play mode while it trains: the 16 tables with rallies going on and the panel with Hits per point and Longest rally" style="cursor:zoom-in;display:block;width:100%;max-width:900px;height:auto;border-radius:4px;margin:10px 0 0">
 
 <h2 id="run-it">Run it</h2>
 <ol>
@@ -74,7 +82,7 @@
 <h2 id="how-it-works">How it works</h2>
 <p>Each paddle has a <code>PingpongRL</code> agent (an <a href="../components/agent-rl.html"><u>AgentRL</u></a>) that runs on the <b>Fixed Update</b> interval: every physics step it observes, the brain answers one of three moves, and the paddle moves a fixed distance (or not).</p>
 <h3>The brain</h3>
-<table>
+<table class="nd-spec">
   <tr><th>Setting</th><th>Value</th><th>What it means</th></tr>
   <tr><td>Inputs</td><td><b>Ball</b> (<code>Transform &rsaquo; Position (Vector3)</code>), <b>Bar</b> (<code>Primitive &rsaquo; Float</code>)</td><td>The ball's position seen from the paddle (mirrored so both sides see the same picture) and how high the paddle is: 4 numbers</td></tr>
   <tr><td>Stack Count</td><td>4</td><td>Frame stacking: the network sees the last 4 observations at once (16 numbers), so it can tell where the ball is going, not only where it is</td></tr>
@@ -152,6 +160,7 @@ void OnCollisionEnter2D(Collision2D collision)
   <li><a href="../neural-network/learning/reinforcement/exploration.html"><u>Exploration and Rewards</u></a></li>
   <li><a href="shape-recognition.html"><u>Shape Recognition</u></a>, the next sample, and <a href="racing-2d.html"><u>Racing 2D</u></a>, a larger reinforcement sample</li>
 </ul>
+<div class="nd-pn"><a href="balancing.html"><img src="img/balancing-game-view.png" alt=""><span><small>Previous sample</small><b>Balancing</b></span></a><a class="next" href="shape-recognition.html"><img src="img/shape-recognition.png" alt=""><span><small>Next sample</small><b>Shape Recognition</b></span></a></div>
           <div class="pager"><a href="balancing.html"><small>Previous</small>Balancing</a><a class="next" href="shape-recognition.html"><small>Next</small>Shape Recognition</a></div>
         </article>
       </div>

@@ -49,8 +49,17 @@
 </script>
         </aside>
         <article class="doc-body">
-<h1>Number Recognition</h1>
-<p class="lead muted">Write a digit with the mouse, a finger or a pen, and a network reads it; write several side by side and it reads the number.</p>
+<div class="nd-hero">
+  <div class="nd-hero-art"><img src="img/number-recognition.png" alt="Number Recognition sample: the number 358 written on the pad, the 28 x 28 view, the Reads 358 line, and the probability bars, which rate the whole pad as one digit and show 4 at 100 %"></div>
+  <div class="nd-hero-info">
+    <div class="nd-kicker">Sample</div>
+    <h1>Number Recognition</h1>
+    <p class="lead muted">Write a digit with the mouse, a finger or a pen, and a network reads it; write several side by side and it reads the number.</p>
+    <div class="nd-chips"><i class="nd-chip sl">Supervised</i></div>
+    <div class="nd-hero-btns"><a class="btn" href="#run-it">Run it</a><a class="btn outline" href="#code">The code</a></div>
+<!--nd-hero-extra-->  </div>
+</div>
+<div class="nd-glance"><div><b>Learning type</b><span>Supervised</span></div><div><b>Teaches</b><span>Reading handwritten digits drawn on a pad (trained models included, optional MNIST importer)</span></div><div><b>Scene</b><span title="Sample/Image/NumberRecognition/NumberRecognition.unity">NumberRecognition.unity</span></div><div><b>Inference Engine</b><span>Not needed</span></div></div>
 <p>This is the <a href="shape-recognition.html"><u>Shape Recognition</u></a> sample for the digits 0 to 9. It is image classification with <a href="../getting-started/glossary.html#supervised-learning"><u>supervised learning</u></a>: the network looks at a 28 x 28 picture and gives one probability per digit. The two samples share the drawing pad and the learning code (<code>Sample/Image/Drawing_Dependency/</code>), so this page covers what is different and links to Shape Recognition for the rest.</p>
 <p>The networks learn from digits written in code (<code>DigitTemplates.cs</code>): several writing styles per digit, randomly slanted, stretched and shaky. They ship with trained models and keep learning while you play. Optionally they can also learn from real handwriting, the MNIST digits, which you import yourself (see <a href="#mnist"><u>Real handwriting: MNIST</u></a>).</p>
 
@@ -63,8 +72,7 @@
   <li>a training line, the accuracy on drawings the network never learned from, and, when MNIST is imported, the accuracy on real handwriting (MNIST);</li>
   <li>a <b>Real handwriting (MNIST)</b> line with a slider: the share of MNIST pictures in what the network learns from. Without MNIST it says it is not imported and the slider is off.</li>
 </ul>
-<p>When you write two or more digits side by side, a <b>Reads:</b> line shows the whole number, for example <b>Reads: 2026</b>, and the answer line shows the number and how many digits it found. Each digit is read on its own for this. The probability bars still rate the whole pad as one picture, so with several digits they can point at a digit that is not there, like the 4 in the picture below. Read the <b>Reads:</b> line in that case.</p>
-<img src="img/number-recognition.png" alt="Number Recognition sample: the number 358 written on the pad, the 28 x 28 view, the Reads 358 line, and the probability bars, which rate the whole pad as one digit and show 4 at 100 %" style="cursor:zoom-in;display:block;width:100%;max-width:900px;height:auto;border-radius:4px;margin:10px 0 0">
+<p>When you write two or more digits side by side, a <b>Reads:</b> line shows the whole number, for example <b>Reads: 2026</b>, and the answer line shows the number and how many digits it found. Each digit is read on its own for this. The probability bars still rate the whole pad as one picture, so with several digits they can point at a digit that is not there, like the 4 in the picture at the top. Read the <b>Reads:</b> line in that case.</p>
 
 <h2 id="run-it">Run it</h2>
 <ol>
@@ -78,7 +86,7 @@
 <h2 id="how-it-works">How it works</h2>
 <p>Everything in <a href="shape-recognition.html#how-it-works"><u>Shape Recognition: How it works</u></a> applies: the strokes become a 28 x 28 picture (784 numbers between 0 and 1), 64 generated examples a frame go to the <a href="../neural-network/learning/supervised/imitation-trainer.html"><u>Imitation Trainer</u></a> with a one-hot answer (a list with 1 at the right digit and 0 elsewhere), and the accuracy is measured on 500 generated drawings that are never learned from.</p>
 <p>The two brains have the same layers and settings as in Shape Recognition, with 10 outputs instead of 16:</p>
-<table>
+<table class="nd-spec">
   <tr><th></th><th>Dense (MLP)</th><th>Conv2D</th></tr>
   <tr><td>Input / output</td><td colspan="2">Float Array <code>Pixels</code> (784) / Float Array <code>Classes</code> (10, Softmax)</td></tr>
   <tr><td>Hidden layers</td><td>128, 64 (ReLU)</td><td>Conv2D 8 (3 x 3), ReLU, MaxPool 2, Conv2D 16 (3 x 3), ReLU, MaxPool 2, Flatten, Dense 64, ReLU, Dropout 0.2</td></tr>
@@ -141,6 +149,7 @@
   <li><a href="../neural-network/layers/hidden-layers.html"><u>Hidden Layers</u></a></li>
   <li><a href="../training/models.html"><u>Model Files</u></a></li>
 </ul>
+<div class="nd-pn"><a href="shape-recognition.html"><img src="img/shape-recognition.png" alt=""><span><small>Previous sample</small><b>Shape Recognition</b></span></a><a class="next" href="image-autoencoder.html"><img src="img/image-autoencoder.png" alt=""><span><small>Next sample</small><b>Image Autoencoder</b></span></a></div>
           <div class="pager"><a href="shape-recognition.html"><small>Previous</small>Shape Recognition</a><a class="next" href="image-autoencoder.html"><small>Next</small>Image Autoencoder</a></div>
         </article>
       </div>

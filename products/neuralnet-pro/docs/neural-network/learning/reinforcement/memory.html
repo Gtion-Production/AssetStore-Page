@@ -49,8 +49,14 @@
 </script>
         </aside>
         <article class="doc-body">
-<h1>Memory in Reinforcement Learning</h1>
-<p class="lead muted">Give an agent a memory layer (GRU or Context Attention) when what it sees right now is not enough to choose well.</p>
+<div class="nd-hero">
+  <div class="nd-hero-art"><img class="nd-diagram" src="../../../img/diagrams/sequence.svg" alt="A GRU layer passes its memory from one step to the next"></div>
+  <div class="nd-hero-info">
+    <div class="nd-kicker">Reinforcement Learning</div>
+    <h1>Memory in Reinforcement Learning</h1>
+    <p class="lead muted">Give an agent a memory layer (GRU or Context Attention) when what it sees right now is not enough to choose well.</p>
+<!--nd-hero-extra-->  </div>
+</div>
 <p>A normal network has no memory: it answers each step only from that step's inputs. For many tasks that is enough. This page explains when an agent needs to remember earlier steps, how to give its brain a memory, and what changes in training.</p>
 
 <h2 id="analogy">Analogy</h2>

@@ -49,8 +49,14 @@
 </script>
         </aside>
         <article class="doc-body">
-<h1>Baking a Neural Texture</h1>
-<p class="lead muted">Turn a set of material textures into one .gntc file with the Texture Baker window.</p>
+<div class="nd-hero">
+  <div class="nd-hero-art"><img src="img/texture-baker.png" alt="Texture Baker window in Intermediate mode: Output channel 10 channel with the sample&#x27;s Color, NormalGL and OrdinaryPacked maps assigned, Network preset Unity style, the Architecture table, the Bake settings and the Result line with the file size"></div>
+  <div class="nd-hero-info">
+    <div class="nd-kicker">Neural Texture Compression</div>
+    <h1>Baking a Neural Texture</h1>
+    <p class="lead muted">Turn a set of material textures into one .gntc file with the Texture Baker window.</p>
+<!--nd-hero-extra-->  </div>
+</div>
 <div class="note"><b>Experimental.</b> The Texture Baker, its presets and the <code>.gntc</code> format may change in later versions. The Unity style and Gtion style bake on the GPU only (compute shaders); only the NVIDIA style can bake on the CPU. The numbers on this page come from one test material and one GPU.</div>
 <p><b>Baking</b> is a short <a href="../getting-started/glossary.html#training"><u>training</u></a> run on the GPU. The baker starts from random latent textures and a random network, compares what they decode with your textures, and nudges both a little at every <b>step</b> until the result is close. You bake once in the Editor; the game only decodes the file.</p>
 <h2 id="open">Open the Texture Baker</h2>
@@ -60,7 +66,6 @@
   <li><b>Intermediate</b>: adds the bake options (training, execution, finish) and the architecture.</li>
   <li><b>Advanced</b>: everything, including a custom network, the optimizer and training details.</li>
 </ul>
-<img src="img/texture-baker.png" alt="Texture Baker window in Intermediate mode: Output channel 10 channel with the sample&#x27;s Color, NormalGL and OrdinaryPacked maps assigned, Network preset Unity style, the Architecture table, the Bake settings and the Result line with the file size" style="cursor:zoom-in;display:block;width:100%;max-width:760px;height:auto;border-radius:4px;margin:10px 0 0">
 <h2 id="textures">1. Add your textures</h2>
 <p>In the <b>Textures</b> section, pick an <b>Output channel</b> layout. It decides which textures the set holds and where each one sits, so one shader can read every set of the same layout:</p>
 <table>

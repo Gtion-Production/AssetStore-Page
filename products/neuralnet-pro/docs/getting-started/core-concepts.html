@@ -49,8 +49,14 @@
 </script>
         </aside>
         <article class="doc-body">
-<h1>Core Concepts</h1>
-<p class="lead muted">The few ideas every NeuralNet Pro page builds on: brain, agent, inputs and outputs, mode, learning types, rounds and model files.</p>
+<div class="nd-hero">
+  <div class="nd-hero-art"><img src="img/core-concepts-brain-sections.png" alt="NeuralBrainComponent Inspector with all sections folded: the SETUP, NETWORK, ARCHITECTURE, TRAINING and IMITATION TRAINER headers and their tags"></div>
+  <div class="nd-hero-info">
+    <div class="nd-kicker">Getting Started</div>
+    <h1>Core Concepts</h1>
+    <p class="lead muted">The few ideas every NeuralNet Pro page builds on: brain, agent, inputs and outputs, mode, learning types, rounds and model files.</p>
+<!--nd-hero-extra-->  </div>
+</div>
 <p>Each section below says what a thing is and where you meet it in the Inspector or in code. The linked pages go into detail. For single words, see the <a href="glossary.html"><u>Glossary</u></a>.</p>
 
 <h2 id="brain">Brain</h2>
@@ -63,7 +69,6 @@
   <li><b>TRAINING</b>: on or off (the checkbox in the header), the <b>Low-Level Learning</b> method and its <a href="glossary.html#optimizer"><u>optimizer</u></a>, the <b>General Settings</b> (Batch Size, Epochs, Max Rounds and more), progress and saving.</li>
   <li>A section named after the trainer (for example <b>IMITATION TRAINER</b>) with that trainer's own settings.</li>
 </ul>
-<img src="img/core-concepts-brain-sections.png" alt="NeuralBrainComponent Inspector with all sections folded: the SETUP, NETWORK, ARCHITECTURE, TRAINING and IMITATION TRAINER headers and their tags" style="cursor:zoom-in;display:block;width:100%;max-width:480px;height:auto;border-radius:4px;margin:10px 0 0">
 <p>A brain has no update loop of its own. It does something only when an agent runs it, or when your code calls it. You can also make a brain in code without a component: <code>new NeuralBrain(setup, network, training)</code>, then <code>Initialize()</code>, and <code>Dispose()</code> when done. See <a href="../components/neural-brain.html"><u>NeuralBrain</u></a> and <a href="../components/neural-brain-component.html"><u>NeuralBrainComponent</u></a>.</p>
 
 <h2 id="agent">Agent</h2>

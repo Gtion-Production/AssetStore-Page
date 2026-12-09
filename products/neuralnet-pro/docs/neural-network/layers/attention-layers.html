@@ -49,8 +49,14 @@
 </script>
         </aside>
         <article class="doc-body">
-<h1>Attention Layers</h1>
-<p class="lead muted">Layers that let every part of the input look at every other part: the building blocks of a transformer.</p>
+<div class="nd-hero">
+  <div class="nd-hero-art"><img class="nd-diagram" src="../../img/diagrams/attention.svg" alt="Attention gives each item a weight and looks most at the ones that matter"></div>
+  <div class="nd-hero-info">
+    <div class="nd-kicker">Neural Layer</div>
+    <h1>Attention Layers</h1>
+    <p class="lead muted">Layers that let every part of the input look at every other part: the building blocks of a transformer.</p>
+<!--nd-hero-extra-->  </div>
+</div>
 <p>A <b>transformer</b> is a network built from repeated blocks of attention and per-token Dense layers; it is the design behind today's language models.</p>
 <p>Some inputs are a <b>set of things</b>: the nearby enemies, the words of a sentence, the slots of a sensor. A Dense layer learns every slot separately and cares about their order. <a href="../../getting-started/glossary.html#attention"><u>Attention</u></a> instead treats each thing as a <a href="../../getting-started/glossary.html#token"><u>token</u></a> (one row of numbers) and lets every token look at every other token, deciding how much each one matters for it. The same weights serve every token, so the order of the slots does not matter and a new slot needs no new weights.</p>
 <p>These layers read and write <b>tokens</b>: a table of T tokens with D values each. An <a href="sequence-layers.html#embedding"><u>Embedding</u></a> or a <a href="#to-tokens"><u>To Tokens</u></a> row makes tokens from the input. The <a href="../../samples/attention.html"><u>Attention</u></a> sample shows three working networks.</p>

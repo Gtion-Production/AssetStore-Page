@@ -49,8 +49,14 @@
 </script>
         </aside>
         <article class="doc-body">
-<h1>Training from a Dataset</h1>
-<p class="lead muted">Build labeled samples yourself, from code or a CSV file, and train the brain on them without an agent.</p>
+<div class="nd-hero">
+  <div class="nd-hero-art"><img class="nd-diagram" src="../../../img/diagrams/dataset.svg" alt="Rows of a dataset (inputs and the right answer) train a brain"></div>
+  <div class="nd-hero-info">
+    <div class="nd-kicker">Supervised Learning</div>
+    <h1>Training from a Dataset</h1>
+    <p class="lead muted">Build labeled samples yourself, from code or a CSV file, and train the brain on them without an agent.</p>
+<!--nd-hero-extra-->  </div>
+</div>
 <p>A <a href="../../../getting-started/glossary.html#dataset"><u>dataset</u></a> is a list of <a href="../../../getting-started/glossary.html#sample"><u>samples</u></a>, each an input and the output the network should give. In NeuralNet Pro it is a <code>NeuralDataset</code>: it lives at runtime only, keeps the numbers in flat arrays, and gives every sample a weight. The brain trains on it with its <a href="../index.html#architectures"><u>Low-Level Learning</u></a> method, the same way a trainer round does.</p>
 <h2>When to use it</h2>
 <ul>

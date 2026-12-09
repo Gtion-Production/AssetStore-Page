@@ -49,8 +49,14 @@
 </script>
         </aside>
         <article class="doc-body">
-<h1>Model Files</h1>
-<p class="lead muted">The two model files, .onnx and .gnn3: what each holds, and how to load, save, convert them and write a training report.</p>
+<div class="nd-hero">
+  <div class="nd-hero-art"><img src="img/gnn3-inspector.png" alt="Inspector of the Racing2D.gnn3 model: Parameters, Size and Layers cards, inputs and outputs, NeuralBrain compatibility and the architecture rows"></div>
+  <div class="nd-hero-info">
+    <div class="nd-kicker">Training</div>
+    <h1>Model Files</h1>
+    <p class="lead muted">The two model files, .onnx and .gnn3: what each holds, and how to load, save, convert them and write a training report.</p>
+<!--nd-hero-extra-->  </div>
+</div>
 <p>A <b>model</b> is a trained network saved to a file, so you can ship it, keep it in version control and go on training it later. NeuralNet Pro uses two file types. Both are built on <a href="../getting-started/glossary.html#onnx"><u>ONNX</u></a>, the standard file format for neural networks.</p>
 
 <h2 id="formats">.onnx and .gnn3</h2>
@@ -64,7 +70,6 @@
 </table>
 <p>A <code>.gnn3</code> does not hold the training progress: not the round count, not the optimizer's running averages, not the data a trainer collected. A run that goes on from a <code>.gnn3</code> keeps the weights and starts those fresh (see <a href="index.html#resume"><u>Resume a training</u></a>).</p>
 <p>The older <code>.gnn</code> and <code>.gnn2</code> files are not read by this version. Train the model again and save it as <code>.gnn3</code>.</p>
-<img src="img/gnn3-inspector.png" alt="Inspector of the Racing2D.gnn3 model: Parameters, Size and Layers cards, inputs and outputs, NeuralBrain compatibility and the architecture rows" style="cursor:zoom-in;display:block;width:100%;max-width:620px;height:auto;border-radius:4px;margin:10px 0 0">
 
 <h2 id="load">Load</h2>
 <p>In the inspector, drag a <code>.gnn3</code> into the brain's <b>Model</b> field. The brain starts from it instead of random weights, and the network section shows the sizes from the file.</p>

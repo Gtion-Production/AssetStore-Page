@@ -49,8 +49,14 @@
 </script>
         </aside>
         <article class="doc-body">
-<h1>Neural Texture Compression</h1>
-<p class="lead muted">Bake a set of material textures into one small file that a tiny neural network decodes in the shader.</p>
+<div class="nd-hero">
+  <div class="nd-hero-art"><img src="../samples/img/neural-texture-split.png" alt="Neural Texture sample"></div>
+  <div class="nd-hero-info">
+    <div class="nd-kicker">NeuralNet Pro</div>
+    <h1>Neural Texture Compression</h1>
+    <p class="lead muted">Bake a set of material textures into one small file that a tiny neural network decodes in the shader.</p>
+<!--nd-hero-extra-->  </div>
+</div>
 <div class="note"><b>Experimental.</b> Neural Texture Compression may change in later versions: the file format, the shaders and the Bake window. Not finished yet: the deferred (GBuffer), lightmap and decal paths of the Lit shader compile but have not been checked in a render; a player build was tested only on Windows (D3D12); and the baked lower mip levels are less exact than the mips Unity makes from an ordinary texture. Try it on your own textures before you depend on it.</div>
 <p>A material usually needs several textures: color (albedo), normal, roughness, metallic, ambient occlusion. Neural Texture Compression (NTC) stores the whole set in one <code>.gntc</code> file. The file holds small <b>latent textures</b> (compact data the network learned to read, see <a href="../getting-started/glossary.html#latent"><u>latent</u></a>) and a small <a href="../getting-started/glossary.html#neural-network"><u>neural network</u></a>. When a pixel is drawn, the shader reads the latents and runs the network, and out come the values of every texture of the set at that point.</p>
 <p>The set is <b>baked</b> once in the Editor: a GPU <a href="../getting-started/glossary.html#training"><u>training</u></a> run teaches the network and the latents to reproduce your textures. The game only decodes.</p>
@@ -62,9 +68,9 @@
 </ul>
 <p>Use it where texture memory or download size is the limit, not shader time. At runtime NTC needs neither the Unity Inference Engine nor any other part of NeuralNet Pro (the baker uses NeuralNet Pro's training in the Editor).</p>
 <h2>Pages</h2>
-<div class="features">
-  <a class="feature" href="bake.html"><h3>Baking a Neural Texture</h3><p>The Texture Baker window, presets, and quality against file size.</p></a>
-  <a class="feature" href="rendering.html"><h3>Showing a Neural Texture</h3><p>The material slot, Stream Tiles, normal maps, your own shader and the URP Lit match.</p></a>
+<div class="features ov-cards">
+  <a class="feature ov-card" href="bake.html"><img src="img/texture-baker.png" alt=""><h3>Baking a Neural Texture</h3><p>The Texture Baker window, presets, and quality against file size.</p></a>
+  <a class="feature ov-card" href="rendering.html"><img src="img/ntc-material-slot.png" alt=""><h3>Showing a Neural Texture</h3><p>The material slot, Stream Tiles, normal maps, your own shader and the URP Lit match.</p></a>
 </div>
 <p>Start with the <a href="../samples/neural-texture.html"><u>Neural Texture</u></a> sample to see a baked set next to its source textures.</p>
 <h2>Requirements</h2>

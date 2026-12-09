@@ -49,8 +49,14 @@
 </script>
         </aside>
         <article class="doc-body">
-<h1>Low-Level Training</h1>
-<p class="lead muted">Train a network from code with no GameObject: a NeuralBrain, a dataset, a TrainerConfig and an optimizer.</p>
+<div class="nd-hero">
+  <div class="nd-hero-art"><img class="nd-diagram" src="../img/diagrams/code-train.svg" alt="Training a brain from code"></div>
+  <div class="nd-hero-info">
+    <div class="nd-kicker">Training</div>
+    <h1>Low-Level Training</h1>
+    <p class="lead muted">Train a network from code with no GameObject: a NeuralBrain, a dataset, a TrainerConfig and an optimizer.</p>
+<!--nd-hero-extra-->  </div>
+</div>
 <p>A network on its own (<code>GtionNetwork.Create</code>) only runs and holds its weights. It does not learn. Learning is done by a <code>NeuralBrain</code>, and a <code>NeuralBrain</code> is a plain C# class: <code>NeuralBrainComponent</code> only hosts one in a scene. So to train without a GameObject, you build a brain in code, give it a dataset, and call one method.</p>
 <p>This is useful for editor tools, tests, offline training of a dataset you already have, or a helper network inside your own system. For agents in a scene, the component is easier: every setting is in the inspector and visible in the <a href="training-monitor.html"><u>Training Monitor</u></a>.</p>
 

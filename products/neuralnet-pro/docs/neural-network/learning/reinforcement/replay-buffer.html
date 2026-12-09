@@ -49,8 +49,15 @@
 </script>
         </aside>
         <article class="doc-body">
-<h1>Replay Buffer Trainer</h1>
-<p class="lead muted">Keeps the steps of the last episodes with what they were worth, and trains on random batches of them again and again.</p>
+<div class="nd-hero">
+  <div class="nd-hero-art"><img class="nd-diagram" src="../../../img/diagrams/reinforcement.svg" alt="Reinforcement learning: the agent acts in the world and gets an observation and a reward back"></div>
+  <div class="nd-hero-info">
+    <div class="nd-kicker">Reinforcement Learning</div>
+    <h1>Replay Buffer Trainer</h1>
+    <p class="lead muted">Keeps the steps of the last episodes with what they were worth, and trains on random batches of them again and again.</p>
+<!--nd-hero-extra-->  </div>
+</div>
+<div class="nd-glance"><div><b>Dropdown name</b><span>Replay Buffer (episodes)</span></div><div><b>Learning type</b><span>Reinforcement</span></div><div><b>Adds</b><span>Reuses every episode many times</span></div><div><b>Good for</b><span>When playing episodes is expensive</span></div></div>
 <p>In the <b>Trainer</b> dropdown this trainer is called <b>Replay Buffer (episodes)</b>. It learns the same way as the <a href="policy-gradient.html"><u>Policy Gradient Trainer</u></a>, but it reuses every episode many times instead of once. Use it when playing episodes is the expensive part.</p>
 
 <h2 id="what-it-does">What it does</h2>

@@ -49,33 +49,41 @@
 </script>
         </aside>
         <article class="doc-body">
-<h1>FAQ</h1>
-<p class="lead muted">Short answers to the questions people ask most, with links to the full explanation.</p>
+<div class="nd-hero">
+  <div class="nd-hero-art"><img class="nd-diagram" src="../img/diagrams/faq.svg" alt="Frequently asked questions"></div>
+  <div class="nd-hero-info">
+    <div class="nd-kicker">Reference</div>
+    <h1>FAQ</h1>
+    <p class="lead muted">Short answers to the questions people ask most, with links to the full explanation.</p>
+<!--nd-hero-extra-->  </div>
+</div>
 <p>For a brain that does not learn or behaves strangely, see <a href="../common-problems/index.html"><u>Common Problems</u></a> instead.</p>
+
+<div class="nd-qtools"><button class="btn outline" data-open="1">Open all</button><button class="btn outline" data-open="0">Close all</button></div>
 
 <h2 id="general">General</h2>
 
-<h3 id="what-is-it">What is NeuralNet Pro?</h3>
+<details class="nd-q"><summary><h3 id="what-is-it">What is NeuralNet Pro?</h3></summary><div class="nd-a">
 <p>A C# package for Unity that builds, trains and runs <a href="../getting-started/glossary.html#neural-network"><u>neural networks</u></a> inside your game. You add a <b>NeuralBrain</b> component, describe its inputs and outputs in the Inspector, and write a small <b>agent</b> script that feeds it and acts on its answers. Start with the <a href="../getting-started/quick-start.html"><u>Quick Start</u></a>.</p>
-
-<h3 id="ml-agents">How is it different from Unity ML-Agents?</h3>
+</div></details>
+<details class="nd-q"><summary><h3 id="ml-agents">How is it different from Unity ML-Agents?</h3></summary><div class="nd-a">
 <p>Everything runs in C# inside Unity: no Python, no command line, no separate training process. Because training runs in the game itself, it also works in a build on the player's device. See <a href="../benchmark/compare.html"><u>Compare</u></a> for a full table.</p>
-
-<h3 id="packages">Do I need to install other packages?</h3>
+</div></details>
+<details class="nd-q"><summary><h3 id="packages">Do I need to install other packages?</h3></summary><div class="nd-a">
 <p>NeuralNet Pro needs <b>Burst</b> (<code>com.unity.burst</code>) and Unity 6. The <b>Unity Inference Engine</b> (<code>com.unity.ai.inference</code>) is optional: you need it only to run <code>.onnx</code> models, use the encoded Image inputs, or use the Hugging Face window. <code>Window &rsaquo; NeuralNet Pro &rsaquo; Welcome</code> shows whether it is installed and has an install button. The samples also use the Input System package, and the Whisper Speech sample needs the Unity Inference Engine (it runs <code>.onnx</code> models in Advanced Inference mode). See <a href="assemblies.html#inference-engine"><u>Assemblies</u></a> and <a href="../getting-started/installation.html"><u>Installation</u></a>.</p>
-
-<h3 id="huggingface">Can I run a model I downloaded, for example from Hugging Face?</h3>
+</div></details>
+<details class="nd-q"><summary><h3 id="huggingface">Can I run a model I downloaded, for example from Hugging Face?</h3></summary><div class="nd-a">
 <p>Yes, if it is an ONNX model the Unity Inference Engine can run. Set the brain's <b>Mode</b> to <b>Advanced Inference</b>, drop the <code>.onnx</code> into <b>Model</b>, and call it with <code>brain.Input()</code> and <code>RunAsync</code>. <code>Window &rsaquo; NeuralNet Pro &rsaquo; Hugging Face</code> searches the Hub and checks a model before you download it. Such models only run; they do not train. See <a href="../advanced-inference/index.html"><u>Advanced Inference</u></a> and <a href="../advanced-inference/hugging-face.html"><u>Hugging Face</u></a>.</p>
-
+</div></details>
 <h2 id="training">Training</h2>
 
-<h3 id="build">Does it train in a build?</h3>
+<details class="nd-q"><summary><h3 id="build">Does it train in a build?</h3></summary><div class="nd-a">
 <p>Yes. A brain trains the same way in the Editor and in a player: tick training on, and the agents collect data while the game runs. In a build the brain always saves to the <b>Persistent Path</b> (<code>Application.persistentDataPath</code>), whatever the <b>Save Location</b> says. See <a href="../training/index.html"><u>Training</u></a> and <a href="../training/models.html"><u>Model Files</u></a>.</p>
-
-<h3 id="frame-rate">Will training slow my game down?</h3>
+</div></details>
+<details class="nd-q"><summary><h3 id="frame-rate">Will training slow my game down?</h3></summary><div class="nd-a">
 <p>Training runs in the background and is spread over frames. <b>Frame Budget (ms)</b> in the brain's Training section (default 2) is how long one frame may spend on it. Raise it to train faster, lower it to keep the frame rate. 0 means no limit: a whole round runs inside one frame and the frame stalls. See <a href="../training/execution.html"><u>Training Execution Mode</u></a>.</p>
-
-<h3 id="which-trainer">Which trainer should I use?</h3>
+</div></details>
+<details class="nd-q"><summary><h3 id="which-trainer">Which trainer should I use?</h3></summary><div class="nd-a">
 <p>It depends on what you can give the brain:</p>
 <ul>
   <li><b>You can give the right answer</b> (recorded play, labeled data, a table): <a href="../neural-network/learning/supervised/imitation-trainer.html"><u>Imitation Trainer</u></a>. This is the fastest and steadiest way to teach a network.</li>
@@ -83,39 +91,40 @@
   <li><b>You can only say how well it did</b> (a <a href="../getting-started/glossary.html#reward"><u>reward</u></a>): a reinforcement trainer. <a href="../neural-network/learning/reinforcement/ppo.html"><u>PPO</u></a> is the most used choice for movement, balancing and driving. <a href="../neural-network/learning/reinforcement/policy-gradient.html"><u>Policy Gradient</u></a> is the simplest. <a href="../neural-network/learning/reinforcement/experience-replay.html"><u>Experience Replay</u></a> learns from single steps, kept in a table of situations, so it suits a few countable states (grid cells, menu choices). The <a href="../neural-network/learning/reinforcement/replay-buffer.html"><u>Replay Buffer</u></a> learns from whole episodes, replayed many times, so it suits a slow simulation with few agents.</li>
 </ul>
 <p>Each trainer's Inspector section has an <b>About this trainer</b> group that says what it is best and least suited for. See <a href="../neural-network/learning/index.html"><u>Learning</u></a>.</p>
-
-<h3 id="no-data">How can reinforcement learning work with no training data?</h3>
+</div></details>
+<details class="nd-q"><summary><h3 id="no-data">How can reinforcement learning work with no training data?</h3></summary><div class="nd-a">
 <p>It makes its own data. At every step the agent observes, acts and gets a reward. When an <a href="../getting-started/glossary.html#episode"><u>episode</u></a> (one attempt at the task) ends, the trainer learns from what happened: actions that led to more reward become more likely. The agent's experience is the training data. See <a href="../neural-network/learning/reinforcement/index.html"><u>Reinforcement Learning</u></a>.</p>
-
-<h3 id="rewards">How big should my rewards be?</h3>
+</div></details>
+<details class="nd-q"><summary><h3 id="rewards">How big should my rewards be?</h3></summary><div class="nd-a">
 <p>Make the goal reward the largest one, and keep the small rewards you give every step (for progress, or a small cost per step) small next to it, so their sum over an episode does not outweigh reaching the goal. Punish only mistakes the agent must never make, such as falling off the level. Small mistakes are often best ignored: too many punishments can teach the agent that doing nothing is safest. See <a href="../neural-network/learning/reinforcement/index.html#rewards"><u>Reinforcement Learning: rewards</u></a> and <a href="../neural-network/learning/reinforcement/exploration.html"><u>Exploration and Rewards</u></a>.</p>
-
-<h3 id="network-size">How big should my network be?</h3>
+</div></details>
+<details class="nd-q"><summary><h3 id="network-size">How big should my network be?</h3></summary><div class="nd-a">
 <p>Start small and grow only when it stops improving. A new brain has one hidden layer of 8 neurons, which is enough for simple tasks such as logic gates. For game AI with a few dozen inputs, one or two hidden layers of 32 to 128 neurons are a common start. A bigger network can learn harder tasks, but it trains slower and needs more data.</p>
 <p>Size also decides where training runs. With the training <b>Execution Mode</b> on <b>Automatic</b> (the default), the brain trains on the GPU in two cases: a network of about 100,000 <a href="../getting-started/glossary.html#weight"><u>weights</u></a> or more with a <a href="../getting-started/glossary.html#batch"><u>batch</u></a> (the samples learned from before each weight change) of 64 or more, or a network under 20,000 weights with a batch of 128 or more. On machines with fewer than 15 worker threads the first limit is lower. With the default <b>Batch Size</b> of 32, training stays on the CPU. See <a href="../training/execution.html"><u>Training Execution Mode</u></a> and <a href="../neural-network/io/hidden-layer.html"><u>Hidden Layer</u></a>.</p>
-
-<h3 id="relu-zeros">My ReLU network only outputs zeros</h3>
+</div></details>
+<details class="nd-q"><summary><h3 id="relu-zeros">My ReLU network only outputs zeros</h3></summary><div class="nd-a">
 <p>ReLU is an <a href="../getting-started/glossary.html#activation-function"><u>activation function</u></a> that passes positive values through and turns negative values into 0. A ReLU neuron can "die" (output 0 for every input, and stop learning) when the <a href="../getting-started/glossary.html#learning-rate"><u>learning rate</u></a> (how big each weight change is) is too high. A lower learning rate learns slower but more steadily; new brains start at 0.01 with the Adam <a href="../getting-started/glossary.html#optimizer"><u>optimizer</u></a> (the rule that turns errors into weight changes). Lower the learning rate, or use Tanh or Sigmoid for the hidden layers. See <a href="../neural-network/layers/activation-functions.html"><u>Activation Functions</u></a>.</p>
-
-<h3 id="history">Can I keep the training history?</h3>
+</div></details>
+<details class="nd-q"><summary><h3 id="history">Can I keep the training history?</h3></summary><div class="nd-a">
 <p>Yes. Tick <b>Report</b> next to <b>Save Every</b> in the brain's General Settings: every save also writes the <a href="../training/training-monitor.html"><u>Training Monitor</u></a> history (loss, reward...) as a <code>.csv</code> file next to the model.</p>
-
+</div></details>
 <h2 id="runtime">Running in a game</h2>
 
-<h3 id="mobile">Does it work on mobile?</h3>
+<details class="nd-q"><summary><h3 id="mobile">Does it work on mobile?</h3></summary><div class="nd-a">
 <p>Yes. The CPU modes (Main Thread and Job Burst) are plain C# and Burst code, which run on mobile. On a device without compute shader support, training set to Compute Shader falls back to Job Burst. The speed figures in these docs were measured on a desktop laptop, so measure on your target phone before you rely on a network size. See <a href="../benchmark/execution-modes.html"><u>Execution Modes</u></a>.</p>
-
-<h3 id="share-brain">Can several characters share one brain?</h3>
+</div></details>
+<details class="nd-q"><summary><h3 id="share-brain">Can several characters share one brain?</h3></summary><div class="nd-a">
 <p>Yes. Point the <b>Brain Component</b> field of every agent at the same <b>NeuralBrainComponent</b> (or set <code>agent.Brain</code> in code). They share one trained network, and each agent keeps its own input. Agents that run in the same update phase are answered together in one batched run, which is much cheaper than one run each. See <a href="../components/agent.html"><u>Agent</u></a>.</p>
-
-<h3 id="no-agent">Can I use a brain without an agent?</h3>
+</div></details>
+<details class="nd-q"><summary><h3 id="no-agent">Can I use a brain without an agent?</h3></summary><div class="nd-a">
 <p>Yes. Call it like a function: <code>brain.Input()</code>, fill it, <code>brain.Run(input, output)</code> or <code>await brain.RunAsync(input, output)</code>. See <a href="../components/brain-as-function.html"><u>Brain as a Function</u></a>.</p>
-
-<h3 id="help">Where do I get help?</h3>
+</div></details>
+<details class="nd-q"><summary><h3 id="help">Where do I get help?</h3></summary><div class="nd-a">
 <p>Ask on the NeuralNet Pro Discord: <a href="https://discord.gg/cDRUHZj9ks"><u>discord.gg/cDRUHZj9ks</u></a>. Bug reports and questions are welcome there.</p>
-
-<h3 id="save-model">How do I save and ship a trained model?</h3>
+</div></details>
+<details class="nd-q"><summary><h3 id="save-model">How do I save and ship a trained model?</h3></summary><div class="nd-a">
 <p>A training brain saves a <code>.gnn3</code> file every <b>Save Every</b> rounds, when training stops and when you leave Play mode. Call <code>brain.SaveNow()</code> to save at any time. Assign the <code>.gnn3</code> to the brain's <b>Model</b> field and turn training off to ship it. See <a href="../training/models.html"><u>Model Files</u></a>.</p>
+</div></details>
           <div class="pager"><a href="assemblies.html"><small>Previous</small>Assemblies</a><a class="next" href="changelog.html"><small>Next</small>Changelog</a></div>
         </article>
       </div>

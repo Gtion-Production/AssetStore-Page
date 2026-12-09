@@ -49,8 +49,14 @@
 </script>
         </aside>
         <article class="doc-body">
-<h1>Advanced Inference</h1>
-<p class="lead muted">Run ready-made models (ONNX files, Hugging Face models, image encoders, speech models) inside a NeuralBrain.</p>
+<div class="nd-hero">
+  <div class="nd-hero-art"><img src="img/brain-advanced-inference.png" alt="NeuralBrain Inspector in Advanced Inference mode with the Whisper sample&#x27;s logmel_spectrogram.onnx in Model: SETUP (Mode, Execution Mode, Frame Budget, Model) and the MODEL section after pressing Test run with zeros, with the ARCHITECTURE list below"></div>
+  <div class="nd-hero-info">
+    <div class="nd-kicker">NeuralNet Pro</div>
+    <h1>Advanced Inference</h1>
+    <p class="lead muted">Run ready-made models (ONNX files, Hugging Face models, image encoders, speech models) inside a NeuralBrain.</p>
+<!--nd-hero-extra-->  </div>
+</div>
 <p>Most of NeuralNet Pro is about networks you build and <a href="../getting-started/glossary.html#training"><u>train</u></a> yourself. This section is about the other case: a model someone else already trained, which you only want to <b>run</b>. Running a trained model is called <a href="../getting-started/glossary.html#inference"><u>inference</u></a>: values go in, the model answers, nothing is learned.</p>
 <p>These models usually come as <a href="../getting-started/glossary.html#onnx"><u>ONNX</u></a> files, a common file format for trained neural networks. NeuralNet Pro runs them with the <b>Unity Inference Engine</b>, an optional Unity package.</p>
 <h2 id="brain-mode">The two brain modes</h2>
@@ -62,12 +68,12 @@
 </table>
 <p>Generic is the preferred mode whenever the model allows it, because it can also train. Pick Advanced Inference when the model uses layers NeuralNet Pro does not run itself (most models from the internet), or when you only need the answers. The <a href="onnx-models.html"><u>ONNX Models</u></a> page explains how the brain helps you choose when you assign a model.</p>
 <h2>What is in this section</h2>
-<div class="features">
-  <a class="feature" href="inference-engine.html"><h3>Unity Inference Engine</h3><p>The optional package: what needs it, what does not, and how to install it.</p></a>
-  <a class="feature" href="onnx-models.html"><h3>ONNX Models</h3><p>Import an .onnx file, read its inputs and outputs, and run it from code.</p></a>
-  <a class="feature" href="hugging-face.html"><h3>Hugging Face</h3><p>Search, pre-check and install models from the Hugging Face Hub in the Editor.</p></a>
-  <a class="feature" href="built-in-models.html"><h3>Built-in Models</h3><p>The two MobileNet image encoders behind the Image inputs.</p></a>
-  <a class="feature" href="speech.html"><h3>Speech</h3><p>Speech-to-text with Whisper, and speech features for your own networks.</p></a>
+<div class="features ov-cards">
+  <a class="feature ov-card" href="inference-engine.html"><img src="img/brain-advanced-inference.png" alt=""><h3>Unity Inference Engine</h3><p>The optional package: what needs it, what does not, and how to install it.</p></a>
+  <a class="feature ov-card" href="onnx-models.html"><img src="img/onnx-inspector.png" alt=""><h3>ONNX Models</h3><p>Import an .onnx file, read its inputs and outputs, and run it from code.</p></a>
+  <a class="feature ov-card" href="hugging-face.html"><img src="img/hf-window.png" alt=""><h3>Hugging Face</h3><p>Search, pre-check and install models from the Hugging Face Hub in the Editor.</p></a>
+  <a class="feature ov-card" href="built-in-models.html"><img src="img/onnx-inspector.png" alt=""><h3>Built-in Models</h3><p>The two MobileNet image encoders behind the Image inputs.</p></a>
+  <a class="feature ov-card" href="speech.html"><img src="img/whisper-brains.png" alt=""><h3>Speech</h3><p>Speech-to-text with Whisper, and speech features for your own networks.</p></a>
 </div>
 <h2>Where to start</h2>
 <ul>

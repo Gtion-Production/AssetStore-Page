@@ -49,8 +49,15 @@
 </script>
         </aside>
         <article class="doc-body">
-<h1>Brain as a Function</h1>
-<p class="lead muted">Fill an input, run the brain, read the output: no agent and no update loop.</p>
+<div class="nd-hero">
+  <div class="nd-hero-art"><img src="img/brain-advanced-inference.png" alt="NeuralBrain Inspector in Advanced Inference mode with logmel_spectrogram.onnx (Whisper sample): SETUP, the MODEL section with inputs, outputs and the result of Test run with zeros, and the ARCHITECTURE layer list"></div>
+  <div class="nd-hero-info">
+    <div class="nd-kicker">Unity Components</div>
+    <h1>Brain as a Function</h1>
+    <p class="lead muted">Fill an input, run the brain, read the output: no agent and no update loop.</p>
+<!--nd-hero-extra-->  </div>
+</div>
+<div class="nd-glance"><div><b>What it is</b><span>Ask a brain one question from your own code</span></div><div><b>The calls</b><span>Input&lt;T&gt;(), Run or RunAsync, read the output</span></div><div><b>Works with</b><span>Generic networks and ONNX models</span></div><div><b>Thread</b><span>Main thread only</span></div></div>
 <p>Agents suit things that decide again and again on their own. Sometimes you only want to ask a trained network one question from your own code: "is this drawing a circle?", "should this enemy attack now?". For that, use the brain like a function. You fill an input object, call <code>Run</code> or <code>RunAsync</code>, and read the answer from an output object.</p>
 <p>This works in both <b>Mode</b>s of the brain: <b>Generic</b> (a NeuralNet Pro network) and <b>Advanced Inference</b> (an ONNX model). Call it from the main thread only.</p>
 

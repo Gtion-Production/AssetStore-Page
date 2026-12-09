@@ -49,14 +49,22 @@
 </script>
         </aside>
         <article class="doc-body">
-<h1>Custom Layer</h1>
-<p class="lead muted">The smallest useful layer you can write yourself, a learned gain and bias for every value, ready to copy.</p>
+<div class="nd-hero">
+  <div class="nd-hero-art"><img src="img/custom-layer-picker.png" alt="NeuralBrain Inspector in Edit mode, Neural Hidden Layers with Layer Type Layer Stack and a Gain (sample) row with Start gain 1 between two Dense rows"></div>
+  <div class="nd-hero-info">
+    <div class="nd-kicker">Sample</div>
+    <h1>Custom Layer</h1>
+    <p class="lead muted">The smallest useful layer you can write yourself, a learned gain and bias for every value, ready to copy.</p>
+    <div class="nd-chips"><i class="nd-chip">Any learning type</i></div>
+    <div class="nd-hero-btns"><a class="btn" href="#run-it">Run it</a><a class="btn outline" href="#code">The code</a></div>
+<!--nd-hero-extra-->  </div>
+</div>
+<div class="nd-glance"><div><b>Learning type</b><span>Any (a layer, no scene)</span></div><div><b>Teaches</b><span>Writing your own layer type that builds, trains and saves like a built-in one</span></div><div><b>Scene</b><span>No scene: a script you add to your project</span></div><div><b>Inference Engine</b><span>Not needed</span></div></div>
 <p>A <a href="../getting-started/glossary.html#layer"><u>layer</u></a> is one step of a network: it takes a list of numbers and gives a new list. NeuralNet Pro ships many layer types, and you can add your own as a C# class. Once the class has the right attribute and constructor, it appears in the layer picker of a Layer Stack and builds, trains and saves like a built-in layer, with no other code.</p>
 <p>This sample is one file, <code>Sample/CustomLayer/GainLayer.cs</code>, plus its compute shader in <code>Sample/CustomLayer/Resources/GainLayerGpu.compute</code>. The layer computes <code>y = x * gain + bias</code> for every value, where <code>gain</code> and <code>bias</code> are learned. The full guide to writing layers is <a href="../neural-network/layers/custom-layer.html"><u>Creating a Custom Layer</u></a>; this page walks through the sample.</p>
 
 <h2 id="what-you-see">What you will see</h2>
 <p>There is no scene. The sample adds an entry to the layer picker: <b>Gain (sample)</b> in the <b>Processing</b> group. Added to a Layer Stack, the row shows one value, <b>Start gain</b> (1 for a new row).</p>
-<img src="img/custom-layer-picker.png" alt="NeuralBrain Inspector in Edit mode, Neural Hidden Layers with Layer Type Layer Stack and a Gain (sample) row with Start gain 1 between two Dense rows" style="cursor:zoom-in;display:block;width:100%;max-width:620px;height:auto;border-radius:4px;margin:10px 0 0">
 
 <h2 id="run-it">Run it</h2>
 <ol>
@@ -156,6 +164,7 @@ Debug.Log(GraphLayerCheck.Run(layer) ?? "GainLayer passes");</code></pre></li>
   <li><a href="../training/execution.html"><u>Training Execution Mode</u></a>: CPU or GPU training</li>
   <li><a href="../training/models.html"><u>Model Files</u></a></li>
 </ul>
+<div class="nd-pn"><a href="attention.html"><img src="img/attention-entity.png" alt=""><span><small>Previous sample</small><b>Attention</b></span></a><a class="next" href="speech-similarity.html"><img src="img/speech-similarity-testing.png" alt=""><span><small>Next sample</small><b>Speech Similarity</b></span></a></div>
           <div class="pager"><a href="attention.html"><small>Previous</small>Attention</a><a class="next" href="speech-similarity.html"><small>Next</small>Speech Similarity</a></div>
         </article>
       </div>

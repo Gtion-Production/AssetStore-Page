@@ -49,8 +49,17 @@
 </script>
         </aside>
         <article class="doc-body">
-<h1>Speech Similarity</h1>
-<p class="lead muted">The player records a few sentences, a brain learns them, and the game then tells how close live speech is to each sentence.</p>
+<div class="nd-hero">
+  <div class="nd-hero-art"><img src="img/speech-similarity-testing.png" alt="Speech Similarity sample, Testing tab with a trained model picked, the Hold and speak button and the similarity bars of four sentences, before speaking"></div>
+  <div class="nd-hero-info">
+    <div class="nd-kicker">Sample</div>
+    <h1>Speech Similarity</h1>
+    <p class="lead muted">The player records a few sentences, a brain learns them, and the game then tells how close live speech is to each sentence.</p>
+    <div class="nd-chips"><i class="nd-chip sl">Supervised</i></div>
+    <div class="nd-hero-btns"><a class="btn" href="#run-it">Run it</a><a class="btn outline" href="#code">The code</a></div>
+<!--nd-hero-extra-->  </div>
+</div>
+<div class="nd-glance"><div><b>Learning type</b><span>Supervised</span></div><div><b>Teaches</b><span>Training on the player's own voice with an Audio input, then scoring live speech against each sentence</span></div><div><b>Scene</b><span title="Sample/Speech/SpeechSimilarityExample/SpeechSimilarityExample.unity">SpeechSimilarityExample.unity</span></div><div><b>Inference Engine</b><span>Not needed</span></div></div>
 <p>This sample is <a href="../getting-started/glossary.html#supervised-learning"><u>supervised learning</u></a> on the player's own voice: each recorded clip is a <a href="../getting-started/glossary.html#sample"><u>sample</u></a> whose <a href="../getting-started/glossary.html#label"><u>label</u></a> is the sentence that was said. It runs entirely on NeuralNet Pro's own network code and the <b>Speech features</b> of an Audio input, so it needs no speech-to-text model and no Unity Inference Engine.</p>
 
 <h2 id="what-you-will-see">What you will see</h2>
@@ -60,7 +69,6 @@
   <li><b>Training</b>: build a model from the clips. A bar shows the progress and a large figure shows the accuracy at the end.</li>
   <li><b>Testing</b>: pick a model, hold the button and speak. A bar per sentence shows the similarity, and the bars move while you talk.</li>
 </ol>
-<img src="img/speech-similarity-testing.png" alt="Speech Similarity sample, Testing tab with a trained model picked, the Hold and speak button and the similarity bars of four sentences, before speaking" style="cursor:zoom-in;display:block;width:100%;max-width:900px;height:auto;border-radius:4px;margin:10px 0 0">
 
 <h2 id="run-it">Run it</h2>
 <ol>
@@ -76,7 +84,7 @@
 <h2 id="how-it-works">How it works</h2>
 <p>The brain is a <a href="../components/neural-brain-component.html"><u>NeuralBrainComponent</u></a> on the <b>Neural Brain (Speech Similarity)</b> object. The sample does not train it through an agent: <code>SimilarityNetTrainer</code> turns the clips into samples and trains the brain in the background, so the brain's settings and the <a href="../training/training-monitor.html"><u>Training Monitor</u></a> show the run.</p>
 <h3>The brain</h3>
-<table>
+<table class="nd-spec">
   <tr><th>Setting</th><th>Value</th><th>What it means</th></tr>
   <tr><td>Input</td><td><b>Speech</b> (<code>Audio &rsaquo; Audio Stream</code>, 4 seconds at 16000 Hz, <b>Speech features</b>)</td><td>The newest 4 seconds of sound, turned into 32 time steps of 12 numbers that describe the sound (384 values)</td></tr>
   <tr><td>Output</td><td><b>Sentence</b> (Enum, 100 options)</td><td>One option per possible sentence</td></tr>
@@ -131,6 +139,7 @@ if (result.Accepted)
   <li><a href="../components/neural-brain-component.html"><u>NeuralBrainComponent</u></a></li>
   <li><a href="whisper-speech.html"><u>Whisper Speech</u></a>, real speech-to-text with an ONNX model</li>
 </ul>
+<div class="nd-pn"><a href="custom-layer.html"><img src="img/custom-layer-picker.png" alt=""><span><small>Previous sample</small><b>Custom Layer</b></span></a><a class="next" href="whisper-speech.html"><img src="img/whisper-speech-game-view.png" alt=""><span><small>Next sample</small><b>Whisper Speech</b></span></a></div>
           <div class="pager"><a href="custom-layer.html"><small>Previous</small>Custom Layer</a><a class="next" href="whisper-speech.html"><small>Next</small>Whisper Speech</a></div>
         </article>
       </div>

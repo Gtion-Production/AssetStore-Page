@@ -49,8 +49,17 @@
 </script>
         </aside>
         <article class="doc-body">
-<h1>Neural Texture</h1>
-<p class="lead muted">Compares a material made with ordinary textures to the same material drawn from a neural texture, side by side.</p>
+<div class="nd-hero">
+  <div class="nd-hero-art"><img src="img/neural-texture-split.png" alt="Neural Texture sample, Texture view with the Split slider at 50 % (Ordinary BC7 on the left, Neural on the right) and the side panel with the Style list and the memory figures"></div>
+  <div class="nd-hero-info">
+    <div class="nd-kicker">Sample</div>
+    <h1>Neural Texture</h1>
+    <p class="lead muted">Compares a material made with ordinary textures to the same material drawn from a neural texture, side by side.</p>
+    <div class="nd-chips"><i class="nd-chip inf">No training</i><i class="nd-chip">Experimental</i></div>
+    <div class="nd-hero-btns"><a class="btn" href="#run-it">Run it</a><a class="btn outline" href="#code">The code</a></div>
+<!--nd-hero-extra-->  </div>
+</div>
+<div class="nd-glance"><div><b>Learning type</b><span>None (no brain)</span></div><div><b>Teaches</b><span>Viewing a baked neural texture against ordinary textures</span></div><div><b>Scene</b><span title="Sample/NeuralTexture/NtcSample.unity">NtcSample.unity</span></div><div><b>Inference Engine</b><span>Not needed</span></div></div>
 <div class="note">Neural Texture Compression is <b>Experimental</b>. Its file format, settings and shaders may change in later versions.</div>
 <p>A <b>neural texture</b> stores all the maps of a material (albedo, normal, mask) as one small network plus a compact grid of numbers, and the shader decodes them while it draws. This sample is the one without a NeuralBrain: it only shows the result of a bake. To learn how to make one, read <a href="../neural-texture/index.html"><u>Neural Texture Compression</u></a>.</p>
 
@@ -62,7 +71,6 @@
   <li><b>Texture</b>: the flat texture with a <b>Split</b> slider, ordinary textures on the left and the neural texture on the right. The ordinary side uses BC7, the usual compressed GPU format for high-quality color textures.</li>
 </ul>
 <p>The panel also shows the frame, CPU and GPU time, and the memory of the ordinary textures against the neural texture.</p>
-<img src="img/neural-texture-split.png" alt="Neural Texture sample, Texture view with the Split slider at 50 % (Ordinary BC7 on the left, Neural on the right) and the side panel with the Style list and the memory figures" style="cursor:zoom-in;display:block;width:100%;max-width:900px;height:auto;border-radius:4px;margin:10px 0 0">
 
 <h2 id="run-it">Run it</h2>
 <ol>
@@ -116,6 +124,7 @@
   <li><a href="../neural-texture/bake.html"><u>Baking a Neural Texture</u></a></li>
   <li><a href="../neural-texture/rendering.html"><u>Showing a Neural Texture</u></a></li>
 </ul>
+<div class="nd-pn"><a href="whisper-speech.html"><img src="img/whisper-speech-game-view.png" alt=""><span><small>Previous sample</small><b>Whisper Speech</b></span></a><a class="next" href="index.html"><img src="img/racing-2d-game-view.png" alt=""><span><small>Back to</small><b>All samples</b></span></a></div>
           <div class="pager"><a href="whisper-speech.html"><small>Previous</small>Whisper Speech</a><a class="next" href="../reference/index.html"><small>Next</small>Reference</a></div>
         </article>
       </div>

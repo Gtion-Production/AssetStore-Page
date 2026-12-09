@@ -39,8 +39,10 @@
       var k = d.getAttribute("data-k");
       if (!d.querySelector("a.cur, a.anc") && k in prev) d.open = prev[k];
     });
-    var h = location.hash && document.querySelector(location.hash);
+    var h = null;
+    try { h = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1))); } catch (err) { h = null; }
     if (h) h.scrollIntoView(); else window.scrollTo(0, 0);
+    if (window.ndOpenHash) window.ndOpenHash();
   }
   function go(url, push) {
     load(url).then(function (html) { swap(html, url, push); }).catch(function () { location.href = url; });
@@ -66,6 +68,7 @@
   function close() { if (box) { box.remove(); box = null; } }
   document.addEventListener("click", function (e) {
     var img = e.target.closest && e.target.closest(".doc-body img");
+    if (img && (img.closest("a") || img.classList.contains("nd-diagram"))) img = null;
     if (!img) { if (box && e.target === box) close(); return; }
     close();
     box = document.createElement("div");
@@ -79,4 +82,37 @@
     document.body.appendChild(box);
   });
   document.addEventListener("keydown", function (e) { if (e.key === "Escape") close(); });
+})();
+
+// Docs page components: sample filter, question cards (open all / close all, open the one a link points to).
+// Delegated from document, so it keeps working after the in-place page swap above.
+(function () {
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest && e.target.closest(".nd-filter button");
+    if (b) {
+      var bar = b.closest(".nd-filter"), gal = document.getElementById(bar.getAttribute("data-for"));
+      var k = b.getAttribute("data-k") || "all";
+      bar.querySelectorAll("button").forEach(function (x) { x.classList.toggle("outline", x !== b); });
+      if (gal) gal.querySelectorAll("a[data-k]").forEach(function (a) {
+        a.hidden = k !== "all" && (" " + a.getAttribute("data-k") + " ").indexOf(" " + k + " ") < 0;
+      });
+      return;
+    }
+    var q = e.target.closest && e.target.closest(".nd-qtools button");
+    if (q) {
+      var open = q.getAttribute("data-open") === "1";
+      document.querySelectorAll(".doc-body details.nd-q").forEach(function (d) { d.open = open; });
+    }
+  });
+  function openHash() {
+    if (!location.hash) return;
+    var id = location.hash.slice(1);
+    try { id = decodeURIComponent(id); } catch (err) { /* keep the raw id */ }
+    var el = document.getElementById(id);
+    var d = el && el.closest && el.closest("details.nd-q");
+    if (d) { d.open = true; el.scrollIntoView(); }
+  }
+  window.ndOpenHash = openHash;
+  openHash();
+  window.addEventListener("hashchange", openHash);
 })();

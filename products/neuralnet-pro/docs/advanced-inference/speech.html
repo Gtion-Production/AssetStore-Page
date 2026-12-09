@@ -49,8 +49,14 @@
 </script>
         </aside>
         <article class="doc-body">
-<h1>Speech</h1>
-<p class="lead muted">Turn speech into text with Whisper on plain brains, or give your own networks speech features to learn from.</p>
+<div class="nd-hero">
+  <div class="nd-hero-art"><img src="img/whisper-brains.png" alt="SpeechExample scene: the Hierarchy with Whisper Speech To Text and its three child brains (LogMel, Encoder, Decoder), and the Inspector of Decoder Brain in Advanced Inference mode with decoder_model and Execution Mode Inference Engine GPU"></div>
+  <div class="nd-hero-info">
+    <div class="nd-kicker">Advanced Inference</div>
+    <h1>Speech</h1>
+    <p class="lead muted">Turn speech into text with Whisper on plain brains, or give your own networks speech features to learn from.</p>
+<!--nd-hero-extra-->  </div>
+</div>
 <p>NeuralNet Pro has no speech model of its own. It gives you two building blocks instead:</p>
 <ul>
   <li><b>Speech-to-text with a ready-made model.</b> Whisper Tiny, a free speech recognition model, runs on three ordinary brains in Advanced Inference mode. Needs the <a href="inference-engine.html"><u>Unity Inference Engine</u></a>.</li>
@@ -75,7 +81,6 @@
   <li><b>Prepare On Start</b> loads the three models in <code>Start</code>, so the first transcription is not slow.</li>
 </ul>
 <p>The decoder brain reads back only its <code>logits</code> output, which makes each step much faster (see <a href="onnx-models.html#read-only"><u>Read only the outputs you use</u></a>).</p>
-<img src="img/whisper-brains.png" alt="SpeechExample scene: the Hierarchy with Whisper Speech To Text and its three child brains (LogMel, Encoder, Decoder), and the Inspector of Decoder Brain in Advanced Inference mode with decoder_model and Execution Mode Inference Engine GPU" style="cursor:zoom-in;display:block;width:100%;max-width:760px;height:auto;border-radius:4px;margin:10px 0 0">
 <h3>Limits</h3>
 <ul>
   <li>English only. Whisper always hears 30 seconds: a longer recording keeps only its last 30 seconds.</li>

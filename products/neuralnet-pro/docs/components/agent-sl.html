@@ -49,8 +49,15 @@
 </script>
         </aside>
         <article class="doc-body">
-<h1>AgentSL</h1>
-<p class="lead muted">An agent that also says what the right answer is, so the brain can learn from it.</p>
+<div class="nd-hero">
+  <div class="nd-hero-art"><img class="nd-diagram" src="../img/diagrams/supervised.svg" alt="Supervised learning: the brain's answer is compared with the right answer and the error corrects it"></div>
+  <div class="nd-hero-info">
+    <div class="nd-kicker">Unity Components</div>
+    <h1>AgentSL</h1>
+    <p class="lead muted">An agent that also says what the right answer is, so the brain can learn from it.</p>
+<!--nd-hero-extra-->  </div>
+</div>
+<div class="nd-glance"><div><b>What it is</b><span>An Agent that also gives the right answer</span></div><div><b>You add</b><span>OnExpectedOutput</span></div><div><b>Learning type</b><span>Supervised</span></div><div><b>Trainer</b><span>Imitation Trainer</span></div></div>
 <p><code>AgentSL</code> is the agent for <a href="../getting-started/glossary.html#supervised-learning"><u>supervised learning</u></a>: learning from examples that come with the right answer (a <a href="../getting-started/glossary.html#label"><u>label</u></a>). It does everything an <a href="agent.html"><u>Agent</u></a> does (observe in <code>OnInput</code>, act in <code>OnOutput</code>) and adds one method, <code>OnExpectedOutput</code>, where you give the answer the network should have given. Use it when your code knows the right answer: a rule you can compute, a player you want to imitate, a dataset row.</p>
 
 <h2 id="methods">The three methods</h2>

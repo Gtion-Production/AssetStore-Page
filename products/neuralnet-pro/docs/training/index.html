@@ -49,8 +49,14 @@
 </script>
         </aside>
         <article class="doc-body">
-<h1>Training</h1>
-<p class="lead muted">How a brain learns while the game runs: samples, batch steps, epochs and rounds, saving, resuming, and when training stops.</p>
+<div class="nd-hero">
+  <div class="nd-hero-art"><img class="nd-diagram" src="../img/diagrams/training.svg" alt="Agents send examples to the trainer, the trainer improves the network in rounds, and the agents use the better network"></div>
+  <div class="nd-hero-info">
+    <div class="nd-kicker">NeuralNet Pro</div>
+    <h1>Training</h1>
+    <p class="lead muted">How a brain learns while the game runs: samples, batch steps, epochs and rounds, saving, resuming, and when training stops.</p>
+<!--nd-hero-extra-->  </div>
+</div>
 <p><a href="../getting-started/glossary.html#training"><u>Training</u></a> changes the <a href="../getting-started/glossary.html#weight"><u>weights</u></a> of a network so that its answers get better. In NeuralNet Pro a brain trains inside the game: in Play mode in the Editor and in a build, on the player's device too. Nothing runs outside Unity.</p>
 <p>Training is switched on with the toggle in the header of the brain's <b>TRAINING</b> section. When it is off, the brain only runs the network.</p>
 <img src="img/training-section.png" alt="TRAINING section expanded on the Logic Operation AND brain: Low-Level Learning, General Settings and Overview" style="cursor:zoom-in;display:block;width:100%;max-width:620px;height:auto;border-radius:4px;margin:10px 0 0">
@@ -183,12 +189,12 @@ string latest = brain.SavedModelPath;  // null when nothing is saved yet</code><
 <div class="note">A model loads only into a brain with the same input and output layout. Otherwise it is refused with an error in the console and the brain keeps its current network.</div>
 
 <h2 id="pages">In this section</h2>
-<div class="features">
-  <a class="feature" href="execution.html"><h3>Training Execution Mode</h3><p>CPU or GPU for training, and how Automatic picks.</p></a>
-  <a class="feature" href="self-training.html"><h3>Self-Training</h3><p>Models that make their own samples, run by a brain.</p></a>
-  <a class="feature" href="low-level.html"><h3>Low-Level Training</h3><p>Train a network from code, with no GameObject.</p></a>
-  <a class="feature" href="models.html"><h3>Model Files</h3><p>.onnx and .gnn3: load, save, convert, CSV report.</p></a>
-  <a class="feature" href="training-monitor.html"><h3>Training Monitor</h3><p>Live charts of loss, reward and your own values.</p></a>
+<div class="features ov-cards">
+  <a class="feature ov-card" href="execution.html"><img src="img/training-execution-hint.png" alt=""><h3>Training Execution Mode</h3><p>CPU or GPU for training, and how Automatic picks.</p></a>
+  <a class="feature ov-card" href="self-training.html"><img class="nd-diagram" src="../img/diagrams/self-training.svg" alt=""><h3>Self-Training</h3><p>Models that make their own samples, run by a brain.</p></a>
+  <a class="feature ov-card" href="low-level.html"><img class="nd-diagram" src="../img/diagrams/code-train.svg" alt=""><h3>Low-Level Training</h3><p>Train a network from code, with no GameObject.</p></a>
+  <a class="feature ov-card" href="models.html"><img src="img/gnn3-inspector.png" alt=""><h3>Model Files</h3><p>.onnx and .gnn3: load, save, convert, CSV report.</p></a>
+  <a class="feature ov-card" href="training-monitor.html"><img src="img/training-monitor-window.png" alt=""><h3>Training Monitor</h3><p>Live charts of loss, reward and your own values.</p></a>
 </div>
           <div class="pager"><a href="../neural-network/layers/activation-functions.html"><small>Previous</small>Activation Functions</a><a class="next" href="execution.html"><small>Next</small>Training Execution Mode</a></div>
         </article>

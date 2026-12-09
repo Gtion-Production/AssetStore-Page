@@ -49,13 +49,21 @@
 </script>
         </aside>
         <article class="doc-body">
-<h1>Whisper Speech</h1>
-<p class="lead muted">The game shows a sentence, you say it, and Whisper Tiny turns your speech into text that is checked word by word.</p>
+<div class="nd-hero">
+  <div class="nd-hero-art"><img src="img/whisper-speech-game-view.png" alt="Whisper speech sample in Play mode before speaking: the target sentence, the Listen button and the empty word table (Target word, Heard, Similarity)"></div>
+  <div class="nd-hero-info">
+    <div class="nd-kicker">Sample</div>
+    <h1>Whisper Speech</h1>
+    <p class="lead muted">The game shows a sentence, you say it, and Whisper Tiny turns your speech into text that is checked word by word.</p>
+    <div class="nd-chips"><i class="nd-chip inf">No training</i><i class="nd-chip">Inference Engine</i></div>
+    <div class="nd-hero-btns"><a class="btn" href="#run-it">Run it</a><a class="btn outline" href="#code">The code</a></div>
+<!--nd-hero-extra-->  </div>
+</div>
+<div class="nd-glance"><div><b>Learning type</b><span>None (only runs models)</span></div><div><b>Teaches</b><span>Running three ONNX models (Whisper Tiny) in Advanced Inference mode for speech-to-text</span></div><div><b>Scene</b><span title="Sample/Speech/Whisper_SpeechExample/SpeechExample.unity">SpeechExample.unity</span></div><div><b>Inference Engine</b><span>Needed</span></div></div>
 <p>This sample trains nothing. It runs a ready-made speech-to-text model, Whisper Tiny, as three ONNX files on three brains in <b>Advanced Inference</b> mode. It shows how to chain several models and read only the outputs you need. It needs the Unity Inference Engine.</p>
 
 <h2 id="what-you-will-see">What you will see</h2>
 <p>A target sentence, a <b>Listen</b> button and a bar graph of your voice level (a green bar is loud enough to count as speech). After you speak, a table lists each word of the sentence, the word heard in its place, and how similar the two are in percent. A missing word shows as "(not heard)" and an added one as "(extra word)". The score is the average word similarity; at 0.8 or more the sentence counts as correct. <b>Play my recording</b> replays your recording and <b>Next phrase</b> moves to the next sentence.</p>
-<img src="img/whisper-speech-game-view.png" alt="Whisper speech sample in Play mode before speaking: the target sentence, the Listen button and the empty word table (Target word, Heard, Similarity)" style="cursor:zoom-in;display:block;width:100%;max-width:900px;height:auto;border-radius:4px;margin:10px 0 0">
 
 <h2 id="run-it">Run it</h2>
 <ol>
@@ -70,7 +78,7 @@
 
 <h2 id="how-it-works">How it works</h2>
 <p>All of the speech recognition sits on one object, <b>Whisper Speech To Text</b> (<code>WhisperSpeechToText</code>). Give it sound and you get text back. It mixes the sound to mono, resamples it to 16 kHz and runs three brains, which are its children:</p>
-<table>
+<table class="nd-spec">
   <tr><th>Brain</th><th>Model</th><th>What it does</th></tr>
   <tr><td>LogMel Brain</td><td><code>logmel_spectrogram.onnx</code></td><td>30 s of 16 kHz audio to a log-mel spectrogram (a picture of which pitches are loud over time)</td></tr>
   <tr><td>Encoder Brain</td><td><code>encoder_model.onnx</code></td><td>the spectrogram to audio features</td></tr>
@@ -135,6 +143,7 @@ int next = NextToken(decOut.Floats("logits"), decOut.Shape("logits"));</code></p
   <li><a href="../components/brain-as-function.html"><u>Brain as a Function</u></a></li>
   <li><a href="speech-similarity.html"><u>Speech Similarity</u></a>, recognizing your own sentences without a speech-to-text model</li>
 </ul>
+<div class="nd-pn"><a href="speech-similarity.html"><img src="img/speech-similarity-testing.png" alt=""><span><small>Previous sample</small><b>Speech Similarity</b></span></a><a class="next" href="neural-texture.html"><img src="img/neural-texture-split.png" alt=""><span><small>Next sample</small><b>Neural Texture</b></span></a></div>
           <div class="pager"><a href="speech-similarity.html"><small>Previous</small>Speech Similarity</a><a class="next" href="neural-texture.html"><small>Next</small>Neural Texture</a></div>
         </article>
       </div>

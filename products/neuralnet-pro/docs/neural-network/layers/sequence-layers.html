@@ -49,8 +49,14 @@
 </script>
         </aside>
         <article class="doc-body">
-<h1>Sequence and Memory Layers</h1>
-<p class="lead muted">Embedding turns category ids into learned vectors; GRU gives an agent a memory.</p>
+<div class="nd-hero">
+  <div class="nd-hero-art"><img class="nd-diagram" src="../../img/diagrams/sequence.svg" alt="A GRU layer passes its memory from one step to the next"></div>
+  <div class="nd-hero-info">
+    <div class="nd-kicker">Neural Layer</div>
+    <h1>Sequence and Memory Layers</h1>
+    <p class="lead muted">Embedding turns category ids into learned vectors; GRU gives an agent a memory.</p>
+<!--nd-hero-extra-->  </div>
+</div>
 <p>A plain network answers each step on its own: it forgets everything between two calls. These two layers handle data that a plain list of numbers describes badly. <b>Embedding</b> reads ids (a tile type, an item, a word) and <b>GRU</b> remembers what came before. For attention over past steps, see <a href="attention-layers.html#context-attention"><u>Context Attention</u></a>.</p>
 
 <h2 id="embedding">Embedding</h2>

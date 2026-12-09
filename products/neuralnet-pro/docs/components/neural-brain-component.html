@@ -49,8 +49,15 @@
 </script>
         </aside>
         <article class="doc-body">
-<h1>NeuralBrainComponent</h1>
-<p class="lead muted">The component that puts a NeuralBrain on a GameObject, builds it when the scene starts and releases it when the object goes.</p>
+<div class="nd-hero">
+  <div class="nd-hero-art"><img src="img/brain-inspector-overview.png" alt="NeuralBrain Inspector of the AND brain (Logic Operation sample) with every section folded: SETUP, NETWORK, ARCHITECTURE, TRAINING and IMITATION TRAINER, with their header tags"></div>
+  <div class="nd-hero-info">
+    <div class="nd-kicker">Unity Components</div>
+    <h1>NeuralBrainComponent</h1>
+    <p class="lead muted">The component that puts a NeuralBrain on a GameObject, builds it when the scene starts and releases it when the object goes.</p>
+<!--nd-hero-extra-->  </div>
+</div>
+<div class="nd-glance"><div><b>What it is</b><span>The MonoBehaviour that hosts a NeuralBrain</span></div><div><b>Add it with</b><span>Add Component &rsaquo; NeuralNet Pro &rsaquo; NeuralBrain</span></div><div><b>How many</b><span>One per GameObject</span></div><div><b>Why use it</b><span>Settings in the Inspector, training in the Training Monitor</span></div></div>
 <p>A brain is a plain C# object, <code>NeuralBrain</code>. On its own it would have nowhere to keep its settings in a scene. <code>NeuralBrainComponent</code> is the <code>MonoBehaviour</code> that hosts it: it stores the brain's settings in the scene, shows them in the Inspector (see <a href="neural-brain.html"><u>NeuralBrain</u></a>), and gives agents something to point to. Add it with <code>Add Component &rsaquo; NeuralNet Pro &rsaquo; NeuralBrain</code>. A GameObject can hold only one.</p>
 <p>Use the component whenever you can. Every setting is then visible in the Inspector, and the training shows in the Training Monitor, instead of being hidden in a script.</p>
 

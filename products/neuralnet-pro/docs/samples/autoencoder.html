@@ -49,8 +49,17 @@
 </script>
         </aside>
         <article class="doc-body">
-<h1>Autoencoder</h1>
-<p class="lead muted">A network finds out on its own that four numbers are really only two, with no labels and no learning code.</p>
+<div class="nd-hero">
+  <div class="nd-hero-art"><img src="img/autoencoder-label.png" alt="Top-left text of the Autoencoder sample in Play mode: observations kept, rounds and a reconstruction error of 0.0018"></div>
+  <div class="nd-hero-info">
+    <div class="nd-kicker">Sample</div>
+    <h1>Autoencoder</h1>
+    <p class="lead muted">A network finds out on its own that four numbers are really only two, with no labels and no learning code.</p>
+    <div class="nd-chips"><i class="nd-chip ul">Unsupervised</i></div>
+    <div class="nd-hero-btns"><a class="btn" href="#run-it">Run it</a><a class="btn outline" href="#code">The code</a></div>
+<!--nd-hero-extra-->  </div>
+</div>
+<div class="nd-glance"><div><b>Learning type</b><span>Unsupervised</span></div><div><b>Teaches</b><span>The Autoencoder Trainer: a network rebuilds its input through a narrow middle and finds that four numbers are really two</span></div><div><b>Scene</b><span title="Sample/Data/AutoencoderExample/AutoencoderExample.unity">AutoencoderExample.unity</span></div><div><b>Inference Engine</b><span>Not needed</span></div></div>
 <p>An <a href="../getting-started/glossary.html#autoencoder"><u>autoencoder</u></a> is a network trained to give back its own input. That sounds useless, until the middle of the network is made narrower than the input. To rebuild the input through that narrow middle, the network has to find a short description of the data: the <a href="../getting-started/glossary.html#latent"><u>latent</u></a> code. No one tells it what the right answer is, because the answer is the input itself. This is <a href="../getting-started/glossary.html#unsupervised-learning"><u>unsupervised learning</u></a>.</p>
 <p>In this sample the agent sees four numbers built from just two random numbers, <code>a</code> and <code>b</code> (each between 0 and 1): <code>[a, b, (a + b) / 2, (a - b + 1) / 2]</code>. The last two can always be worked out from the first two. The network's middle is 2 neurons wide, so it can only succeed by discovering that.</p>
 
@@ -61,7 +70,6 @@
   <li><b>rounds</b>: how many training rounds have started;</li>
   <li><b>reconstruction error</b>: the average squared difference between what the agent saw and what the network rebuilt. It starts high and falls toward 0 as the network learns.</li>
 </ul>
-<img src="img/autoencoder-label.png" alt="Top-left text of the Autoencoder sample in Play mode: observations kept, rounds and a reconstruction error of 0.0018" style="cursor:zoom-in;display:block;width:100%;max-width:520px;height:auto;border-radius:4px;margin:10px 0 0">
 
 <h2 id="run-it">Run it</h2>
 <ol>
@@ -82,7 +90,7 @@
   <li><b>Activation</b>: Sigmoid on the hidden layers and the output. Sigmoid gives values between 0 and 1, which covers all four inputs. See <a href="../neural-network/layers/activation-functions.html"><u>Activation Functions</u></a>.</li>
 </ul>
 <p>The trainer is the <a href="../neural-network/learning/unsupervised/autoencoder-trainer.html"><u>Autoencoder Trainer</u></a>. While the brain trains, it keeps every observation the agent makes and trains the network to give that same observation back.</p>
-<table>
+<table class="nd-spec">
   <tr><th>Setting</th><th>Value</th><th>What it means</th></tr>
   <tr><td><b>Round Interval (observations)</b></td><td>256</td><td>A training <a href="../getting-started/glossary.html#round"><u>round</u></a> starts after every 256 new observations.</td></tr>
   <tr><td><b>Max Samples</b></td><td>10000</td><td>The most observations kept. When full, the oldest are dropped.</td></tr>
@@ -147,6 +155,7 @@ public class RebuiltOutput : NeuralOutput
   <li><a href="image-autoencoder.html"><u>Image Autoencoder</u></a>: the same idea on photos</li>
   <li><a href="../training/training-monitor.html"><u>Training Monitor</u></a></li>
 </ul>
+<div class="nd-pn"><a href="diabetes.html"><img src="img/diabetes-screen.png" alt=""><span><small>Previous sample</small><b>Diabetes Prediction</b></span></a><a class="next" href="path-finding.html"><img src="img/path-finding-game-view.png" alt=""><span><small>Next sample</small><b>Path Finding</b></span></a></div>
           <div class="pager"><a href="diabetes.html"><small>Previous</small>Diabetes Prediction</a><a class="next" href="path-finding.html"><small>Next</small>Path Finding</a></div>
         </article>
       </div>

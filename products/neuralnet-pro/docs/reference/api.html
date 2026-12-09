@@ -49,8 +49,15 @@
 </script>
         </aside>
         <article class="doc-body">
-<h1>API Cheat Sheet</h1>
-<p class="lead muted">The public calls you use most, grouped by task, with a one-line example each.</p>
+<div class="nd-hero">
+  <div class="nd-hero-art"><img class="nd-diagram" src="../img/diagrams/api.svg" alt="API reference"></div>
+  <div class="nd-hero-info">
+    <div class="nd-kicker">Reference</div>
+    <h1>API Cheat Sheet</h1>
+    <p class="lead muted">The public calls you use most, grouped by task, with a one-line example each.</p>
+<!--nd-hero-extra-->  </div>
+</div>
+<div class="nd-apiwrap"><div class="nd-apimain">
 <p>This page lists the members most projects need. It is a lookup table, not a tutorial: each group links to the page that explains it. Everything here is in the namespace <code>Gtion.NeuralNetwork</code>, except the layer stack builder (<code>Gtion.NeuralNetwork.Graph</code>).</p>
 <p>A few words used below: a <b>brain</b> (<code>NeuralBrain</code>) holds a <a href="../getting-started/glossary.html#neural-network"><u>neural network</u></a> and its settings. An <b>agent</b> is a component that gives the brain what it observes and acts on the answer. <a href="../getting-started/glossary.html#inference"><u>Inference</u></a> means running the network to get an answer; <a href="../getting-started/glossary.html#training"><u>training</u></a> means changing its weights so the answers get better.</p>
 
@@ -221,6 +228,7 @@ g.ZeroGrad();
 g.TrainSample(new[] { 1f, 0f }, new[] { 1f }, 1f, GraphLoss.Mse);
 opt.Step(g, config, 1);</code></pre>
 <div class="note">The <a href="../getting-started/glossary.html#learning-rate"><u>learning rate</u></a> sets how big each weight change is. A higher value learns faster but can overshoot and become unstable; a lower value is steadier but slower. New brains start with Adam at 0.01.</div>
+</div><nav class="nd-apitoc" aria-label="On this page"><b>On this page</b><a href="#get-brain">Getting the brain</a><a href="#function">Running a brain as a function</a><a href="#agents">Writing an agent</a><a href="#input">Giving inputs (NeuralInput)</a><a href="#output">Reading outputs (NeuralOutput)</a><a href="#training">Training a brain</a><a href="#dataset">Training from a dataset</a><a href="#models">Saving and loading models</a><a href="#low-level">Low-level networks</a></nav></div>
           <div class="pager"><a href="index.html"><small>Previous</small>Reference</a><a class="next" href="assemblies.html"><small>Next</small>Assemblies</a></div>
         </article>
       </div>

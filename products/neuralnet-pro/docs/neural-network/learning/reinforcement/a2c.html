@@ -49,8 +49,15 @@
 </script>
         </aside>
         <article class="doc-body">
-<h1>A2C Trainer</h1>
-<p class="lead muted">Policy Gradient with a critic: a second network predicts how good each situation is, and every step is judged by how much better or worse it turned out than expected.</p>
+<div class="nd-hero">
+  <div class="nd-hero-art"><img class="nd-diagram" src="../../../img/diagrams/reinforcement.svg" alt="Reinforcement learning: the agent acts in the world and gets an observation and a reward back"></div>
+  <div class="nd-hero-info">
+    <div class="nd-kicker">Reinforcement Learning</div>
+    <h1>A2C Trainer</h1>
+    <p class="lead muted">Policy Gradient with a critic: a second network predicts how good each situation is, and every step is judged by how much better or worse it turned out than expected.</p>
+<!--nd-hero-extra-->  </div>
+</div>
+<div class="nd-glance"><div><b>Dropdown name</b><span>Advantage Actor-Critic (A2C)</span></div><div><b>Learning type</b><span>Reinforcement</span></div><div><b>Adds</b><span>A critic network that predicts how good a state is</span></div><div><b>Good for</b><span>Fewer episodes than Policy Gradient</span></div></div>
 <p>In the <b>Trainer</b> dropdown this trainer is called <b>Advantage Actor-Critic (A2C)</b>. It learns like the <a href="policy-gradient.html"><u>Policy Gradient Trainer</u></a>, but it judges each step more fairly, so it usually needs fewer episodes.</p>
 
 <h2 id="what-it-does">What it does</h2>

@@ -49,8 +49,14 @@
 </script>
         </aside>
         <article class="doc-body">
-<h1>Common Problems</h1>
-<p class="lead muted">Symptoms you may run into, why they happen and how to fix them, grouped by topic.</p>
+<div class="nd-hero">
+  <div class="nd-hero-art"><img class="nd-diagram" src="../img/diagrams/problems.svg" alt="Common problems"></div>
+  <div class="nd-hero-info">
+    <div class="nd-kicker">NeuralNet Pro</div>
+    <h1>Common Problems</h1>
+    <p class="lead muted">Symptoms you may run into, why they happen and how to fix them, grouped by topic.</p>
+<!--nd-hero-extra-->  </div>
+</div>
 <p>Find the group that matches what you see, then the symptom. Where NeuralNet Pro writes a message in the Console or the inspector, the entry quotes it, so you can also search this page for the message text.</p>
 <ul>
   <li><a href="#setup"><u>Setup and requirements</u></a></li>
@@ -65,189 +71,192 @@
   <li><a href="#neural-texture"><u>Neural textures</u></a></li>
 </ul>
 
+<div class="nd-qtools"><button class="btn outline" data-open="1">Open all</button><button class="btn outline" data-open="0">Close all</button></div>
+
 <h2 id="setup">Setup and requirements</h2>
 
-<h3 id="needs-inference-engine">"... needs the Unity Inference Engine package"</h3>
+<details class="nd-q"><summary><h3 id="needs-inference-engine">"... needs the Unity Inference Engine package"</h3></summary><div class="nd-a">
 <p><b>Cause:</b> a feature that runs ONNX models is used while the optional <a href="../advanced-inference/inference-engine.html"><u>Unity Inference Engine</u></a> package is missing. The full message ends with "Install it from Window / Package Manager, or from Window / NeuralNet Pro / Welcome." The same cause hides the <b>Image/MobileNet</b> and <b>Image/Custom ONNX</b> inputs from the Add Input menu, and makes <code>Window &rsaquo; NeuralNet Pro &rsaquo; Hugging Face</code> open the Welcome window instead.</p>
 <p><b>Fix:</b> open <code>Window &rsaquo; NeuralNet Pro &rsaquo; Welcome</code> and press <b>Install 2.6.1</b> on the OPTIONAL PACKAGE card. Wait for Unity to recompile.</p>
-
-<h3 id="engine-install-failed">Installing the Inference Engine fails</h3>
+</div></details>
+<details class="nd-q"><summary><h3 id="engine-install-failed">Installing the Inference Engine fails</h3></summary><div class="nd-a">
 <p><b>Cause:</b> the Package Manager could not add <code>com.unity.ai.inference</code>, usually because there is no internet connection or the registry is blocked. The Welcome window shows "The install failed:" and the Console "Could not install com.unity.ai.inference: ...".</p>
 <p><b>Fix:</b> install it yourself from <code>Window &rsaquo; Package Manager</code> (add the package by name). See <a href="../advanced-inference/inference-engine.html#install"><u>Install it</u></a>.</p>
-
-<h3 id="menu-moved">A menu item from an older version is gone</h3>
+</div></details>
+<details class="nd-q"><summary><h3 id="menu-moved">A menu item from an older version is gone</h3></summary><div class="nd-a">
 <p><b>Cause:</b> menus were reorganized under <code>Window &rsaquo; NeuralNet Pro</code>. <code>Tools &rsaquo; NeuralNet Pro &rsaquo; Check Requirements</code> was replaced by <code>Window &rsaquo; NeuralNet Pro &rsaquo; Welcome</code>, and <b>Neural Texture Bake</b> is now <code>NTC (Experimental) &rsaquo; Texture Baker</code>.</p>
 <p><b>Fix:</b> use <code>Window &rsaquo; NeuralNet Pro &rsaquo; Welcome</code> to see whether the Inference Engine is installed, and <code>Window &rsaquo; NeuralNet Pro &rsaquo; NTC (Experimental) &rsaquo; Texture Baker</code> to bake neural textures.</p>
-
+</div></details>
 <h2 id="not-learning">Agent does not learn</h2>
 
-<h3 id="edit-mode-agent">My reinforcement learning agent never finishes an episode when I run it in Edit mode</h3>
+<details class="nd-q"><summary><h3 id="edit-mode-agent">My reinforcement learning agent never finishes an episode when I run it in Edit mode</h3></summary><div class="nd-a">
 <p><b>Cause:</b> an <code>AgentRL</code> registers with its brain in <code>OnEnable</code>. In Edit mode Unity does not call <code>OnEnable</code> on a script without <code>[ExecuteAlways]</code>, so the agent never registers, and nothing reports it.</p>
 <p><b>Fix:</b> add <code>[ExecuteAlways]</code> to your agent class if you run it outside Play mode (for example from a context menu or an Editor test). Agents in Play mode need nothing.</p>
-
-<h3 id="needs-agentrl">"Reinforcement learning needs agents derived from AgentRL"</h3>
+</div></details>
+<details class="nd-q"><summary><h3 id="needs-agentrl">"Reinforcement learning needs agents derived from AgentRL"</h3></summary><div class="nd-a">
 <p><b>Cause:</b> a brain set to Reinforcement learning was given an agent that is not an <code>AgentRL</code> (for example an <code>AgentSL</code>). Only an <code>AgentRL</code> has rewards and episodes.</p>
 <p><b>Fix:</b> derive your agent from <code>AgentRL</code>. See <a href="../components/agent-rl.html"><u>AgentRL</u></a>. Code from older versions: <code>RLAgent</code> is now <code>AgentRL</code>.</p>
-
-<h3 id="always-same-action">The agents keep doing the same thing and never find better actions</h3>
+</div></details>
+<details class="nd-q"><summary><h3 id="always-same-action">The agents keep doing the same thing and never find better actions</h3></summary><div class="nd-a">
 <p><b>Cause (Experience Replay trainer):</b> <a href="../getting-started/glossary.html#exploration"><u>exploration</u></a> is off. The policy trainers (Policy Gradient, A2C, PPO, Replay Buffer) have no Exploration Rate: they explore through Entropy Bonus and Action Noise Range, so check that Entropy Bonus is not 0. For Experience Replay the brain inspector recommends: "Exploration Rate 0: the agents only repeat what they already know and never find better actions. Try 0.1 - 0.3."</p>
 <p><b>Fix:</b> press the recommendation's fix button, or set the Exploration Rate to about 0.2 and let it fall with a Decay mode. See <a href="../neural-network/learning/reinforcement/exploration.html"><u>Exploration and Rewards</u></a>.</p>
-
-<h3 id="policy-saturates">A policy trainer's answers stick at 0 and 1, and some situations stay wrong for good</h3>
+</div></details>
+<details class="nd-q"><summary><h3 id="policy-saturates">A policy trainer's answers stick at 0 and 1, and some situations stay wrong for good</h3></summary><div class="nd-a">
 <p><b>Cause:</b> each update moves the <a href="../getting-started/glossary.html#policy"><u>policy</u></a> too far, so it becomes sure of itself too early and stops trying other options. Two inspector recommendations point at it: a <a href="../getting-started/glossary.html#learning-rate"><u>learning rate</u></a> that "is high for a policy trainer", and many <a href="../getting-started/glossary.html#epoch"><u>Epochs</u></a> ("the policy becomes almost deterministic after one update and stops exploring").</p>
 <p><b>Fix:</b> use the recommendation's fix button, or set a learning rate of 0.005 to 0.02 and 1 to 4 Epochs. (PPO is the exception: there, 3 to 10 Epochs is usual.)</p>
-
-<h3 id="ppo-gets-worse">PPO learns at first, then gets worse the longer it trains</h3>
+</div></details>
+<details class="nd-q"><summary><h3 id="ppo-gets-worse">PPO learns at first, then gets worse the longer it trains</h3></summary><div class="nd-a">
 <p><b>Cause:</b> PPO limits how far one round may change the policy (the <a href="../getting-started/glossary.html#clip"><u>clip</u></a>). It checks that limit only between groups of weight updates (passes), so with many updates in one pass the policy moves past the limit and the next pass has to undo it, and the policy drifts. The <b>Clip Fraction (PPO)</b> chart in the <a href="../training/training-monitor.html"><u>Training Monitor</u></a> stays high when this happens.</p>
 <p><b>Fix:</b> lower the learning rate, or lower <b>Updates Per Pass</b> (default 8), the number of weight updates between two checks of the clip. See <a href="../neural-network/learning/reinforcement/ppo.html"><u>PPO Trainer</u></a>.</p>
-
-<h3 id="returns-cut">"... returns were far outside the usual range ... and were cut"</h3>
+</div></details>
+<details class="nd-q"><summary><h3 id="returns-cut">"... returns were far outside the usual range ... and were cut"</h3></summary><div class="nd-a">
 <p><b>Cause:</b> a few episodes earned a total <a href="../getting-started/glossary.html#reward"><u>reward</u></a> much larger than the rest (more than 5 times the usual spread, the standard deviation, away from the average). The trainer cuts them so one lucky episode cannot rescale the training.</p>
 <p><b>Fix:</b> keep rare rewards within about 10 to 100 times a normal step's reward. A huge bonus for a rare event teaches less than a moderate one.</p>
-
-<h3 id="gru-experience-replay">"A network with a memory (GRU) learns from episodes"</h3>
+</div></details>
+<details class="nd-q"><summary><h3 id="gru-experience-replay">"A network with a memory (GRU) learns from episodes"</h3></summary><div class="nd-a">
 <p><b>Cause:</b> the hidden layers include a GRU (memory) layer, and the brain uses the Experience Replay trainer. Experience Replay keeps single states, so a memory has nothing to learn from, and training is switched off.</p>
 <p><b>Fix:</b> pick Policy Gradient, A2C, PPO or Replay Buffer. See <a href="../neural-network/learning/reinforcement/memory.html"><u>Memory in Reinforcement Learning</u></a>.</p>
-
-<h3 id="relu-zeros">My network outputs only zeros (ReLU)</h3>
+</div></details>
+<details class="nd-q"><summary><h3 id="relu-zeros">My network outputs only zeros (ReLU)</h3></summary><div class="nd-a">
 <p><b>Cause:</b> ReLU neurons can "die": after a too-large update they give 0 for every input and stop learning.</p>
 <p><b>Fix:</b> lower the learning rate, or use Tanh or Sigmoid in the hidden layers. See <a href="../neural-network/layers/activation-functions.html"><u>Activation Functions</u></a>.</p>
-
-<h3 id="autoencoder-size">"Autoencoder Trainer: the network has N input value(s) and M output value(s)"</h3>
+</div></details>
+<details class="nd-q"><summary><h3 id="autoencoder-size">"Autoencoder Trainer: the network has N input value(s) and M output value(s)"</h3></summary><div class="nd-a">
 <p><b>Cause:</b> an <a href="../getting-started/glossary.html#autoencoder"><u>autoencoder</u></a> rebuilds its input, so it needs as many outputs as inputs. A related warning, "some observations are out of reach", means the output activation cannot reach the input values (Sigmoid only gives 0 to 1, for example).</p>
 <p><b>Fix:</b> make the output count match the input count. For the range warning, set the output activation to Linear or bring the inputs into that range. See <a href="../neural-network/learning/unsupervised/autoencoder-trainer.html"><u>Autoencoder Trainer</u></a>.</p>
-
+</div></details>
 <h2 id="slow">Training is slow / GPU not used</h2>
 
-<h3 id="no-compute-training">"Training Execution Mode 'Compute Shader': this device has no compute shader support, training with Job Burst."</h3>
+<details class="nd-q"><summary><h3 id="no-compute-training">"Training Execution Mode 'Compute Shader': this device has no compute shader support, training with Job Burst."</h3></summary><div class="nd-a">
 <p><b>Cause:</b> the graphics API of this device or Editor has no compute shaders. A similar message, "This device has no compute shader support: Inference Engine runs on the CPU.", appears for ONNX models.</p>
 <p><b>Fix:</b> nothing breaks: the CPU takes over. To train on the GPU, use a platform and graphics API with compute shaders. See <a href="../training/execution.html"><u>Training Execution Mode</u></a>.</p>
-
-<h3 id="engine-mode-training">"Inference Engine execution modes are for running models, not for training: this brain trains with Job Burst."</h3>
+</div></details>
+<details class="nd-q"><summary><h3 id="engine-mode-training">"Inference Engine execution modes are for running models, not for training: this brain trains with Job Burst."</h3></summary><div class="nd-a">
 <p><b>Cause:</b> the brain's Execution Mode is Inference Engine CPU or GPU, and the brain trains. Those modes only run models.</p>
 <p><b>Fix:</b> set the Execution Mode to Job Burst or Compute Shader while training. Switch to an Inference Engine mode afterwards if you only run the model.</p>
-
-<h3 id="frame-stalls">The game freezes for a moment every time a training round runs</h3>
+</div></details>
+<details class="nd-q"><summary><h3 id="frame-stalls">The game freezes for a moment every time a training round runs</h3></summary><div class="nd-a">
 <p><b>Cause:</b> the training Frame Budget is 0, so a whole round trains inside one frame. The inspector recommends: "Frame Budget 0 trains a whole round inside one frame: the frame stalls as long as the round takes. Try 2 ms."</p>
 <p><b>Fix:</b> set Frame Budget to about 2 ms. The round then spreads over several frames.</p>
-
+</div></details>
 <h2 id="nan">NaN or exploding values</h2>
 
-<h3 id="nan-loss">The Training Monitor says "NaN/Infinity loss samples skipped"</h3>
+<details class="nd-q"><summary><h3 id="nan-loss">The Training Monitor says "NaN/Infinity loss samples skipped"</h3></summary><div class="nd-a">
 <p><b>Cause:</b> the weights grew until the numbers overflowed. Almost always the learning rate is too high for the optimizer. The inspector warns beforehand: "This learning rate is high for Adam (usually 0.001 - 0.01): the training may diverge."</p>
 <p><b>Fix:</b> lower the learning rate (for Adam, 0.001 to 0.01), reset the training, and start again. See <a href="../training/training-monitor.html"><u>Training Monitor</u></a>.</p>
-
-<h3 id="nan-input">An input is sometimes NaN or Infinity</h3>
+</div></details>
+<details class="nd-q"><summary><h3 id="nan-input">An input is sometimes NaN or Infinity</h3></summary><div class="nd-a">
 <p><b>Cause:</b> your code gives an invalid number, for example a division by zero. With automatic input normalization, NeuralNet Pro maps NaN to 0.5 and Infinity to 1 (negative Infinity to 0) and does not let it change the learned range, so training goes on, but the network learns from a wrong value.</p>
 <p><b>Fix:</b> find the source in your input code and give a real value. Distances and directions to an object at the same position are a common cause.</p>
-
+</div></details>
 <h2 id="io">Inputs and outputs</h2>
 
-<h3 id="fed-zeros">"Neural input 'x' ...: no value of N number(s) was given with the Set methods, it is fed zeros."</h3>
+<details class="nd-q"><summary><h3 id="fed-zeros">"Neural input 'x' ...: no value of N number(s) was given with the Set methods, it is fed zeros."</h3></summary><div class="nd-a">
 <p><b>Cause:</b> the brain has an input entry your code never sets. The network then gets zeros for it every step.</p>
 <p><b>Fix:</b> set the input in your agent's input code (<code>SetFloat</code>, <code>SetFloats</code>, <code>SetTransform</code> and so on, by the entry's name), or remove the entry. See <a href="../neural-network/io/neural-input.html"><u>Neural Input</u></a>.</p>
-
-<h3 id="unknown-input">"Unknown input 'x'. The brain's inputs: ..."</h3>
+</div></details>
+<details class="nd-q"><summary><h3 id="unknown-input">"Unknown input 'x'. The brain's inputs: ..."</h3></summary><div class="nd-a">
 <p><b>Cause:</b> the name in your code does not match an input entry. Names are matched exactly. The message lists the names that exist. The same holds for "Unknown output".</p>
 <p><b>Fix:</b> use one of the listed names, or rename the entry in the inspector. Keep an <code>InputRef</code> from <code>Input("name")</code> for inputs you set often.</p>
-
-<h3 id="wrong-count">"Input 'x' (...) takes N value(s), M given."</h3>
+</div></details>
+<details class="nd-q"><summary><h3 id="wrong-count">"Input 'x' (...) takes N value(s), M given."</h3></summary><div class="nd-a">
 <p><b>Cause:</b> you gave a different number of values than the entry holds, for example 2 values to a Vector3 input or a wrong array length.</p>
 <p><b>Fix:</b> give exactly N values, or change the entry's size in the inspector.</p>
-
-<h3 id="observation-mismatch">"Input observation and required input doesn't match, Required: N , Received: M"</h3>
+</div></details>
+<details class="nd-q"><summary><h3 id="observation-mismatch">"Input observation and required input doesn't match, Required: N , Received: M"</h3></summary><div class="nd-a">
 <p><b>Cause:</b> the network expects N input values, but M arrived. This happens when the input entries changed after the network or model was made, or when code adds raw values that do not match the layout.</p>
 <p><b>Fix:</b> make the entries match the network, or reset the training so a new network is built for the current entries.</p>
-
+</div></details>
 <h2 id="editor">Play mode and Editor</h2>
 
-<h3 id="runasync-edit-mode">RunAsync never finishes outside Play mode</h3>
+<details class="nd-q"><summary><h3 id="runasync-edit-mode">RunAsync never finishes outside Play mode</h3></summary><div class="nd-a">
 <p><b>Cause:</b> <code>RunAsync</code> runs a model over several frames. In Edit mode the Editor does not advance frames while it is idle, so the call can wait a long time.</p>
 <p><b>Fix:</b> use <code>Run</code> in Editor tools and Edit mode code. Use <code>RunAsync</code> in Play mode and builds.</p>
-
-<h3 id="second-play">Something behaves differently the second time I press Play</h3>
+</div></details>
+<details class="nd-q"><summary><h3 id="second-play">Something behaves differently the second time I press Play</h3></summary><div class="nd-a">
 <p><b>Cause:</b> with Enter Play Mode Options set to skip the domain reload, static fields keep their values between Play sessions. NeuralNet Pro resets its own static state each time; static fields in your own scripts are not reset.</p>
 <p><b>Fix:</b> reset your own static fields in a method marked <code>[RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]</code>, or keep the state on a component instead.</p>
-
+</div></details>
 <h2 id="models">Models and files</h2>
 
-<h3 id="old-formats">My old .gnn or .gnn2 model does not load</h3>
+<details class="nd-q"><summary><h3 id="old-formats">My old .gnn or .gnn2 model does not load</h3></summary><div class="nd-a">
 <p><b>Cause:</b> NeuralNet Pro 2.0 reads <code>.gnn3</code> models (and <code>.onnx</code> files). The older <code>.gnn</code> and <code>.gnn2</code> formats are not supported, and there is no converter.</p>
 <p><b>Fix:</b> train the network again in 2.0 and save it as <code>.gnn3</code>. See <a href="../training/models.html"><u>Model Files</u></a>.</p>
-
-<h3 id="not-a-model">"'x' is not a model NeuralNet Pro can use (a .gnn3 or an .onnx file)."</h3>
+</div></details>
+<details class="nd-q"><summary><h3 id="not-a-model">"'x' is not a model NeuralNet Pro can use (a .gnn3 or an .onnx file)."</h3></summary><div class="nd-a">
 <p><b>Cause:</b> the Model field got a file NeuralNet Pro cannot use. Whenever the Inference Engine is missing, the message adds that ONNX files need the Unity Inference Engine package, because without it an <code>.onnx</code> is not imported as a model.</p>
 <p><b>Fix:</b> assign a <code>.gnn3</code> or an <code>.onnx</code>. For ONNX files, <a href="../advanced-inference/inference-engine.html#install"><u>install the Inference Engine</u></a> first.</p>
-
-<h3 id="needs-advanced">"'x' is an ONNX model (.onnx): it needs the Advanced Inference mode"</h3>
+</div></details>
+<details class="nd-q"><summary><h3 id="needs-advanced">"'x' is an ONNX model (.onnx): it needs the Advanced Inference mode"</h3></summary><div class="nd-a">
 <p><b>Cause:</b> a brain in Generic mode got an ONNX model that NeuralNet Pro cannot run or train itself.</p>
 <p><b>Fix:</b> switch the brain to <b>Advanced Inference</b>. When you assign the file in the inspector, the brain offers this for you. See <a href="../advanced-inference/onnx-models.html#assign"><u>Give the model to a brain</u></a>.</p>
-
-<h3 id="generic-only">"Agents, training and datasets need a NeuralNet Pro network in the Generic mode."</h3>
+</div></details>
+<details class="nd-q"><summary><h3 id="generic-only">"Agents, training and datasets need a NeuralNet Pro network in the Generic mode."</h3></summary><div class="nd-a">
 <p><b>Cause:</b> an agent, a trainer or a dataset run uses a brain in Advanced Inference mode. Such a brain only runs its model as a function.</p>
 <p><b>Fix:</b> use a separate brain in Generic mode for agents and training. If the ONNX model is made of layers NeuralNet Pro understands, convert it to <code>.gnn3</code> when the brain offers it, and it can train in Generic mode.</p>
-
-<h3 id="not-plain-layers">"This model is not a plain sequence of layers: it runs on Inference Engine and can't be trained, so training is switched off."</h3>
+</div></details>
+<details class="nd-q"><summary><h3 id="not-plain-layers">"This model is not a plain sequence of layers: it runs on Inference Engine and can't be trained, so training is switched off."</h3></summary><div class="nd-a">
 <p><b>Cause:</b> the brain's model holds operations NeuralNet Pro cannot train, so it runs on the Inference Engine for inference only.</p>
 <p><b>Fix:</b> to train, build the network in the brain's inspector (an MLP or a Layer Stack) instead of loading this model. To only run it, turn training off.</p>
-
-<h3 id="model-mismatch">"Unable to load Neural Model, the model isn't matches with Input/Output of NeuralInput"</h3>
+</div></details>
+<details class="nd-q"><summary><h3 id="model-mismatch">"Unable to load Neural Model, the model isn't matches with Input/Output of NeuralInput"</h3></summary><div class="nd-a">
 <p><b>Cause:</b> the brain's input or output entries changed after the model was saved, so the model's sizes no longer fit.</p>
 <p><b>Fix:</b> undo the change to the entries, or remove the model from the brain and train a new one.</p>
-
-<h3 id="hf-not-added">A Hugging Face install says "cannot be used ... Nothing was added for it."</h3>
+</div></details>
+<details class="nd-q"><summary><h3 id="hf-not-added">A Hugging Face install says "cannot be used ... Nothing was added for it."</h3></summary><div class="nd-a">
 <p><b>Cause:</b> one of two things: "the weights are in a separate data file" (Unity imports an ONNX model only as one file), or the file is too large to place in a project (over 1.5 GB).</p>
 <p><b>Fix:</b> pick another model, or a smaller variant under <b>Precision</b>. See <a href="../advanced-inference/hugging-face.html"><u>Hugging Face</u></a>.</p>
-
-<h3 id="hf-install-anyway">Installed with Install anyway, the .onnx fails to import</h3>
+</div></details>
+<details class="nd-q"><summary><h3 id="hf-install-anyway">Installed with Install anyway, the .onnx fails to import</h3></summary><div class="nd-a">
 <p><b>Cause:</b> the pre-check marked the model <b>NOT SUPPORTED</b> because it uses operations the Inference Engine lacks. <b>Install anyway</b> places the <code>.onnx</code>, and Unity's import then reports the operations it lacks. 4-bit and 8-bit files (q4, int8, quantized) often need such operations.</p>
 <p><b>Fix:</b> delete the file and choose <b>fp16</b> or full precision under <b>Precision</b>, or another model whose check shows <b>COMPATIBLE</b>.</p>
-
+</div></details>
 <h2 id="builds">Builds</h2>
 
-<h3 id="image-no-model">"Image input 'x' has no model: pick the '...' .onnx file in its Model field."</h3>
+<details class="nd-q"><summary><h3 id="image-no-model">"Image input 'x' has no model: pick the '...' .onnx file in its Model field."</h3></summary><div class="nd-a">
 <p><b>Cause:</b> a MobileNet image input finds its model file by itself, but only in the Editor. If the input's Model field was never filled (for example the brain was made from code), the build has no model for it.</p>
 <p><b>Fix:</b> select the brain in the Editor so the input fills its Model field, or pick the file yourself, then save the scene or prefab before building. See <a href="../advanced-inference/built-in-models.html"><u>Built-in Models</u></a>.</p>
-
+</div></details>
 <h2 id="speech">Speech and microphone</h2>
 
-<h3 id="first-slow">The first transcription is much slower than the next ones</h3>
+<details class="nd-q"><summary><h3 id="first-slow">The first transcription is much slower than the next ones</h3></summary><div class="nd-a">
 <p><b>Cause:</b> the models load and the Inference Engine prepares its GPU work on the first run.</p>
 <p><b>Fix:</b> load the models early. The Whisper sample's <b>Prepare On Start</b> does this in <code>Start</code>. See <a href="../advanced-inference/speech.html"><u>Speech</u></a>.</p>
-
-<h3 id="clip-streaming">Whisper cannot read my AudioClip</h3>
+</div></details>
+<details class="nd-q"><summary><h3 id="clip-streaming">Whisper cannot read my AudioClip</h3></summary><div class="nd-a">
 <p><b>Cause:</b> the clip's Load Type is Streaming, so its samples cannot be read.</p>
 <p><b>Fix:</b> select the clip and set its Load Type to Decompress On Load in its import settings.</p>
-
-<h3 id="slow-decoder">An Advanced Inference model is slow on the GPU, every run</h3>
+</div></details>
+<details class="nd-q"><summary><h3 id="slow-decoder">An Advanced Inference model is slow on the GPU, every run</h3></summary><div class="nd-a">
 <p><b>Cause:</b> after each run, every output is copied back from the GPU, including large ones you never read (a text decoder's caches, for example).</p>
 <p><b>Fix:</b> call <code>output.ReadOnly("name")</code> with only the outputs you use. See <a href="../advanced-inference/onnx-models.html#read-only"><u>Read only the outputs you use</u></a>.</p>
-
-<h3 id="similarity-limits">Speech Similarity picks a sentence for anything I say, or nothing for short words</h3>
+</div></details>
+<details class="nd-q"><summary><h3 id="similarity-limits">Speech Similarity picks a sentence for anything I say, or nothing for short words</h3></summary><div class="nd-a">
 <p><b>Cause:</b> the sample's network always answers with the closest of its trained sentences; it has no "none of these" answer. Speech shorter than the component's <b>Min Speech Seconds</b> (default 1) gets no answer at all.</p>
 <p><b>Fix:</b> treat a low similarity as "not recognized" in your game. For short phrases, lower <b>Min Speech Seconds</b>. See <a href="../samples/speech-similarity.html"><u>Speech Similarity</u></a>.</p>
-
+</div></details>
 <h2 id="neural-texture">Neural textures</h2>
 
-<h3 id="ntc-black">The neural texture material is black</h3>
+<details class="nd-q"><summary><h3 id="ntc-black">The neural texture material is black</h3></summary><div class="nd-a">
 <p><b>Cause:</b> the material has no <code>.gntc</code> in its <b>Neural Texture</b> slot ("Drop a .gntc here. Without one the surface is black.").</p>
 <p><b>Fix:</b> drag the <code>.gntc</code> onto the slot, or use <b>Create Material</b> in the <code>.gntc</code> inspector. See <a href="../neural-texture/rendering.html"><u>Showing a Neural Texture</u></a>.</p>
-
-<h3 id="ntc-no-urp">"The shader Gtion/NeuralTexture/Lit was not found. Is the Universal Render Pipeline package installed?"</h3>
+</div></details>
+<details class="nd-q"><summary><h3 id="ntc-no-urp">"The shader Gtion/NeuralTexture/Lit was not found. Is the Universal Render Pipeline package installed?"</h3></summary><div class="nd-a">
 <p><b>Cause:</b> the neural texture shaders are URP shaders, and URP is not in the project.</p>
 <p><b>Fix:</b> install the Universal Render Pipeline and set it as the render pipeline.</p>
-
-<h3 id="ntc-normals">Bumps on a neural texture look lit from the wrong side</h3>
+</div></details>
+<details class="nd-q"><summary><h3 id="ntc-normals">Bumps on a neural texture look lit from the wrong side</h3></summary><div class="nd-a">
 <p><b>Cause:</b> the source normal map was DirectX style (green pointing down). Unity expects green up.</p>
 <p><b>Fix:</b> select the <code>.gntc</code> and tick <b>Flip Normal Green</b> in its import settings.</p>
-
-<h3 id="ntc-no-compute-bake">"This graphics API has no compute shaders: the Unity style cannot bake here."</h3>
+</div></details>
+<details class="nd-q"><summary><h3 id="ntc-no-compute-bake">"This graphics API has no compute shaders: the Unity style cannot bake here."</h3></summary><div class="nd-a">
 <p><b>Cause:</b> the Unity style and Gtion style bake on the GPU only.</p>
 <p><b>Fix:</b> bake in an Editor running a graphics API with compute shaders (for example Direct3D 11 or 12, Vulkan or Metal), or choose the NVIDIA style preset, which can bake on the CPU. See <a href="../neural-texture/bake.html"><u>Baking a Neural Texture</u></a>.</p>
-
-<h3 id="ntc-bake-stopped">The bake stopped by itself</h3>
+</div></details>
+<details class="nd-q"><summary><h3 id="ntc-bake-stopped">The bake stopped by itself</h3></summary><div class="nd-a">
 <p><b>Cause:</b> a script was edited or recompiled during the bake. Unity reloads its scripts, which closes the bake.</p>
 <p><b>Fix:</b> do not edit scripts while a bake runs. Use <b>Stop and Save</b> first if you need to.</p>
+</div></details>
           <div class="pager"><a href="../neural-texture/rendering.html"><small>Previous</small>Showing a Neural Texture</a><a class="next" href="../samples/index.html"><small>Next</small>Samples</a></div>
         </article>
       </div>

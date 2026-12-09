@@ -49,13 +49,21 @@
 </script>
         </aside>
         <article class="doc-body">
-<h1>Racing 2D</h1>
-<p class="lead muted">Top-down cars learn to drive real race circuits with PPO, many cars sharing one brain.</p>
+<div class="nd-hero">
+  <div class="nd-hero-art"><img src="img/racing-2d-game-view.png" alt="Racing 2D sample in Watch mode after 7 training rounds: cars on the Red Bull Ring circuit, the mode panel, the race positions board and the minimap"></div>
+  <div class="nd-hero-info">
+    <div class="nd-kicker">Sample</div>
+    <h1>Racing 2D</h1>
+    <p class="lead muted">Top-down cars learn to drive real race circuits with PPO, many cars sharing one brain.</p>
+    <div class="nd-chips"><i class="nd-chip rl">Reinforcement</i></div>
+    <div class="nd-hero-btns"><a class="btn" href="#run-it">Run it</a><a class="btn outline" href="#code">The code</a></div>
+<!--nd-hero-extra-->  </div>
+</div>
+<div class="nd-glance"><div><b>Learning type</b><span>Reinforcement</span></div><div><b>Teaches</b><span>A hard task: ray sensors, PPO with Self-Imitation, training in heats, an optional warm start (trained model included)</span></div><div><b>Scene</b><span title="Sample/Simulation/RacingExample/Racing2D.unity">Racing2D.unity</span></div><div><b>Inference Engine</b><span>Not needed</span></div></div>
 <p>This is the largest reinforcement learning sample. The cars see the walls and other cars with ray sensors, plus their speed and the road ahead, and answer two continuous values: <b>Steer</b> and <b>Throttle</b>. It shows how to train a hard task: many agents, a long-horizon reward (the big payoff, finishing the race, comes thousands of decisions after the choices that earned it), training in heats, and Self-Imitation in the <a href="../neural-network/learning/reinforcement/ppo.html"><u>PPO Trainer</u></a>.</p>
 
 <h2 id="what-you-will-see">What you will see</h2>
 <p>Real circuits laid out side by side at their real size, with 40 cars on the starting grid of one of them. A panel on screen picks the mode, a minimap shows the track, and a board lists the race positions. While training, every car starts from the line at the same moment, most crash early at first, and over many rounds more of them get round the lap and reach the finish line. A banner names the winner of each heat with its time.</p>
-<img src="img/racing-2d-game-view.png" alt="Racing 2D sample in Watch mode after 7 training rounds: cars on the Red Bull Ring circuit, the mode panel, the race positions board and the minimap" style="cursor:zoom-in;display:block;width:100%;max-width:900px;height:auto;border-radius:4px;margin:10px 0 0">
 
 <h2 id="run-it">Run it</h2>
 <ol>
@@ -87,7 +95,7 @@
 <p>Seven circuits: Red Bull Ring, Monza, Interlagos, Silverstone, Barcelona-Catalunya and Spa-Francorchamps for training, and Hungaroring held out for <b>Test</b>. Each is also built mirrored, and a run picks one of the two copies at random. Their center lines come from the f1-circuits data set (see <a href="#credits"><u>Credits</u></a>), converted to metres and smoothed, with the tightest corners opened up to a 15 m radius.</p>
 <p>While training, a <b>curriculum</b> picks the track of each run, like a teacher choosing the next exercise. It can start with the easiest tracks and open the next one when the cars finish the open ones often enough; once all are open it picks the tracks the cars fail most. This scene opens all training tracks from the start, so the curriculum only steers runs toward the hard ones.</p>
 <h3>The brain</h3>
-<table>
+<table class="nd-spec">
   <tr><th>Setting</th><th>Value</th><th>What it means</th></tr>
   <tr><td>Inputs</td><td><b>Walls</b> (<code>Sensors &rsaquo; Raycast 2D</code>, 11 rays over 200 degrees, up to 100 m), <b>Cars</b> (Raycast 2D, 9 rays over 240 degrees, up to 50 m), <b>Velocity</b> (3), <b>Track Ahead Near</b> and <b>Track Ahead Far</b> (3 each), <b>Track Curvature</b> (10), <b>Lateral Offset</b>, <b>Heading Error</b>, <b>Last Action</b> (Vector2)</td><td>43 numbers: distances to walls and cars; forward speed, side speed and turn rate; direction and distance of the road center 30 m and 90 m ahead; how sharply the road bends 10 to 330 m ahead; where the car is across the road; the angle between car and road; the last steer and throttle</td></tr>
   <tr><td>Outputs</td><td><b>Steer</b> and <b>Throttle</b> (Float)</td><td>0 to 1 from the network, read as -1 to 1</td></tr>
@@ -172,6 +180,7 @@ protected override void EvaluateReward()
   <li><a href="../training/training-monitor.html"><u>Training Monitor</u></a></li>
   <li><a href="attention.html"><u>Attention</u></a>, the next sample, and <a href="balancing.html"><u>Balancing</u></a>, a smaller PPO sample</li>
 </ul>
+<div class="nd-pn"><a href="image-autoencoder.html"><img src="img/image-autoencoder.png" alt=""><span><small>Previous sample</small><b>Image Autoencoder</b></span></a><a class="next" href="attention.html"><img src="img/attention-entity.png" alt=""><span><small>Next sample</small><b>Attention</b></span></a></div>
           <div class="pager"><a href="image-autoencoder.html"><small>Previous</small>Image Autoencoder</a><a class="next" href="attention.html"><small>Next</small>Attention</a></div>
         </article>
       </div>

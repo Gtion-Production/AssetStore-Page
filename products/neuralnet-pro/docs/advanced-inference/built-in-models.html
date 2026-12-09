@@ -49,8 +49,14 @@
 </script>
         </aside>
         <article class="doc-body">
-<h1>Built-in Models</h1>
-<p class="lead muted">Two frozen MobileNet image encoders ship with NeuralNet Pro and turn a picture into a few hundred numbers an agent can learn from.</p>
+<div class="nd-hero">
+  <div class="nd-hero-art"><img src="img/onnx-inspector.png" alt="Inspector of the imported MobileNetV3-Small .onnx model: Parameters, Size and Layers cards, the input and output rows, NeuralBrain compatibility per mode, the Estimated inference speed button and the folded architecture"></div>
+  <div class="nd-hero-info">
+    <div class="nd-kicker">Advanced Inference</div>
+    <h1>Built-in Models</h1>
+    <p class="lead muted">Two frozen MobileNet image encoders ship with NeuralNet Pro and turn a picture into a few hundred numbers an agent can learn from.</p>
+<!--nd-hero-extra-->  </div>
+</div>
 <p>A picture has far too many values for a small network: a 128 x 128 color image is 49,152 numbers. An <b>image encoder</b> is a trained model that turns a picture into a short list of numbers that describe what is in it. A small network learns much faster from that list than from raw pixels.</p>
 <p>NeuralNet Pro ships two encoders as ONNX files in the <code>Built-in Model</code> folder of the package. They are <b>frozen</b>: NeuralNet Pro never trains them, it only runs them. They run on the <a href="inference-engine.html"><u>Unity Inference Engine</u></a>, on the GPU, or on the CPU where the device has no compute shaders.</p>
 <h2 id="models">The two encoders</h2>

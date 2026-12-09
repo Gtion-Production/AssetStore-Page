@@ -49,8 +49,14 @@
 </script>
         </aside>
         <article class="doc-body">
-<h1>Reinforcement Learning</h1>
-<p class="lead muted">Agents learn by trying actions and getting rewards, without anyone giving them the right answers.</p>
+<div class="nd-hero">
+  <div class="nd-hero-art"><img class="nd-diagram" src="../../../img/diagrams/reinforcement.svg" alt="Reinforcement learning: the agent acts in the world and gets an observation and a reward back"></div>
+  <div class="nd-hero-info">
+    <div class="nd-kicker">Learning</div>
+    <h1>Reinforcement Learning</h1>
+    <p class="lead muted">Agents learn by trying actions and getting rewards, without anyone giving them the right answers.</p>
+<!--nd-hero-extra-->  </div>
+</div>
 <p><a href="../../../getting-started/glossary.html#reinforcement-learning"><u>Reinforcement learning</u></a> (RL) is learning by trial and reward. You do not tell the network what the right action is. You only score what it did: a <a href="../../../getting-started/glossary.html#reward"><u>reward</u></a> is a number you give for a good result (positive) or a bad one (negative). Over many tries the network learns to choose the actions that earn the most reward.</p>
 <p>Use it when you can tell good behavior from bad but cannot write down the correct move for every situation: balancing, steering a car, a paddle that returns a ball, a game character that finds its way. When you do have the right answers (a dataset, or a player to copy), <a href="../supervised/index.html"><u>supervised learning</u></a> is faster.</p>
 
@@ -129,14 +135,14 @@ protected override void EvaluateReward()
 </table>
 
 <h2 id="pages">In this section</h2>
-<div class="features">
-  <a class="feature" href="policy-gradient.html"><h3>Policy Gradient Trainer</h3><p>The default: learn from whole episodes, once each.</p></a>
-  <a class="feature" href="a2c.html"><h3>A2C Trainer</h3><p>Policy Gradient with a critic that takes the luck out of the scores.</p></a>
-  <a class="feature" href="ppo.html"><h3>PPO Trainer</h3><p>Several safe passes over every batch, for long and continuous tasks.</p></a>
-  <a class="feature" href="replay-buffer.html"><h3>Replay Buffer Trainer</h3><p>Reuse past steps when episodes are expensive.</p></a>
-  <a class="feature" href="experience-replay.html"><h3>Experience Replay Trainer</h3><p>A table of states for small, countable tasks.</p></a>
-  <a class="feature" href="exploration.html"><h3>Exploration and Learning Settings</h3><p>Learning rate, ignorance rate, exploration, discount factor and many agents.</p></a>
-  <a class="feature" href="memory.html"><h3>Memory in Reinforcement Learning</h3><p>Agents that need to remember what they saw earlier.</p></a>
+<div class="features ov-cards">
+  <a class="feature ov-card" href="policy-gradient.html"><img src="img/policy-gradient-settings.png" alt=""><h3>Policy Gradient Trainer</h3><p>The default: learn from whole episodes, once each.</p></a>
+  <a class="feature ov-card" href="a2c.html"><img src="img/a2c-settings.png" alt=""><h3>A2C Trainer</h3><p>Policy Gradient with a critic that takes the luck out of the scores.</p></a>
+  <a class="feature ov-card" href="ppo.html"><img src="img/ppo-settings.png" alt=""><h3>PPO Trainer</h3><p>Several safe passes over every batch, for long and continuous tasks.</p></a>
+  <a class="feature ov-card" href="replay-buffer.html"><img src="img/replay-buffer-settings.png" alt=""><h3>Replay Buffer Trainer</h3><p>Reuse past steps when episodes are expensive.</p></a>
+  <a class="feature ov-card" href="experience-replay.html"><img src="img/experience-replay-settings.png" alt=""><h3>Experience Replay Trainer</h3><p>A table of states for small, countable tasks.</p></a>
+  <a class="feature ov-card" href="exploration.html"><img src="img/rl-trainer-config.png" alt=""><h3>Exploration and Learning Settings</h3><p>Learning rate, ignorance rate, exploration, discount factor and many agents.</p></a>
+  <a class="feature ov-card" href="memory.html"><img src="img/rl-layer-stack-gru.png" alt=""><h3>Memory in Reinforcement Learning</h3><p>Agents that need to remember what they saw earlier.</p></a>
 </div>
           <div class="pager"><a href="../unsupervised/autoencoder-trainer.html"><small>Previous</small>Autoencoder Trainer</a><a class="next" href="policy-gradient.html"><small>Next</small>Policy Gradient Trainer</a></div>
         </article>

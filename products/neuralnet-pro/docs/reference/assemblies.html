@@ -49,8 +49,14 @@
 </script>
         </aside>
         <article class="doc-body">
-<h1>Assemblies</h1>
-<p class="lead muted">How NeuralNet Pro is split into assemblies, what each one holds, and which ones your code should reference.</p>
+<div class="nd-hero">
+  <div class="nd-hero-art"><img class="nd-diagram" src="../img/diagrams/api.svg" alt="API reference"></div>
+  <div class="nd-hero-info">
+    <div class="nd-kicker">Reference</div>
+    <h1>Assemblies</h1>
+    <p class="lead muted">How NeuralNet Pro is split into assemblies, what each one holds, and which ones your code should reference.</p>
+<!--nd-hero-extra-->  </div>
+</div>
 <p>An <b>assembly definition</b> (<code>.asmdef</code> file) tells Unity to compile a folder into its own DLL. NeuralNet Pro uses several, so that the parts that need an optional package compile only when that package is installed, and editor code never ends up in a build.</p>
 <p>If your scripts are in the default <code>Assembly-CSharp</code> (no <code>.asmdef</code> of your own), you do not need to do anything: the runtime assemblies are <b>Auto Referenced</b>, so your code sees them. Read on if your project uses its own assembly definitions.</p>
 

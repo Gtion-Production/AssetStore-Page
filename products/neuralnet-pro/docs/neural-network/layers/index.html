@@ -49,8 +49,14 @@
 </script>
         </aside>
         <article class="doc-body">
-<h1>Neural Layer</h1>
-<p class="lead muted">Every layer a Layer Stack can hold, what it does and when to use it.</p>
+<div class="nd-hero">
+  <div class="nd-hero-art"><img class="nd-diagram" src="../../img/diagrams/layer-stack.svg" alt="A layer stack: input, dense, GRU memory, attention and output layers"></div>
+  <div class="nd-hero-info">
+    <div class="nd-kicker">Neural Network</div>
+    <h1>Neural Layer</h1>
+    <p class="lead muted">Every layer a Layer Stack can hold, what it does and when to use it.</p>
+<!--nd-hero-extra-->  </div>
+</div>
 <p>A <a href="../../getting-started/glossary.html#layer"><u>layer</u></a> is one step of the network: it reads the values of the step before it and hands new values to the next. A brain set to <b>Layer Type: MLP</b> only uses Dense layers. Set it to <b>Layer Stack</b> (see <a href="../io/hidden-layer.html#layer-type"><u>Hidden Layer</u></a>) and you can list layers of any kind, picked with <b>+ Add Layer</b>:</p>
 <ul>
   <li><b>Processing</b> layers learn or transform the data: Dense, convolutions, pooling, normalization, memory, attention. The activations are in <code>Processing &rsaquo; Activation</code>.</li>
@@ -59,12 +65,12 @@
 <p>The same layers can also be listed in a <b>Layer Stack</b> asset (<code>Assets &rsaquo; Create &rsaquo; Gtion &rsaquo; NeuralNet Pro &rsaquo; Layer Stack</code>) or built in code with <code>NeuralGraph</code>.</p>
 
 <h2>Pages in this section</h2>
-<div class="features">
-  <a class="feature" href="hidden-layers.html"><h3>Hidden Layers</h3><p>Dense, Conv, pooling, normalization, activations, Dropout, Flatten, Residual, Concat, Slice and Branch.</p></a>
-  <a class="feature" href="sequence-layers.html"><h3>Sequence and Memory Layers</h3><p>Embedding for category ids, GRU for memory.</p></a>
-  <a class="feature" href="attention-layers.html"><h3>Attention Layers</h3><p>Self-Attention, transformer parts and attention over past steps.</p></a>
-  <a class="feature" href="custom-layer.html"><h3>Creating a Custom Layer</h3><p>Write your own layer, train it on the GPU and save it.</p></a>
-  <a class="feature" href="activation-functions.html"><h3>Activation Functions</h3><p>Sigmoid, ReLU, Tanh, Linear and Softmax, and when to pick each.</p></a>
+<div class="features ov-cards">
+  <a class="feature ov-card" href="hidden-layers.html"><img class="nd-diagram" src="../../img/diagrams/network.svg" alt=""><h3>Hidden Layers</h3><p>Dense, Conv, pooling, normalization, activations, Dropout, Flatten, Residual, Concat, Slice and Branch.</p></a>
+  <a class="feature ov-card" href="sequence-layers.html"><img class="nd-diagram" src="../../img/diagrams/sequence.svg" alt=""><h3>Sequence and Memory Layers</h3><p>Embedding for category ids, GRU for memory.</p></a>
+  <a class="feature ov-card" href="attention-layers.html"><img class="nd-diagram" src="../../img/diagrams/attention.svg" alt=""><h3>Attention Layers</h3><p>Self-Attention, transformer parts and attention over past steps.</p></a>
+  <a class="feature ov-card" href="custom-layer.html"><img src="img/custom-layer-in-stack.png" alt=""><h3>Creating a Custom Layer</h3><p>Write your own layer, train it on the GPU and save it.</p></a>
+  <a class="feature ov-card" href="activation-functions.html"><img class="nd-diagram" src="../../img/diagrams/activation.svg" alt=""><h3>Activation Functions</h3><p>Sigmoid, ReLU, Tanh, Linear and Softmax, and when to pick each.</p></a>
 </div>
 
 <h2>Every layer at a glance</h2>

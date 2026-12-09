@@ -49,8 +49,14 @@
 </script>
         </aside>
         <article class="doc-body">
-<h1>Self-Training</h1>
-<p class="lead muted">Run a model that makes its own training samples inside a brain, with the brain's frame budget, counters, saving rules and Training Monitor.</p>
+<div class="nd-hero">
+  <div class="nd-hero-art"><img class="nd-diagram" src="../img/diagrams/self-training.svg" alt="Self-training: a brain plays against a copy of itself and learns from the result"></div>
+  <div class="nd-hero-info">
+    <div class="nd-kicker">Training</div>
+    <h1>Self-Training</h1>
+    <p class="lead muted">Run a model that makes its own training samples inside a brain, with the brain's frame budget, counters, saving rules and Training Monitor.</p>
+<!--nd-hero-extra-->  </div>
+</div>
 <p>Most training in NeuralNet Pro goes through a <a href="../getting-started/glossary.html#dataset"><u>dataset</u></a>: a <a href="../neural-network/learning/index.html"><u>trainer</u></a> collects samples, and the brain learns from them. Some models do not fit that pattern. They own their parameters and make up their own samples while they train. The neural texture baker is one: it trains small grids of values and a decoder on random pixels of the source images.</p>
 <p>Such a model implements <code>ISelfTrainingModel</code>, and a brain runs it with <code>brain.TrainModel(model)</code>. The model does the learning. The brain gives it time every frame and keeps the books.</p>
 

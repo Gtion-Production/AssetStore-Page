@@ -49,8 +49,14 @@
 </script>
         </aside>
         <article class="doc-body">
-<h1>Unity Inference Engine</h1>
-<p class="lead muted">The optional Unity package that runs ONNX models: what needs it, what works without it, and how to install it.</p>
+<div class="nd-hero">
+  <div class="nd-hero-art"><img src="img/brain-advanced-inference.png" alt="NeuralBrain Inspector in Advanced Inference mode with the Whisper sample&#x27;s logmel_spectrogram.onnx in Model: SETUP (Mode, Execution Mode, Frame Budget, Model) and the MODEL section after pressing Test run with zeros, with the ARCHITECTURE list below"></div>
+  <div class="nd-hero-info">
+    <div class="nd-kicker">Advanced Inference</div>
+    <h1>Unity Inference Engine</h1>
+    <p class="lead muted">The optional Unity package that runs ONNX models: what needs it, what works without it, and how to install it.</p>
+<!--nd-hero-extra-->  </div>
+</div>
 <p>The <b>Unity Inference Engine</b> (package name <code>com.unity.ai.inference</code>) is Unity's own library for running trained neural networks on the CPU or the GPU. It reads <a href="../getting-started/glossary.html#onnx"><u>ONNX</u></a> files, the common file format for trained models. NeuralNet Pro uses it to run models that were made elsewhere.</p>
 <p>The package is <b>optional</b>. NeuralNet Pro compiles and works without it: everything that needs the engine lives in its own assembly, which only compiles when the package is in the project. You install it only when you want one of the features listed below.</p>
 <h2 id="what-needs-it">What needs it</h2>

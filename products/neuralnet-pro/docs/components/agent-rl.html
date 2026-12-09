@@ -49,8 +49,15 @@
 </script>
         </aside>
         <article class="doc-body">
-<h1>AgentRL</h1>
-<p class="lead muted">An agent that learns by trying actions and being rewarded, one episode at a time.</p>
+<div class="nd-hero">
+  <div class="nd-hero-art"><img class="nd-diagram" src="../img/diagrams/reinforcement.svg" alt="Reinforcement learning: the agent acts in the world and gets an observation and a reward back"></div>
+  <div class="nd-hero-info">
+    <div class="nd-kicker">Unity Components</div>
+    <h1>AgentRL</h1>
+    <p class="lead muted">An agent that learns by trying actions and being rewarded, one episode at a time.</p>
+<!--nd-hero-extra-->  </div>
+</div>
+<div class="nd-glance"><div><b>What it is</b><span>An Agent that is scored with rewards</span></div><div><b>You add</b><span>EvaluateReward and OnStartEpisode</span></div><div><b>Learning type</b><span>Reinforcement</span></div><div><b>Trainers</b><span>Policy Gradient, A2C, PPO, Replay Buffer, Experience Replay</span></div></div>
 <p><code>AgentRL</code> is the agent for <a href="../getting-started/glossary.html#reinforcement-learning"><u>reinforcement learning</u></a>. Nobody tells it the right answer. Instead it acts, and your code scores what happened with a <a href="../getting-started/glossary.html#reward"><u>reward</u></a>: a positive number for something good, a negative one for something bad. Over many tries the brain learns a <a href="../getting-started/glossary.html#policy"><u>policy</u></a>, a way of choosing actions that collects the most reward.</p>
 <p>The tries are cut into <a href="../getting-started/glossary.html#episode"><u>episodes</u></a>: one attempt from start to end, like one life in a game or one lap of a race. The agent keeps every step of its episode and hands the episode to the brain's reinforcement trainer when it ends (or in pieces while it runs, see <a href="#settings"><u>Piece Steps</u></a>). It does everything an <a href="agent.html"><u>Agent</u></a> does, plus the episode and reward calls below.</p>
 

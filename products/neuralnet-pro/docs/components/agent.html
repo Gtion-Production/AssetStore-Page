@@ -49,8 +49,15 @@
 </script>
         </aside>
         <article class="doc-body">
-<h1>Agent</h1>
-<p class="lead muted">The script on a character or object that tells the brain what it sees and acts on the answer.</p>
+<div class="nd-hero">
+  <div class="nd-hero-art"><img src="img/agent-inspector.png" alt="Inspector of the Path Finding RL agent component: Brain Component, Interval set to Fixed Time with the Fixed Time field shown, and the sample&#x27;s own fields below"></div>
+  <div class="nd-hero-info">
+    <div class="nd-kicker">Unity Components</div>
+    <h1>Agent</h1>
+    <p class="lead muted">The script on a character or object that tells the brain what it sees and acts on the answer.</p>
+<!--nd-hero-extra-->  </div>
+</div>
+<div class="nd-glance"><div><b>What it is</b><span>Your script that observes and acts</span></div><div><b>You write</b><span>OnInput and OnOutput</span></div><div><b>Use it for</b><span>Running a trained network, or unsupervised training</span></div><div><b>Training kinds</b><span>AgentSL and AgentRL add the training parts</span></div></div>
 <p>An <a href="../getting-started/glossary.html#agent"><u>agent</u></a> is a <code>MonoBehaviour</code> you write by deriving from one of the agent classes. It owns the update loop: on every step it observes, the brain runs the network, and the agent acts. This page covers what every agent has. <a href="agent-sl.html"><u>AgentSL</u></a> and <a href="agent-rl.html"><u>AgentRL</u></a> add the training parts.</p>
 <table>
   <tr><th>Derive from</th><th>When</th></tr>
@@ -61,7 +68,6 @@
 <p>Each one also has a generic form, for example <code>Agent&lt;TInput, TOutput&gt;</code>, that takes your own typed input and output classes. The plain <code>Agent</code> is <code>Agent&lt;NeuralInput, NeuralOutput&gt;</code>.</p>
 
 <h2 id="inspector">Inspector</h2>
-<img src="img/agent-inspector.png" alt="Inspector of the Path Finding RL agent component: Brain Component, Interval set to Fixed Time with the Fixed Time field shown, and the sample&#x27;s own fields below" style="cursor:zoom-in;display:block;width:100%;max-width:520px;height:auto;border-radius:4px;margin:10px 0 0">
 <table>
   <tr><th>Field</th><th>What it does</th></tr>
   <tr><td><b>Brain Component</b></td><td>The brain this agent uses. Several agents may point to the same one.</td></tr>

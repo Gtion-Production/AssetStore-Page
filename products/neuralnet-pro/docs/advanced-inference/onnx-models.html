@@ -49,8 +49,14 @@
 </script>
         </aside>
         <article class="doc-body">
-<h1>ONNX Models</h1>
-<p class="lead muted">Import an .onnx file, see what it takes and gives, and run it from a NeuralBrain like a function.</p>
+<div class="nd-hero">
+  <div class="nd-hero-art"><img src="img/onnx-inspector.png" alt="Inspector of the imported MobileNetV3-Small .onnx model: Parameters, Size and Layers cards, the input and output rows, NeuralBrain compatibility per mode, the Estimated inference speed button and the folded architecture"></div>
+  <div class="nd-hero-info">
+    <div class="nd-kicker">Advanced Inference</div>
+    <h1>ONNX Models</h1>
+    <p class="lead muted">Import an .onnx file, see what it takes and gives, and run it from a NeuralBrain like a function.</p>
+<!--nd-hero-extra-->  </div>
+</div>
 <p><a href="../getting-started/glossary.html#onnx"><u>ONNX</u></a> is a common file format for trained <a href="../getting-started/glossary.html#neural-network"><u>neural networks</u></a>. Most training tools (PyTorch, TensorFlow, scikit-learn) can export one, and many free models are shared as <code>.onnx</code> files. NeuralNet Pro runs them with the <a href="inference-engine.html"><u>Unity Inference Engine</u></a>, so install that package first.</p>
 <h2 id="import">Import a model</h2>
 <p>Copy the <code>.onnx</code> file into your <code>Assets</code> folder. Unity imports it as a model asset. Select it to see the NeuralNet Pro inspector, which shows what you need to use the model:</p>
@@ -61,7 +67,6 @@
   <li><b>Estimated inference speed</b>: press <b>Measure on this machine</b> to time the model on the CPU and the GPU (the median of 5 runs on zeros, measured in the Editor).</li>
   <li><b>Architecture</b>: the layers. <b>Visualize Model</b> opens the Inference Engine's graph view.</li>
 </ul>
-<img src="img/onnx-inspector.png" alt="Inspector of the imported MobileNetV3-Small .onnx model: Parameters, Size and Layers cards, the input and output rows, NeuralBrain compatibility per mode, the Estimated inference speed button and the folded architecture" style="cursor:zoom-in;display:block;width:100%;max-width:620px;height:auto;border-radius:4px;margin:10px 0 0">
 <h2 id="shapes">Reading a shape</h2>
 <p>A model's inputs and outputs are <a href="../getting-started/glossary.html#tensor"><u>tensors</u></a>: blocks of numbers with a shape. <code>float [1, 3, 224, 224]</code> means one picture, 3 color planes, 224 by 224 pixels, so 150,528 float values. A <b>?</b> in a shape is a dynamic dimension: it takes the size of what you give, for example the length of an audio clip. In code, all values of a tensor are given and read as one flat list, in shape order with the last dimension changing fastest: for <code>[1, 3, 224, 224]</code>, all red pixels row by row, then all green, then all blue.</p>
 <p>NeuralNet Pro reads float and integer inputs. A model with an input of another type cannot be used.</p>

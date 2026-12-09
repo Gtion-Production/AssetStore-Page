@@ -49,8 +49,15 @@
 </script>
         </aside>
         <article class="doc-body">
-<h1>PPO Trainer</h1>
-<p class="lead muted">A2C that studies every batch of episodes several times, with a clip that stops the policy from moving too far in one round.</p>
+<div class="nd-hero">
+  <div class="nd-hero-art"><img class="nd-diagram" src="../../../img/diagrams/reinforcement.svg" alt="Reinforcement learning: the agent acts in the world and gets an observation and a reward back"></div>
+  <div class="nd-hero-info">
+    <div class="nd-kicker">Reinforcement Learning</div>
+    <h1>PPO Trainer</h1>
+    <p class="lead muted">A2C that studies every batch of episodes several times, with a clip that stops the policy from moving too far in one round.</p>
+<!--nd-hero-extra-->  </div>
+</div>
+<div class="nd-glance"><div><b>Dropdown name</b><span>Proximal Policy Optimization (PPO)</span></div><div><b>Learning type</b><span>Reinforcement</span></div><div><b>Adds to A2C</b><span>Several passes per batch, with a clip</span></div><div><b>Good for</b><span>Continuous and long tasks</span></div></div>
 <p>In the <b>Trainer</b> dropdown this trainer is called <b>Proximal Policy Optimization (PPO)</b>. It is a common choice for deep reinforcement learning on continuous and long tasks. It builds on the <a href="a2c.html"><u>A2C Trainer</u></a>, so read that page first if the words actor, critic and advantage are new.</p>
 
 <h2 id="what-it-does">What it does</h2>

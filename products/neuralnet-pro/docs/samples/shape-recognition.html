@@ -49,8 +49,17 @@
 </script>
         </aside>
         <article class="doc-body">
-<h1>Shape Recognition</h1>
-<p class="lead muted">Draw a shape with the mouse, a finger or a pen, and a network names it out of 16 kinds.</p>
+<div class="nd-hero">
+  <div class="nd-hero-art"><img src="img/shape-recognition.png" alt="Shape Recognition sample: a star drawn on the pad, the 28 x 28 view, the answer Star (100 %) and the probability bars with Star highest"></div>
+  <div class="nd-hero-info">
+    <div class="nd-kicker">Sample</div>
+    <h1>Shape Recognition</h1>
+    <p class="lead muted">Draw a shape with the mouse, a finger or a pen, and a network names it out of 16 kinds.</p>
+    <div class="nd-chips"><i class="nd-chip sl">Supervised</i></div>
+    <div class="nd-hero-btns"><a class="btn" href="#run-it">Run it</a><a class="btn outline" href="#code">The code</a></div>
+<!--nd-hero-extra-->  </div>
+</div>
+<div class="nd-glance"><div><b>Learning type</b><span>Supervised</span></div><div><b>Teaches</b><span>Image classification: draw one of 16 shapes and the brain names it (trained models included)</span></div><div><b>Scene</b><span title="Sample/Image/ShapeRecognition/ShapeRecognition.unity">ShapeRecognition.unity</span></div><div><b>Inference Engine</b><span>Not needed</span></div></div>
 <p>This is image classification with <a href="../getting-started/glossary.html#supervised-learning"><u>supervised learning</u></a>: the network looks at a small picture and says which class it belongs to. It knows 16 shapes: circle, triangle, square, rectangle, star, pentagon, hexagon, heart, cross, arrow, diamond, crescent, lightning, check, spiral and cloud.</p>
 <p>No one drew the training pictures. The sample draws the shapes in code, each time with a random size, stretch, start point and a shaky hand, so the network sees thousands of different versions. It ships with trained models, so it answers well from the first second, and it keeps learning while you play.</p>
 
@@ -63,7 +72,6 @@
   <li><b>Brain to watch:</b> <b>Dense (MLP)</b> or <b>Conv2D</b>, and <b>Restart brain</b> and <b>Forget taught</b>.</li>
   <li>A training line (drawings seen, kept, rounds, seconds) and the accuracy on drawings the network never learned from, measured every 2 seconds.</li>
 </ul>
-<img src="img/shape-recognition.png" alt="Shape Recognition sample: a star drawn on the pad, the 28 x 28 view, the answer Star (100 %) and the probability bars with Star highest" style="cursor:zoom-in;display:block;width:100%;max-width:900px;height:auto;border-radius:4px;margin:10px 0 0">
 
 <h2 id="run-it">Run it</h2>
 <ol>
@@ -89,7 +97,7 @@
 <p>The accuracy is measured on 500 generated drawings (<b>Test Samples</b>) made with a fixed seed and never handed to the trainer. A network can score well on drawings it learned from and still fail on new ones (<a href="../getting-started/glossary.html#overfitting"><u>overfitting</u></a>), so only unseen drawings tell you how good it is.</p>
 <h3>The two brains</h3>
 <p>Both are <a href="../components/neural-brain-component.html"><u>NeuralBrainComponent</u></a>s with the same inputs and outputs: a Float Array input <code>Pixels</code> (784 values) and a Float Array output <code>Classes</code> (16 values). The output uses <b>Softmax</b>, which turns the 16 outputs into probabilities that add up to 1: the bars you see. Each brain starts from a trained model set in its <b>Model</b> field (<code>Models/ShapeRecognition_Dense.gnn3</code> and <code>Models/ShapeRecognition_Conv2D.gnn3</code>).</p>
-<table>
+<table class="nd-spec">
   <tr><th></th><th>Dense (MLP)</th><th>Conv2D</th></tr>
   <tr><td><b>Layer Type</b></td><td>MLP</td><td>Layer Stack</td></tr>
   <tr><td>Hidden layers</td><td>128, 64 (ReLU)</td><td>Conv2D 8 channels (3 x 3), ReLU, MaxPool 2, Conv2D 16 channels (3 x 3), ReLU, MaxPool 2, Flatten, Dense 64, ReLU, Dropout 0.2</td></tr>
@@ -143,6 +151,7 @@ m.output.GetFloats(m.classes, m.answer); // one probability per class</code></pr
   <li><a href="../neural-network/layers/hidden-layers.html"><u>Hidden Layers</u></a></li>
   <li><a href="../training/models.html"><u>Model Files</u></a></li>
 </ul>
+<div class="nd-pn"><a href="ping-pong.html"><img src="img/ping-pong-game-view.png" alt=""><span><small>Previous sample</small><b>Ping Pong</b></span></a><a class="next" href="number-recognition.html"><img src="img/number-recognition.png" alt=""><span><small>Next sample</small><b>Number Recognition</b></span></a></div>
           <div class="pager"><a href="ping-pong.html"><small>Previous</small>Ping Pong</a><a class="next" href="number-recognition.html"><small>Next</small>Number Recognition</a></div>
         </article>
       </div>

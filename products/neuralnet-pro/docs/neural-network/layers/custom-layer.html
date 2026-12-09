@@ -49,8 +49,14 @@
 </script>
         </aside>
         <article class="doc-body">
-<h1>Creating a Custom Layer</h1>
-<p class="lead muted">Write a layer of your own: it appears in the layer picker, trains, runs on the GPU if you want, and saves with the model.</p>
+<div class="nd-hero">
+  <div class="nd-hero-art"><img class="nd-diagram" src="../../img/diagrams/layer-stack.svg" alt="A layer stack: input, dense, GRU memory, attention and output layers"></div>
+  <div class="nd-hero-info">
+    <div class="nd-kicker">Neural Layer</div>
+    <h1>Creating a Custom Layer</h1>
+    <p class="lead muted">Write a layer of your own: it appears in the layer picker, trains, runs on the GPU if you want, and saves with the model.</p>
+<!--nd-hero-extra-->  </div>
+</div>
 <p>A layer is one C# class. Mark it with <code>[GraphLayerType]</code>, give it a public constructor <code>(int[] inShape, LayerArgs args)</code> and write its <code>Forward</code> and <code>Backward</code>. Nothing else needs registering: NeuralNet Pro finds the class, lists it in the <b>+ Add Layer</b> picker of a Layer Stack, builds it, trains it and saves it in the <code>.gnn3</code> model like a built-in layer.</p>
 <p>This page uses the <b>Gain</b> layer of the <a href="../../samples/custom-layer.html"><u>Custom Layer</u></a> sample (<code>Sample/CustomLayer/GainLayer.cs</code>) as the worked example. It learns one gain and one bias for every value: <code>y = x * gain + bias</code>.</p>
 

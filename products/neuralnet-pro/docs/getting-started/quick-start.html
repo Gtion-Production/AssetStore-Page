@@ -49,8 +49,14 @@
 </script>
         </aside>
         <article class="doc-body">
-<h1>Quick Start</h1>
-<p class="lead muted">Teach a brain the AND gate in a few minutes, then ask it for answers from your own code.</p>
+<div class="nd-hero">
+  <div class="nd-hero-art"><img src="img/quick-start-setup.png" alt="NeuralBrainComponent Inspector, SETUP section: Mode Generic, Execution Mode Job Burst, Learning Type Supervised, Trainer Imitation Trainer. Taken on the Logic Operation sample&#x27;s AND brain, so the folded NETWORK tag reads 2-4-2 instead of 2-8-2"></div>
+  <div class="nd-hero-info">
+    <div class="nd-kicker">Getting Started</div>
+    <h1>Quick Start</h1>
+    <p class="lead muted">Teach a brain the AND gate in a few minutes, then ask it for answers from your own code.</p>
+<!--nd-hero-extra-->  </div>
+</div>
 <p>An AND gate takes two yes/no values and answers yes only when both are yes. It is a tiny task, so the whole loop (set up a brain, give it examples, watch it learn, use it) fits on one page.</p>
 <p>This is <a href="glossary.html#supervised-learning"><u>supervised learning</u></a>: with every example, your script also says what the right answer is, and the brain learns to give that answer by itself. A bigger version of this page is the <a href="../samples/logic-operation.html"><u>Logic Operation</u></a> sample.</p>
 
@@ -60,7 +66,6 @@
   <li>In the Inspector, choose <code>Add Component &rsaquo; NeuralNet Pro &rsaquo; NeuralBrain</code>. This adds a <code>NeuralBrainComponent</code>, which holds the brain and shows its settings in the Inspector.</li>
   <li>In the <b>SETUP</b> section, keep the defaults of a new brain: <b>Mode</b> <code>Generic</code>, <b>Learning Type</b> <code>Supervised</code>, <b>Trainer</b> <code>Imitation Trainer</code>. The Imitation Trainer collects the examples your script sends and trains the network on them.</li>
 </ol>
-<img src="img/quick-start-setup.png" alt="NeuralBrainComponent Inspector, SETUP section: Mode Generic, Execution Mode Job Burst, Learning Type Supervised, Trainer Imitation Trainer. Taken on the Logic Operation sample&#x27;s AND brain, so the folded NETWORK tag reads 2-4-2 instead of 2-8-2" style="cursor:zoom-in;display:block;width:100%;max-width:480px;height:auto;border-radius:4px;margin:10px 0 0">
 
 <h2 id="inputs-outputs">2. Describe the inputs and the output</h2>
 <p>The brain has to know what it will be given and what it should answer. In the <b>NETWORK</b> section:</p>

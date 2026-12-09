@@ -49,8 +49,17 @@
 </script>
         </aside>
         <article class="doc-body">
-<h1>Logic Operation</h1>
-<p class="lead muted">Small networks learn the logic gates AND, OR, XOR and XNOR, once from the right answers and once from rewards only.</p>
+<div class="nd-hero">
+  <div class="nd-hero-art"><img src="img/logic-operation-cards.png" alt="Logic gates sample in Play mode after pressing Train: XNOR and XOR TRAINED with 4 / 4 green rows, AND and OR still TRAINING with red rows"></div>
+  <div class="nd-hero-info">
+    <div class="nd-kicker">Sample</div>
+    <h1>Logic Operation</h1>
+    <p class="lead muted">Small networks learn the logic gates AND, OR, XOR and XNOR, once from the right answers and once from rewards only.</p>
+    <div class="nd-chips"><i class="nd-chip sl">Supervised</i><i class="nd-chip rl">Reinforcement</i></div>
+    <div class="nd-hero-btns"><a class="btn" href="#run-it">Run it</a><a class="btn outline" href="#code">The code</a></div>
+<!--nd-hero-extra-->  </div>
+</div>
+<div class="nd-glance"><div><b>Learning type</b><span>Supervised and reinforcement</span></div><div><b>Teaches</b><span>The smallest networks: one brain learns one logic gate (AND, OR, XOR...), trained from an agent, from a dataset, or from rewards only</span></div><div><b>Scene</b><span title="Sample/Data/LogicOperationExample/Scenes/OperationPredictionExample_Regular.unity">OperationPredictionExample_Regular.unity</span></div><div><b>Inference Engine</b><span>Not needed</span></div></div>
 <p>A logic gate reads two inputs, A and B, each 0 or 1, and answers 0 or 1. There are only four input combinations, so the whole task fits in a four-row table, the <b>truth table</b>. That makes it the smallest useful test of a <a href="../getting-started/glossary.html#neural-network"><u>neural network</u></a>: you can see at a glance whether it learned.</p>
 <p>The sample has two scenes with the same screen. The <b>Regular</b> scene uses <a href="../getting-started/glossary.html#supervised-learning"><u>supervised learning</u></a>: the network is shown the right answer. The <b>DRL</b> scene (deep reinforcement learning) uses <a href="../getting-started/glossary.html#reinforcement-learning"><u>reinforcement learning</u></a>: the network is never told the answer, it only gets a reward when it is right.</p>
 
@@ -64,7 +73,6 @@
   <li>the truth table, with the columns <b>A</b>, <b>B</b>, <b>SHOULD BE</b> and <b>NETWORK</b>. A row turns green when the network's answer is right and red when it is wrong.</li>
 </ul>
 <p>At the start the answers are random. While a gate trains, its rows turn green one by one until all four are right.</p>
-<img src="img/logic-operation-cards.png" alt="Logic gates sample in Play mode after pressing Train: XNOR and XOR TRAINED with 4 / 4 green rows, AND and OR still TRAINING with red rows" style="cursor:zoom-in;display:block;width:100%;max-width:900px;height:auto;border-radius:4px;margin:10px 0 0">
 
 <h2 id="run-it">Run it</h2>
 <ol>
@@ -95,7 +103,7 @@
 <p>The agent of each gate is an <a href="../components/agent-sl.html"><u>AgentSL</u></a>. Every time it runs, it picks a random A and B, gives them to the brain, and says what the right answer is. The brain's trainer is the <a href="../neural-network/learning/supervised/imitation-trainer.html"><u>Imitation Trainer</u></a>: it keeps these labeled <a href="../getting-started/glossary.html#sample"><u>samples</u></a> and trains on them in <a href="../getting-started/glossary.html#round"><u>rounds</u></a>. A round starts by itself after 32 new samples (<b>Auto Round</b> on, <b>Round Interval (samples)</b> 32).</p>
 <h3>The brain</h3>
 <p>The Regular scene's training settings, on the brain's Training section:</p>
-<table>
+<table class="nd-spec">
   <tr><th>Setting</th><th>Value</th><th>What it means</th></tr>
   <tr><td><b>Method</b></td><td>Backpropagation</td><td>How the weights change. <a href="../getting-started/glossary.html#backpropagation"><u>Backpropagation</u></a> measures how much each weight added to the error and moves it the other way.</td></tr>
   <tr><td><b>Optimizer</b></td><td>Adam</td><td>How a measured error becomes a weight change. See the <a href="../getting-started/glossary.html#optimizer"><u>optimizer</u></a>.</td></tr>
@@ -117,7 +125,7 @@
   <li>A right answer earns a <a href="../getting-started/glossary.html#reward"><u>reward</u></a> of +10, a wrong one -10, and the episode ends.</li>
 </ol>
 <p>The brain's trainer is the <a href="../neural-network/learning/reinforcement/experience-replay.html"><u>Experience Replay Trainer</u></a>. It keeps a table of every state it has met (here, the four input combinations), the best action found in each and the actions that were punished, and trains the network toward the good actions. It suits a task with a few states that come back again and again, like this one.</p>
-<table>
+<table class="nd-spec">
   <tr><th>Setting</th><th>Value</th><th>What it means</th></tr>
   <tr><td><b>Discount Factor</b></td><td>0.9 (the default)</td><td>How much a later reward counts for an earlier action. Each episode here is one step, so it has little effect. See <a href="../getting-started/glossary.html#discount-factor"><u>discount factor</u></a>.</td></tr>
   <tr><td><b>Exploration Rate</b></td><td>Constant, 0.2</td><td>The share of answers picked at random instead of by the network, so it keeps trying the other answer. Higher finds the right answer sooner but makes more deliberate mistakes; 0 can get stuck on a wrong answer. See <a href="../getting-started/glossary.html#exploration"><u>exploration</u></a>.</td></tr>
@@ -196,6 +204,7 @@ protected override void EvaluateReward()
   <li><a href="../neural-network/learning/supervised/datasets.html"><u>Training from a Dataset</u></a></li>
   <li><a href="diabetes.html"><u>Diabetes Prediction</u></a>: the next step, supervised learning on real data</li>
 </ul>
+<div class="nd-pn"><a href="index.html"><img src="img/racing-2d-game-view.png" alt=""><span><small>All samples</small><b>Samples</b></span></a><a class="next" href="diabetes.html"><img src="img/diabetes-screen.png" alt=""><span><small>Next sample</small><b>Diabetes Prediction</b></span></a></div>
           <div class="pager"><a href="index.html"><small>Previous</small>Samples</a><a class="next" href="diabetes.html"><small>Next</small>Diabetes Prediction</a></div>
         </article>
       </div>

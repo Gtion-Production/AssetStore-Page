@@ -49,8 +49,15 @@
 </script>
         </aside>
         <article class="doc-body">
-<h1>Dataset Round Trainer</h1>
-<p class="lead muted">The round cycle shared by the supervised and unsupervised trainers: collect, clean, build a dataset, train.</p>
+<div class="nd-hero">
+  <div class="nd-hero-art"><img class="nd-diagram" src="../../../img/diagrams/dataset.svg" alt="Rows of a dataset (inputs and the right answer) train a brain"></div>
+  <div class="nd-hero-info">
+    <div class="nd-kicker">Supervised Learning</div>
+    <h1>Dataset Round Trainer</h1>
+    <p class="lead muted">The round cycle shared by the supervised and unsupervised trainers: collect, clean, build a dataset, train.</p>
+<!--nd-hero-extra-->  </div>
+</div>
+<div class="nd-glance"><div><b>What it is</b><span>Abstract base class of the round cycle</span></div><div><b>A round</b><span>Collect, clean, build a dataset, train</span></div><div><b>Used by</b><span>Imitation Trainer and Autoencoder Trainer</span></div><div><b>Read it when</b><span>You control rounds from code</span></div></div>
 <p><code>DatasetRoundTrainer</code> is an abstract base class, not a trainer you pick in the Inspector. The <a href="imitation-trainer.html"><u>Imitation Trainer</u></a> and the <a href="../unsupervised/autoencoder-trainer.html"><u>Autoencoder Trainer</u></a> both run on it, through <code>SupervisedTrainer</code> and <code>UnsupervisedTrainer</code>. This page explains what happens in a <a href="../../../getting-started/glossary.html#round"><u>round</u></a>, which settings it adds, and how to control rounds from code. The reinforcement trainers work in rounds too, but with their own cycle: see <a href="../reinforcement/index.html"><u>Reinforcement Learning</u></a>.</p>
 <h2 id="what-it-does">What it does</h2>
 <p>Agents keep sending the trainer data while the brain trains: labeled samples for a supervised trainer, plain observations for an unsupervised one. Every time <b>Round Interval</b> new items have arrived, a round starts:</p>

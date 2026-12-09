@@ -49,8 +49,14 @@
 </script>
         </aside>
         <article class="doc-body">
-<h1>Unity Components</h1>
-<p class="lead muted">The NeuralBrain holds the network and learns. Agents are the objects in your scene that use it.</p>
+<div class="nd-hero">
+  <div class="nd-hero-art"><img src="img/brain-overview.png" alt="TRAINING &gt; Overview while the Path Finding sample trains in Play mode: progress bar with the Rounds unit dropdown, Accuracy, the Open Training Monitor button and a Recommendation box with a fix button"></div>
+  <div class="nd-hero-info">
+    <div class="nd-kicker">NeuralNet Pro</div>
+    <h1>Unity Components</h1>
+    <p class="lead muted">The NeuralBrain holds the network and learns. Agents are the objects in your scene that use it.</p>
+<!--nd-hero-extra-->  </div>
+</div>
 <p>NeuralNet Pro splits the work in two. The <a href="../getting-started/glossary.html#brain"><u>brain</u></a> owns the <a href="../getting-started/glossary.html#neural-network"><u>neural network</u></a> and its training. An <a href="../getting-started/glossary.html#agent"><u>agent</u></a> is a script on a character or object: it tells the brain what it sees and acts on the answer. The brain has no update loop of its own. Agents drive it.</p>
 
 <h2 id="who-does-what">Who does what</h2>
@@ -93,13 +99,13 @@
 </ul>
 
 <h2 id="pages">Pages in this section</h2>
-<div class="features">
-  <a class="feature" href="neural-brain.html"><h3>NeuralBrain</h3><p>Every section of the brain's Inspector, in order: Setup, Network, Architecture, Training and the trainer.</p></a>
-  <a class="feature" href="brain-as-function.html"><h3>Brain as a Function</h3><p>Fill an input, run, read the output, with no agent. Also how to run ONNX models.</p></a>
-  <a class="feature" href="neural-brain-component.html"><h3>NeuralBrainComponent</h3><p>The component itself: when it builds the brain, the calls you make on it, and a brain made in code.</p></a>
-  <a class="feature" href="agent.html"><h3>Agent</h3><p>The base of every agent: OnInput, OnOutput, Interval, Run and batching.</p></a>
-  <a class="feature" href="agent-sl.html"><h3>AgentSL</h3><p>An agent that gives the right answer, for supervised learning.</p></a>
-  <a class="feature" href="agent-rl.html"><h3>AgentRL</h3><p>An agent that earns rewards and plays episodes, for reinforcement learning.</p></a>
+<div class="features ov-cards">
+  <a class="feature ov-card" href="neural-brain.html"><img src="img/brain-inspector-overview.png" alt=""><h3>NeuralBrain</h3><p>Every section of the brain's Inspector, in order: Setup, Network, Architecture, Training and the trainer.</p></a>
+  <a class="feature ov-card" href="brain-as-function.html"><img src="img/brain-advanced-inference.png" alt=""><h3>Brain as a Function</h3><p>Fill an input, run, read the output, with no agent. Also how to run ONNX models.</p></a>
+  <a class="feature ov-card" href="neural-brain-component.html"><img src="img/brain-inspector-overview.png" alt=""><h3>NeuralBrainComponent</h3><p>The component itself: when it builds the brain, the calls you make on it, and a brain made in code.</p></a>
+  <a class="feature ov-card" href="agent.html"><img src="img/agent-inspector.png" alt=""><h3>Agent</h3><p>The base of every agent: OnInput, OnOutput, Interval, Run and batching.</p></a>
+  <a class="feature ov-card" href="agent-sl.html"><img class="nd-diagram" src="../img/diagrams/supervised.svg" alt=""><h3>AgentSL</h3><p>An agent that gives the right answer, for supervised learning.</p></a>
+  <a class="feature ov-card" href="agent-rl.html"><img class="nd-diagram" src="../img/diagrams/reinforcement.svg" alt=""><h3>AgentRL</h3><p>An agent that earns rewards and plays episodes, for reinforcement learning.</p></a>
 </div>
 <p>New to the package? Read <b>NeuralBrain</b> and <b>Agent</b> first, then the agent page for your kind of learning. If you only need to ask a trained model a question from your own code, <b>Brain as a Function</b> is enough.</p>
           <div class="pager"><a href="../benchmark/compare.html"><small>Previous</small>Compare</a><a class="next" href="neural-brain.html"><small>Next</small>NeuralBrain</a></div>

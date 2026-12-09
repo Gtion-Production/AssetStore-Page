@@ -49,8 +49,14 @@
 </script>
         </aside>
         <article class="doc-body">
-<h1>Image Input</h1>
-<p class="lead muted">Give a brain a texture: its pixels, or a short description made by a frozen image model.</p>
+<div class="nd-hero">
+  <div class="nd-hero-art"><img src="img/image-input-card.png" alt="Neural Input with a MobileNetV3-Small (Inference Engine) image input unfolded: Size, Refresh Every and Model, in Edit mode (the encoder preview appears only while playing)"></div>
+  <div class="nd-hero-info">
+    <div class="nd-kicker">Neural I/O</div>
+    <h1>Image Input</h1>
+    <p class="lead muted">Give a brain a texture: its pixels, or a short description made by a frozen image model.</p>
+<!--nd-hero-extra-->  </div>
+</div>
 <p>A picture is far too big to give a network as it is. A 64 x 64 color image is 12,288 numbers, and one hidden layer of 256 nodes would need about 3 million weights to read it. An <b>Image</b> input shrinks the picture on the GPU first, then hands the network either the few pixels left (<b>Raw Pixels</b>) or a few hundred numbers that describe what is in it (an <b>encoder</b>: a small image model that is already trained and does not change, so it is called frozen).</p>
 
 <h2 id="types">The image inputs</h2>
@@ -62,7 +68,6 @@
   <tr><td><code>Image &rsaquo; Custom ONNX (Inference Engine)</code></td><td>What the model gives</td><td>Inference Engine package</td><td>Your own image model</td></tr>
 </table>
 <p>The three encoder inputs appear in the menu only when the Unity <b>Inference Engine</b> package (<code>com.unity.ai.inference</code>) is installed (see <a href="../../advanced-inference/inference-engine.html"><u>Unity Inference Engine</u></a>). The two MobileNet model files ship in <code>NeuralNetPro/Built-in Model</code> and are filled in for you, so there is nothing to download or train. The brain trains as usual on the numbers the encoder gives.</p>
-<img src="img/image-input-card.png" alt="Neural Input with a MobileNetV3-Small (Inference Engine) image input unfolded: Size, Refresh Every and Model, in Edit mode (the encoder preview appears only while playing)" style="cursor:zoom-in;display:block;width:100%;max-width:620px;height:auto;border-radius:4px;margin:10px 0 0">
 
 <h2 id="settings">Settings</h2>
 <table>

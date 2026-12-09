@@ -49,8 +49,17 @@
 </script>
         </aside>
         <article class="doc-body">
-<h1>Image Autoencoder</h1>
-<p class="lead muted">A network learns to squeeze 8 x 8 blocks of a photo into 16 numbers and rebuild them, and you watch the picture get sharper.</p>
+<div class="nd-hero">
+  <div class="nd-hero-art"><img src="img/image-autoencoder.png" alt="Image Autoencoder sample after about a minute on the Conv2D encoder: Original, Compressed and Decompressed pictures with the quality line (23.8 dB)"></div>
+  <div class="nd-hero-info">
+    <div class="nd-kicker">Sample</div>
+    <h1>Image Autoencoder</h1>
+    <p class="lead muted">A network learns to squeeze 8 x 8 blocks of a photo into 16 numbers and rebuild them, and you watch the picture get sharper.</p>
+    <div class="nd-chips"><i class="nd-chip ul">Unsupervised</i></div>
+    <div class="nd-hero-btns"><a class="btn" href="#run-it">Run it</a><a class="btn outline" href="#code">The code</a></div>
+<!--nd-hero-extra-->  </div>
+</div>
+<div class="nd-glance"><div><b>Learning type</b><span>Unsupervised</span></div><div><b>Teaches</b><span>Compressing picture blocks, a dense network against a Conv2D layer stack</span></div><div><b>Scene</b><span title="Sample/Image/ImageAutoencoder/ImageAutoencoder.unity">ImageAutoencoder.unity</span></div><div><b>Inference Engine</b><span>Not needed</span></div></div>
 <p>This is the <a href="autoencoder.html"><u>Autoencoder</u></a> sample on real pictures. An <a href="../getting-started/glossary.html#autoencoder"><u>autoencoder</u></a> is trained to give back its own input through a narrow middle. Here the input is a block of 8 x 8 pixels with red, green and blue for each: 192 numbers. The middle holds only 16. To rebuild a block from 16 numbers, the network has to learn what blocks of a photo usually look like. Nobody tells it: this is <a href="../getting-started/glossary.html#unsupervised-learning"><u>unsupervised learning</u></a>.</p>
 <p>The sample also compares two kinds of network on the same task: a plain Dense network (MLP) and one that starts with 2-D convolutions.</p>
 
@@ -63,7 +72,6 @@
 </ol>
 <p>Below them: <b>Quality of the rebuilt picture</b> in dB with a word (still learning, blurry, good, very good), a line comparing the last quality of both networks, and a training line (blocks seen, rounds, seconds). At the bottom: the six photos to pick from, the network buttons <b>Dense (MLP)</b> and <b>Conv2D encoder</b>, and <b>Restart this network</b>.</p>
 <p>The decompressed picture gets sharper as the network learns.</p>
-<img src="img/image-autoencoder.png" alt="Image Autoencoder sample after about a minute on the Conv2D encoder: Original, Compressed and Decompressed pictures with the quality line (23.8 dB)" style="cursor:zoom-in;display:block;width:100%;max-width:900px;height:auto;border-radius:4px;margin:10px 0 0">
 
 <h2 id="run-it">Run it</h2>
 <ol>
@@ -83,7 +91,7 @@
 
 <h3>The two networks</h3>
 <p>Each network is a <a href="../components/neural-brain-component.html"><u>NeuralBrainComponent</u></a> in the scene with 192 inputs, 192 outputs and an Autoencoder Trainer.</p>
-<table>
+<table class="nd-spec">
   <tr><th></th><th>Dense (MLP)</th><th>Conv2D</th></tr>
   <tr><td><b>Layer Type</b></td><td>MLP</td><td>Layer Stack</td></tr>
   <tr><td>Hidden layers</td><td>64, 16, 64 (Sigmoid)</td><td>Conv2D 16 channels (3 x 3), ReLU, Conv2D 32 channels (3 x 3, stride 2), ReLU, Flatten, Dense 16 (Sigmoid), Dense 64 (Sigmoid)</td></tr>
@@ -137,6 +145,7 @@ block[At(channelsFirst, 2, x, y)] = c.b * (1f / 255f);</code></pre>
   <li><a href="../neural-network/layers/hidden-layers.html"><u>Hidden Layers</u></a>: MLP and Layer Stack</li>
   <li><a href="../components/neural-brain-component.html"><u>NeuralBrainComponent</u></a></li>
 </ul>
+<div class="nd-pn"><a href="number-recognition.html"><img src="img/number-recognition.png" alt=""><span><small>Previous sample</small><b>Number Recognition</b></span></a><a class="next" href="racing-2d.html"><img src="img/racing-2d-game-view.png" alt=""><span><small>Next sample</small><b>Racing 2D</b></span></a></div>
           <div class="pager"><a href="number-recognition.html"><small>Previous</small>Number Recognition</a><a class="next" href="racing-2d.html"><small>Next</small>Racing 2D</a></div>
         </article>
       </div>

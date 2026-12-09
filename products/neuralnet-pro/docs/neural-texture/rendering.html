@@ -49,14 +49,19 @@
 </script>
         </aside>
         <article class="doc-body">
-<h1>Showing a Neural Texture</h1>
-<p class="lead muted">Put a .gntc on a material, make it cheaper with Stream Tiles, and read it in your own shader.</p>
+<div class="nd-hero">
+  <div class="nd-hero-art"><img src="img/ntc-material-slot.png" alt="Material inspector with shader Gtion/NeuralTexture/Lit: the Neural Texture slot holding a .gntc (thumbnail, size, VRAM line), the map tabs and the material inputs below"></div>
+  <div class="nd-hero-info">
+    <div class="nd-kicker">Neural Texture Compression</div>
+    <h1>Showing a Neural Texture</h1>
+    <p class="lead muted">Put a .gntc on a material, make it cheaper with Stream Tiles, and read it in your own shader.</p>
+<!--nd-hero-extra-->  </div>
+</div>
 <div class="note"><b>Experimental.</b> The shaders and the material slot may change; see <a href="index.html"><u>Neural Texture Compression</u></a> for what is not finished.</div>
 <p>A baked <code>.gntc</code> file is an asset like a texture. You give it to a material, and the shader decodes it while drawing. No component or script is needed.</p>
 <h2 id="material">Put it on a material</h2>
 <p>The quickest way: select the <code>.gntc</code> in the Project window and press <b>Create Material</b> (a material next to the file) or <b>Create Quad in Scene</b> (the material on a new quad) in its inspector.</p>
 <p>By hand: make a material with the shader <code>Gtion/NeuralTexture/Lit</code> and drag the <code>.gntc</code> onto its <b>Neural Texture</b> slot at the top of the material inspector. Without a neural texture the surface is black.</p>
-<img src="img/ntc-material-slot.png" alt="Material inspector with shader Gtion/NeuralTexture/Lit: the Neural Texture slot holding a .gntc (thumbnail, size, VRAM line), the map tabs and the material inputs below" style="cursor:zoom-in;display:block;width:100%;max-width:520px;height:auto;border-radius:4px;margin:10px 0 0">
 <p>Three shaders are included, all for URP and all opaque:</p>
 <table>
   <tr><th>Shader</th><th>Lighting</th><th>Notes</th></tr>

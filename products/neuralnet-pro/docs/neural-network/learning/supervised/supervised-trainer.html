@@ -49,8 +49,15 @@
 </script>
         </aside>
         <article class="doc-body">
-<h1>Supervised Trainer</h1>
-<p class="lead muted">The base class of every supervised trainer: derive from it to collect and train labeled samples your own way.</p>
+<div class="nd-hero">
+  <div class="nd-hero-art"><img class="nd-diagram" src="../../../img/diagrams/supervised.svg" alt="Supervised learning: the brain's answer is compared with the right answer and the error corrects it"></div>
+  <div class="nd-hero-info">
+    <div class="nd-kicker">Supervised Learning</div>
+    <h1>Supervised Trainer</h1>
+    <p class="lead muted">The base class of every supervised trainer: derive from it to collect and train labeled samples your own way.</p>
+<!--nd-hero-extra-->  </div>
+</div>
+<div class="nd-glance"><div><b>What it is</b><span>Abstract base class, not picked in the Inspector</span></div><div><b>Learning type</b><span>Supervised</span></div><div><b>Read it when</b><span>You write your own supervised trainer</span></div><div><b>Shipped trainer</b><span>Imitation Trainer</span></div></div>
 <p><code>SupervisedTrainer</code> is not a trainer you pick in the Inspector. It is the abstract base class that supervised trainers derive from. The one the package ships is the <a href="imitation-trainer.html"><u>Imitation Trainer</u></a>, and that is the one to use unless you need to change how samples are kept. Read this page when you want to write a supervised trainer of your own.</p>
 <h2 id="what-it-does">What it does</h2>
 <p>A supervised trainer receives labeled <a href="../../../getting-started/glossary.html#sample"><u>samples</u></a> (an input and the output the network should give) and turns them into a dataset to train on. The base class already does the shared work:</p>

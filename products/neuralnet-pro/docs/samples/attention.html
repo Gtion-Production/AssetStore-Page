@@ -49,8 +49,17 @@
 </script>
         </aside>
         <article class="doc-body">
-<h1>Attention</h1>
-<p class="lead muted">Three small problems that a plain network handles badly and an attention or convolution layer handles well, each on its own tab.</p>
+<div class="nd-hero">
+  <div class="nd-hero-art"><img src="img/attention-entity.png" alt="Attention sample, Entity Attention tab after Train both: the accuracy bars (Transformer 99 %, Plain MLP 69 %) and one case in Try a case with the picks of both networks"></div>
+  <div class="nd-hero-info">
+    <div class="nd-kicker">Sample</div>
+    <h1>Attention</h1>
+    <p class="lead muted">Three small problems that a plain network handles badly and an attention or convolution layer handles well, each on its own tab.</p>
+    <div class="nd-chips"><i class="nd-chip sl">Supervised</i><i class="nd-chip rl">Reinforcement</i></div>
+    <div class="nd-hero-btns"><a class="btn" href="#run-it">Run it</a><a class="btn outline" href="#code">The code</a></div>
+<!--nd-hero-extra-->  </div>
+</div>
+<div class="nd-glance"><div><b>Learning type</b><span>Supervised and reinforcement</span></div><div><b>Teaches</b><span>Transformer and convolution layer stacks on three problems a plain network handles badly</span></div><div><b>Scene</b><span title="Sample/Attention/AttentionExample.unity">AttentionExample.unity</span></div><div><b>Inference Engine</b><span>Not needed</span></div></div>
 <p>A plain network (an MLP, a few Dense layers) treats every input as a fixed position: input 1 is always input 1. That is fine for a list of measurements, but poor when the input is a set of things whose order does not matter, a sentence, or a picture. This sample shows three layer types made for those cases:</p>
 <ul>
   <li><a href="../getting-started/glossary.html#attention"><u>Attention</u></a> (in a transformer): every part of the input looks at every other part and decides which ones matter.</li>
@@ -66,7 +75,6 @@
   <li><b>Text Classification</b> (<b>Praise or complaint?</b>): <b>Train</b>, then a text field and example sentences. The network shows a <b>Praise</b> and a <b>Complaint</b> bar for what you type, and the words it learned.</li>
   <li><b>Grid World (Conv + PPO)</b> (<b>Walk to the goal</b>): <b>Train</b>, then the success rate before and after training, and <b>Watch it walk</b>, which shows the agent stepping across a 5 x 5 grid to the goal and the path it took.</li>
 </ul>
-<img src="img/attention-entity.png" alt="Attention sample, Entity Attention tab after Train both: the accuracy bars (Transformer 99 %, Plain MLP 69 %) and one case in Try a case with the picks of both networks" style="cursor:zoom-in;display:block;width:100%;max-width:900px;height:auto;border-radius:4px;margin:10px 0 0">
 <img src="img/attention-text.png" alt="Attention sample, Text Classification tab after Train, with it was not awful typed and the Praise bar at 100 % against Complaint" style="cursor:zoom-in;display:block;width:100%;max-width:900px;height:auto;border-radius:4px;margin:10px 0 0">
 
 <h2 id="run-it">Run it</h2>
@@ -131,6 +139,7 @@ var result = brain.Evaluate(test); // result.loss, result.accuracy</code></pre>
   <li><a href="../neural-network/learning/reinforcement/ppo.html"><u>PPO Trainer</u></a></li>
   <li><a href="custom-layer.html"><u>Custom Layer</u></a></li>
 </ul>
+<div class="nd-pn"><a href="racing-2d.html"><img src="img/racing-2d-game-view.png" alt=""><span><small>Previous sample</small><b>Racing 2D</b></span></a><a class="next" href="custom-layer.html"><img src="img/custom-layer-picker.png" alt=""><span><small>Next sample</small><b>Custom Layer</b></span></a></div>
           <div class="pager"><a href="racing-2d.html"><small>Previous</small>Racing 2D</a><a class="next" href="custom-layer.html"><small>Next</small>Custom Layer</a></div>
         </article>
       </div>

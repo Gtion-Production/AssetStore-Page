@@ -49,8 +49,17 @@
 </script>
         </aside>
         <article class="doc-body">
-<h1>Diabetes Prediction</h1>
-<p class="lead muted">A network learns to tell from 8 medical values whether a patient has diabetes, and is tested on patients it never saw.</p>
+<div class="nd-hero">
+  <div class="nd-hero-art"><img src="img/diabetes-screen.png" alt="Diabetes sample in Play mode, training paused at 113 of 125 rounds, after Test all unseen patients (73.4 % right): one test patient&#x27;s values, the network&#x27;s answer and the real answer (both No diabetes, Right), and the test score in the side panel"></div>
+  <div class="nd-hero-info">
+    <div class="nd-kicker">Sample</div>
+    <h1>Diabetes Prediction</h1>
+    <p class="lead muted">A network learns to tell from 8 medical values whether a patient has diabetes, and is tested on patients it never saw.</p>
+    <div class="nd-chips"><i class="nd-chip sl">Supervised</i></div>
+    <div class="nd-hero-btns"><a class="btn" href="#run-it">Run it</a><a class="btn outline" href="#code">The code</a></div>
+<!--nd-hero-extra-->  </div>
+</div>
+<div class="nd-glance"><div><b>Learning type</b><span>Supervised</span></div><div><b>Teaches</b><span>Learning from a real CSV dataset, and testing on data the network never saw</span></div><div><b>Scene</b><span title="Sample/Data/DataDiabetesExample/DiabetesExample.unity">DiabetesExample.unity</span></div><div><b>Inference Engine</b><span>Not needed</span></div></div>
 <p>This is <a href="../getting-started/glossary.html#supervised-learning"><u>supervised learning</u></a> on a real <a href="../getting-started/glossary.html#dataset"><u>dataset</u></a>: every patient comes with the right answer (the <a href="../getting-started/glossary.html#label"><u>label</u></a>), and the network learns to give the same answer. The data is the Pima Indians diabetes dataset in <code>diabetes.csv</code>: 768 patients, each with 8 values and the outcome (diabetes or not).</p>
 <p>The sample also shows the most important habit in supervised learning: keep some data apart for testing. A network can learn its training examples by heart and still fail on new ones (<a href="../getting-started/glossary.html#overfitting"><u>overfitting</u></a>). Only data it never learned from tells you how good it really is.</p>
 
@@ -61,7 +70,6 @@
   <li><b>TEST</b>: <b>Right answers</b> and the button <b>Test all unseen patients</b>.</li>
 </ul>
 <p>On the left, a <b>TEST PATIENT</b> card: the 8 values of one patient the network never learned from (pregnancies, glucose, blood pressure, skin thickness, insulin, BMI, diabetes pedigree, age), each with a bar against the highest value in the dataset, then <b>THE NETWORK SAYS</b> and <b>REAL ANSWER</b>, and a running tally. <b>Next patient</b> shows another one.</p>
-<img src="img/diabetes-screen.png" alt="Diabetes sample in Play mode, training paused at 113 of 125 rounds, after Test all unseen patients (73.4 % right): one test patient&#x27;s values, the network&#x27;s answer and the real answer (both No diabetes, Right), and the test score in the side panel" style="cursor:zoom-in;display:block;width:100%;max-width:900px;height:auto;border-radius:4px;margin:10px 0 0">
 
 <h2 id="run-it">Run it</h2>
 <ol>
@@ -83,7 +91,7 @@
   <li><b>Hidden layer</b>: one <a href="../getting-started/glossary.html#hidden-layer"><u>hidden layer</u></a> of 256 neurons (MLP) with the Sigmoid <a href="../getting-started/glossary.html#activation-function"><u>activation function</u></a>: each neuron squeezes its sum into a value between 0 and 1. See <a href="../neural-network/layers/activation-functions.html"><u>Activation Functions</u></a>.</li>
   <li><b>Trainer</b>: the <a href="../neural-network/learning/supervised/imitation-trainer.html"><u>Imitation Trainer</u></a>. It keeps the labeled samples the agent sends and trains on them in <a href="../getting-started/glossary.html#round"><u>rounds</u></a>, one after every 32 new samples (<b>Round Interval (samples)</b> 32).</li>
 </ul>
-<table>
+<table class="nd-spec">
   <tr><th>Setting</th><th>Value</th><th>What it means</th></tr>
   <tr><td><b>Method</b></td><td>Backpropagation</td><td>The learning method that changes the weights.</td></tr>
   <tr><td><b>Optimizer</b></td><td>Adam</td><td>How a measured error becomes a weight change.</td></tr>
@@ -144,6 +152,7 @@ protected override void OnExpectedOutput(DoctorOutput expected)
   <li><a href="../components/agent-sl.html"><u>AgentSL</u></a></li>
   <li><a href="logic-operation.html"><u>Logic Operation</u></a>: the same trainer on a four-row task</li>
 </ul>
+<div class="nd-pn"><a href="logic-operation.html"><img src="img/logic-operation-cards.png" alt=""><span><small>Previous sample</small><b>Logic Operation</b></span></a><a class="next" href="autoencoder.html"><img src="img/autoencoder-label.png" alt=""><span><small>Next sample</small><b>Autoencoder</b></span></a></div>
           <div class="pager"><a href="logic-operation.html"><small>Previous</small>Logic Operation</a><a class="next" href="autoencoder.html"><small>Next</small>Autoencoder</a></div>
         </article>
       </div>

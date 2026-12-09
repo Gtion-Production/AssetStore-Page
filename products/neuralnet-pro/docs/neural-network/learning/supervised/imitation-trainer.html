@@ -49,8 +49,15 @@
 </script>
         </aside>
         <article class="doc-body">
-<h1>Imitation Trainer</h1>
-<p class="lead muted">Collects the labeled samples your agents send while they run, and trains the network on them in rounds.</p>
+<div class="nd-hero">
+  <div class="nd-hero-art"><img class="nd-diagram" src="../../../img/diagrams/supervised.svg" alt="Supervised learning: the brain's answer is compared with the right answer and the error corrects it"></div>
+  <div class="nd-hero-info">
+    <div class="nd-kicker">Supervised Learning</div>
+    <h1>Imitation Trainer</h1>
+    <p class="lead muted">Collects the labeled samples your agents send while they run, and trains the network on them in rounds.</p>
+<!--nd-hero-extra-->  </div>
+</div>
+<div class="nd-glance"><div><b>Learning type</b><span>Supervised</span></div><div><b>Learns from</b><span>Samples with the right answer, sent by AgentSL</span></div><div><b>Works in</b><span>Rounds: collect, then train</span></div><div><b>Default</b><span>The trainer a new brain starts with</span></div></div>
 <p>The Imitation Trainer (<code>ImitationTrainer</code>) is the supervised trainer you pick in the Inspector, and the trainer a new brain starts with. Despite its name it is not only for copying a player: it learns from any samples that come with the right answer, whether that answer is a recorded player action, a value from a table, or a rule you compute.</p>
 <h2 id="what-it-does">What it does</h2>
 <ol>

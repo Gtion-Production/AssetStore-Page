@@ -49,13 +49,40 @@
 </script>
         </aside>
         <article class="doc-body">
-<h1>Samples</h1>
-<p class="lead muted">Ready-to-run scenes that show each part of NeuralNet Pro at work, from logic gates to racing cars.</p>
+<div class="nd-hero">
+  <div class="nd-hero-art"><img src="img/racing-2d-game-view.png" alt="Racing 2D sample: cars racing on a real circuit"></div>
+  <div class="nd-hero-info">
+    <div class="nd-kicker">NeuralNet Pro</div>
+    <h1>Samples</h1>
+    <p class="lead muted">Ready-to-run scenes that show each part of NeuralNet Pro at work, from logic gates to racing cars.</p>
+    <div class="nd-hero-btns"><a class="btn" href="#gallery">Pick a sample</a><a class="btn outline" href="#learning-order">Where to start</a></div>
+<!--nd-hero-extra-->  </div>
+</div>
 <p>The samples are in the <code>Sample</code> folder inside NeuralNet Pro. Each one is a scene you open and play. Most train a brain in front of you, and a few also ship with trained models. Whisper Speech only runs ready-made models, and Neural Texture has no brain at all. Every sample page says what you will see, how to run it, how the brain is set up, the code that matters and what to change next.</p>
 <p>The <b>Learning type</b> column uses three words. In <a href="../getting-started/glossary.html#supervised-learning"><u>supervised learning</u></a> the network learns from examples with the right answer. In <a href="../getting-started/glossary.html#unsupervised-learning"><u>unsupervised learning</u></a> it finds structure in data that has no answers. In <a href="../getting-started/glossary.html#reinforcement-learning"><u>reinforcement learning</u></a> an agent learns from rewards it gets for what it does.</p>
 
-<h2 id="all-samples">All samples</h2>
-<p>The samples are listed in the suggested learning order.</p>
+<h2 id="gallery">Pick a sample</h2>
+<div class="nd-filter" data-for="sample-gallery"><button class="btn" data-k="all">All</button><button class="btn outline" data-k="sl">Supervised</button><button class="btn outline" data-k="ul">Unsupervised</button><button class="btn outline" data-k="rl">Reinforcement</button><button class="btn outline" data-k="inf">No training</button></div>
+<div class="ov-gallery nd-samples" id="sample-gallery">
+  <a href="logic-operation.html" data-k="sl rl"><img src="img/logic-operation-cards.png" alt=""><b>Logic Operation</b><span>The smallest networks: one brain learns one logic gate</span><div class="nd-chips"><i class="nd-chip sl">Supervised</i><i class="nd-chip rl">Reinforcement</i></div></a>
+  <a href="diabetes.html" data-k="sl"><img src="img/diabetes-screen.png" alt=""><b>Diabetes Prediction</b><span>Learning from a real CSV dataset, and testing on data the network never saw</span><div class="nd-chips"><i class="nd-chip sl">Supervised</i></div></a>
+  <a href="autoencoder.html" data-k="ul"><img src="img/autoencoder-label.png" alt=""><b>Autoencoder</b><span>Rebuilding the input through a narrow middle, with no answers</span><div class="nd-chips"><i class="nd-chip ul">Unsupervised</i></div></a>
+  <a href="path-finding.html" data-k="rl"><img src="img/path-finding-game-view.png" alt=""><b>Path Finding</b><span>Rewards instead of answers, on a 5 x 5 grid</span><div class="nd-chips"><i class="nd-chip rl">Reinforcement</i></div></a>
+  <a href="balancing.html" data-k="rl"><img src="img/balancing-game-view.png" alt=""><b>Balancing</b><span>Continuous outputs and dense rewards</span><div class="nd-chips"><i class="nd-chip rl">Reinforcement</i></div></a>
+  <a href="ping-pong.html" data-k="rl"><img src="img/ping-pong-game-view.png" alt=""><b>Ping Pong</b><span>Many agents on one brain, frame stacking and the Policy Gradient Trainer</span><div class="nd-chips"><i class="nd-chip rl">Reinforcement</i></div></a>
+  <a href="shape-recognition.html" data-k="sl"><img src="img/shape-recognition.png" alt=""><b>Shape Recognition</b><span>Image classification: draw a shape and the brain names it</span><div class="nd-chips"><i class="nd-chip sl">Supervised</i></div></a>
+  <a href="number-recognition.html" data-k="sl"><img src="img/number-recognition.png" alt=""><b>Number Recognition</b><span>Reading handwritten digits drawn on a pad (trained models included, optional MNIST importer)</span><div class="nd-chips"><i class="nd-chip sl">Supervised</i></div></a>
+  <a href="image-autoencoder.html" data-k="ul"><img src="img/image-autoencoder.png" alt=""><b>Image Autoencoder</b><span>Compressing picture blocks, a dense network against a Conv2D layer stack</span><div class="nd-chips"><i class="nd-chip ul">Unsupervised</i></div></a>
+  <a href="racing-2d.html" data-k="rl"><img src="img/racing-2d-game-view.png" alt="Racing 2D sample: cars racing on a real circuit"><b>Racing 2D</b><span>A hard task: ray sensors, PPO with Self-Imitation, training in heats, an optional warm start (trained model included)</span><div class="nd-chips"><i class="nd-chip rl">Reinforcement</i></div></a>
+  <a href="attention.html" data-k="sl rl"><img src="img/attention-entity.png" alt=""><b>Attention</b><span>Transformer and convolution layer stacks on three problems a plain network handles badly</span><div class="nd-chips"><i class="nd-chip sl">Supervised</i><i class="nd-chip rl">Reinforcement</i></div></a>
+  <a href="custom-layer.html" data-k="sl ul rl inf"><img src="img/custom-layer-picker.png" alt=""><b>Custom Layer</b><span>Writing your own layer type that builds, trains and saves like a built-in one</span><div class="nd-chips"><i class="nd-chip">Any learning type</i></div></a>
+  <a href="speech-similarity.html" data-k="sl"><img src="img/speech-similarity-testing.png" alt=""><b>Speech Similarity</b><span>Training on the player's own voice with an Audio input, then scoring live speech against each sentence</span><div class="nd-chips"><i class="nd-chip sl">Supervised</i></div></a>
+  <a href="whisper-speech.html" data-k="inf"><img src="img/whisper-speech-game-view.png" alt=""><b>Whisper Speech</b><span>Running three ONNX models (Whisper Tiny) in Advanced Inference mode for speech-to-text</span><div class="nd-chips"><i class="nd-chip inf">No training</i><i class="nd-chip">Inference Engine</i></div></a>
+  <a href="neural-texture.html" data-k="inf"><img src="img/neural-texture-split.png" alt=""><b>Neural Texture</b><span>Viewing a baked neural texture against ordinary textures</span><div class="nd-chips"><i class="nd-chip inf">No training</i><i class="nd-chip">Experimental</i></div></a>
+</div>
+
+<h2 id="all-samples">Compare all samples</h2>
+<p>The same samples in one table, in the suggested learning order.</p>
 <table>
   <tr><th>Sample</th><th>Learning type</th><th>What it teaches</th><th>Needs Inference Engine?</th></tr>
   <tr><td><a href="logic-operation.html"><u>Logic Operation</u></a></td><td>Supervised and reinforcement</td><td>The smallest networks: one brain learns one logic gate (AND, OR, XOR...), trained from an agent, from a dataset, or from rewards only</td><td>No</td></tr>
@@ -78,20 +105,20 @@
 
 <h2 id="learning-order">Where to start</h2>
 <p>New to machine learning? Go through the samples in this order. Each one adds one new idea.</p>
-<ol>
-  <li><a href="logic-operation.html"><u>Logic Operation</u></a>: what a brain, a dataset and a training round are, on the smallest possible problem.</li>
-  <li><a href="diabetes.html"><u>Diabetes Prediction</u></a>: real data, and why you test on data the network never saw.</li>
-  <li><a href="autoencoder.html"><u>Autoencoder</u></a>: learning without answers.</li>
-  <li><a href="path-finding.html"><u>Path Finding</u></a>: rewards instead of answers, in a world small enough to follow every move.</li>
-  <li><a href="balancing.html"><u>Balancing</u></a>: continuous control and how rewards shape behavior.</li>
-  <li><a href="ping-pong.html"><u>Ping Pong</u></a>: many agents learning together and seeing movement over time.</li>
-  <li><a href="shape-recognition.html"><u>Shape Recognition</u></a> and <a href="number-recognition.html"><u>Number Recognition</u></a>: pictures as input, dense against convolution networks.</li>
-  <li><a href="image-autoencoder.html"><u>Image Autoencoder</u></a>: compressing pictures without answers.</li>
-  <li><a href="racing-2d.html"><u>Racing 2D</u></a>: everything together on a hard task.</li>
-  <li><a href="attention.html"><u>Attention</u></a> and <a href="custom-layer.html"><u>Custom Layer</u></a>: advanced layer stacks and your own layers.</li>
-  <li><a href="speech-similarity.html"><u>Speech Similarity</u></a>: sound as input, trained on your own voice.</li>
-  <li><a href="whisper-speech.html"><u>Whisper Speech</u></a>: running ready-made ONNX models.</li>
-  <li><a href="neural-texture.html"><u>Neural Texture</u></a>: neural texture compression (Experimental).</li>
+<ol class="nd-path">
+  <li><img src="img/logic-operation-cards.png" alt=""><span><a href="logic-operation.html"><u>Logic Operation</u></a>: what a brain, a dataset and a training round are, on the smallest possible problem.</span></li>
+  <li><img src="img/diabetes-screen.png" alt=""><span><a href="diabetes.html"><u>Diabetes Prediction</u></a>: real data, and why you test on data the network never saw.</span></li>
+  <li><img src="img/autoencoder-label.png" alt=""><span><a href="autoencoder.html"><u>Autoencoder</u></a>: learning without answers.</span></li>
+  <li><img src="img/path-finding-game-view.png" alt=""><span><a href="path-finding.html"><u>Path Finding</u></a>: rewards instead of answers, in a world small enough to follow every move.</span></li>
+  <li><img src="img/balancing-game-view.png" alt=""><span><a href="balancing.html"><u>Balancing</u></a>: continuous control and how rewards shape behavior.</span></li>
+  <li><img src="img/ping-pong-game-view.png" alt=""><span><a href="ping-pong.html"><u>Ping Pong</u></a>: many agents learning together and seeing movement over time.</span></li>
+  <li><img src="img/shape-recognition.png" alt=""><span><a href="shape-recognition.html"><u>Shape Recognition</u></a> and <a href="number-recognition.html"><u>Number Recognition</u></a>: pictures as input, dense against convolution networks.</span></li>
+  <li><img src="img/image-autoencoder.png" alt=""><span><a href="image-autoencoder.html"><u>Image Autoencoder</u></a>: compressing pictures without answers.</span></li>
+  <li><img src="img/racing-2d-game-view.png" alt="Racing 2D sample: cars racing on a real circuit"><span><a href="racing-2d.html"><u>Racing 2D</u></a>: everything together on a hard task.</span></li>
+  <li><img src="img/attention-entity.png" alt=""><span><a href="attention.html"><u>Attention</u></a> and <a href="custom-layer.html"><u>Custom Layer</u></a>: advanced layer stacks and your own layers.</span></li>
+  <li><img src="img/speech-similarity-testing.png" alt=""><span><a href="speech-similarity.html"><u>Speech Similarity</u></a>: sound as input, trained on your own voice.</span></li>
+  <li><img src="img/whisper-speech-game-view.png" alt=""><span><a href="whisper-speech.html"><u>Whisper Speech</u></a>: running ready-made ONNX models.</span></li>
+  <li><img src="img/neural-texture-split.png" alt=""><span><a href="neural-texture.html"><u>Neural Texture</u></a>: neural texture compression (Experimental).</span></li>
 </ol>
           <div class="pager"><a href="../common-problems/index.html"><small>Previous</small>Common Problems</a><a class="next" href="logic-operation.html"><small>Next</small>Logic Operation</a></div>
         </article>

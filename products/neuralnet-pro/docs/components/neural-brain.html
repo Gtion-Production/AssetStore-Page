@@ -49,11 +49,17 @@
 </script>
         </aside>
         <article class="doc-body">
-<h1>NeuralBrain</h1>
-<p class="lead muted">A tour of the NeuralBrain Inspector, section by section, in the order it is drawn.</p>
+<div class="nd-hero">
+  <div class="nd-hero-art"><img src="img/brain-inspector-overview.png" alt="NeuralBrain Inspector of the AND brain (Logic Operation sample) with every section folded: SETUP, NETWORK, ARCHITECTURE, TRAINING and IMITATION TRAINER, with their header tags"></div>
+  <div class="nd-hero-info">
+    <div class="nd-kicker">Unity Components</div>
+    <h1>NeuralBrain</h1>
+    <p class="lead muted">A tour of the NeuralBrain Inspector, section by section, in the order it is drawn.</p>
+<!--nd-hero-extra-->  </div>
+</div>
+<div class="nd-glance"><div><b>What it is</b><span>The Inspector of one brain: the network and how it learns</span></div><div><b>Add it with</b><span>Add Component &rsaquo; NeuralNet Pro &rsaquo; NeuralBrain</span></div><div><b>Sections</b><span>Setup, Network, Architecture, Training, the trainer</span></div><div><b>Used by</b><span>Agents, or your own code</span></div></div>
 <p>The <b>NeuralBrain</b> component (<code>NeuralBrainComponent</code>, added with <code>Add Component &rsaquo; NeuralNet Pro &rsaquo; NeuralBrain</code>) holds one <a href="../getting-started/glossary.html#neural-network"><u>neural network</u></a> and everything about how it learns. Agents point to it. This page walks through its Inspector from top to bottom. Each part links to the page that explains it in depth.</p>
 <p>The Inspector is split into sections with a colored bar on the left. Click a section header to fold it. The small tags on the right of a header summarize the section, so you can read the brain at a glance with every section folded.</p>
-<img src="img/brain-inspector-overview.png" alt="NeuralBrain Inspector of the AND brain (Logic Operation sample) with every section folded: SETUP, NETWORK, ARCHITECTURE, TRAINING and IMITATION TRAINER, with their header tags" style="cursor:zoom-in;display:block;width:100%;max-width:620px;height:auto;border-radius:4px;margin:10px 0 0">
 
 <h2 id="setup">SETUP</h2>
 <p>What the brain is for, where its network runs, and which model it starts from. The header tag shows the <b>Execution Mode</b>, or <b>Advanced Inference</b>. The fields here are locked in Play mode.</p>

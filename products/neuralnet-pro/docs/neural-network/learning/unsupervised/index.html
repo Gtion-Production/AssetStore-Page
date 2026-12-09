@@ -49,13 +49,19 @@
 </script>
         </aside>
         <article class="doc-body">
-<h1>Unsupervised Learning</h1>
-<p class="lead muted">Learn the structure of data that has no answers and no rewards.</p>
+<div class="nd-hero">
+  <div class="nd-hero-art"><img class="nd-diagram" src="../../../img/diagrams/unsupervised.svg" alt="An autoencoder squeezes the input into a small code and rebuilds it"></div>
+  <div class="nd-hero-info">
+    <div class="nd-kicker">Learning</div>
+    <h1>Unsupervised Learning</h1>
+    <p class="lead muted">Learn the structure of data that has no answers and no rewards.</p>
+<!--nd-hero-extra-->  </div>
+</div>
 <p><a href="../../../getting-started/glossary.html#unsupervised-learning"><u>Unsupervised learning</u></a> needs only observations. Nobody says what the right answer is, and nothing is scored. The network finds what the observations have in common by itself. That is useful to compress data into a few numbers, to clean noisy readings, and to notice when something is unusual.</p>
 <h2>What the package has</h2>
 <p>The unsupervised trainer in NeuralNet Pro is the <a href="autoencoder-trainer.html"><u>Autoencoder Trainer</u></a>. It trains the network to give its own input back through a narrow middle layer, so the network has to learn what matters about the data to squeeze it through. Any agent works with it: no right answers, no rewards, no learning code.</p>
-<div class="features">
-  <a class="feature" href="autoencoder-trainer.html"><h3>Autoencoder Trainer</h3><p>Collects what the agents observe and trains the network to rebuild it. Settings, network shape, denoising, code.</p></a>
+<div class="features ov-cards">
+  <a class="feature ov-card" href="autoencoder-trainer.html"><img src="img/autoencoder-trainer-inspector.png" alt=""><h3>Autoencoder Trainer</h3><p>Collects what the agents observe and trains the network to rebuild it. Settings, network shape, denoising, code.</p></a>
 </div>
 <h2 id="clustering">Clustering is not in the package</h2>
 <p>Another common unsupervised task is clustering: sorting points into groups of similar ones without being told what the groups are (for example k-means). NeuralNet Pro does not include a clustering trainer or algorithm. If you need one, write it in plain C#, or write your own trainer that derives from <code>UnsupervisedTrainer</code> (see <a href="../supervised/dataset-round-trainer.html"><u>Dataset Round Trainer</u></a>).</p>

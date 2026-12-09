@@ -49,20 +49,25 @@
 </script>
         </aside>
         <article class="doc-body">
-<h1>Neural I/O</h1>
-<p class="lead muted">What a brain reads, how it works on it, and what it answers.</p>
+<div class="nd-hero">
+  <div class="nd-hero-art"><img src="img/network-sections.png" alt="NETWORK block of the Balancing sample brain with the Neural Input, Neural Hidden Layers, Neural Output and Activation bars folded and their summaries"></div>
+  <div class="nd-hero-info">
+    <div class="nd-kicker">Neural Network</div>
+    <h1>Neural I/O</h1>
+    <p class="lead muted">What a brain reads, how it works on it, and what it answers.</p>
+<!--nd-hero-extra-->  </div>
+</div>
 <p>A neural network only reads and writes numbers. The <b>NETWORK</b> part of a <b>Neural Brain</b> describes those numbers in four sections, top to bottom: <b>Neural Input</b> (what the brain sees), <b>Neural Hidden Layers</b> (the layers that do the thinking), <b>Neural Output</b> (what the brain answers) and <b>Activation</b>. Each section has a <b>?</b> button that opens its page here.</p>
 <p>You never deal with raw arrays. You add <b>typed inputs</b> (a position, a boolean, a ray sensor, a picture...) and <b>typed outputs</b> (a float, a vector, a choice), give each a name, and the brain works out how many numbers the network needs. Your agent then gives the inputs by name in <code>OnInput</code> and reads the answer by name in <code>OnOutput</code>.</p>
-<img src="img/network-sections.png" alt="NETWORK block of the Balancing sample brain with the Neural Input, Neural Hidden Layers, Neural Output and Activation bars folded and their summaries" style="cursor:zoom-in;display:block;width:100%;max-width:620px;height:auto;border-radius:4px;margin:10px 0 0">
 <h2>Pages in this section</h2>
-<div class="features">
-  <a class="feature" href="neural-input.html"><h3>Neural Input</h3><p>Typed inputs, Stack Count, normalization and how to give values from code.</p></a>
-  <a class="feature" href="input-images.html"><h3>Image Input</h3><p>A texture as input: raw pixels or a frozen image model.</p></a>
-  <a class="feature" href="input-rays.html"><h3>Ray Sensor Input</h3><p>Rays around the agent: how far things are and what they are.</p></a>
-  <a class="feature" href="input-sensors.html"><h3>Sensor Inputs</h3><p>Target, body, nearby things, grids and a repeating clock.</p></a>
-  <a class="feature" href="input-text-audio.html"><h3>Text and Audio Input</h3><p>Keywords, hashed words, sound clips and microphone streams.</p></a>
-  <a class="feature" href="hidden-layer.html"><h3>Hidden Layer</h3><p>MLP (multi-layer perceptron, plain fully connected layers) or Layer Stack, and how many nodes and layers to use.</p></a>
-  <a class="feature" href="neural-output.html"><h3>Neural Output</h3><p>Continuous and discrete answers, masks and reading the answer.</p></a>
+<div class="features ov-cards">
+  <a class="feature ov-card" href="neural-input.html"><img src="img/neural-input-inspector.png" alt=""><h3>Neural Input</h3><p>Typed inputs, Stack Count, normalization and how to give values from code.</p></a>
+  <a class="feature ov-card" href="input-images.html"><img src="img/image-input-card.png" alt=""><h3>Image Input</h3><p>A texture as input: raw pixels or a frozen image model.</p></a>
+  <a class="feature ov-card" href="input-rays.html"><img class="nd-diagram" src="../../img/diagrams/sensors.svg" alt=""><h3>Ray Sensor Input</h3><p>Rays around the agent: how far things are and what they are.</p></a>
+  <a class="feature ov-card" href="input-sensors.html"><img class="nd-diagram" src="../../img/diagrams/sensors.svg" alt=""><h3>Sensor Inputs</h3><p>Target, body, nearby things, grids and a repeating clock.</p></a>
+  <a class="feature ov-card" href="input-text-audio.html"><img class="nd-diagram" src="../../img/diagrams/text-audio.svg" alt=""><h3>Text and Audio Input</h3><p>Keywords, hashed words, sound clips and microphone streams.</p></a>
+  <a class="feature ov-card" href="hidden-layer.html"><img src="img/hidden-layer-inspector.png" alt=""><h3>Hidden Layer</h3><p>MLP (multi-layer perceptron, plain fully connected layers) or Layer Stack, and how many nodes and layers to use.</p></a>
+  <a class="feature ov-card" href="neural-output.html"><img src="img/neural-output-inspector.png" alt=""><h3>Neural Output</h3><p>Continuous and discrete answers, masks and reading the answer.</p></a>
 </div>
 <h2>Which page to read</h2>
 <ul>

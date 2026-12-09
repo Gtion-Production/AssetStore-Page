@@ -49,8 +49,14 @@
 </script>
         </aside>
         <article class="doc-body">
-<h1>Sensor Inputs</h1>
-<p class="lead muted">Where a goal is, how the agent moves, what is nearby, a grid of the world and a repeating clock.</p>
+<div class="nd-hero">
+  <div class="nd-hero-art"><img class="nd-diagram" src="../../img/diagrams/sensors.svg" alt="Ray sensors fan out from an agent and report what they hit"></div>
+  <div class="nd-hero-info">
+    <div class="nd-kicker">Neural I/O</div>
+    <h1>Sensor Inputs</h1>
+    <p class="lead muted">Where a goal is, how the agent moves, what is nearby, a grid of the world and a repeating clock.</p>
+<!--nd-hero-extra-->  </div>
+</div>
 <p>Most of these inputs read the scene for you (Time Cycle is a clock and reads nothing), so <code>OnInput</code> stays one line per input. They need no package and no component in the scene, make no garbage per call, and give numbers that are already 0 to 1 or -1 to 1, so their Normalize is fixed to None.</p>
 <p>Vectors are always in the agent's <b>own frame</b>: 3D vectors are (right, up, forward), 2D vectors are (right, forward). What the network learns then does not depend on where the agent stands or which way it faces. The 2D inputs have a <b>Facing</b> setting: <b>Right</b> (the object's right side is its front) or <b>Up</b> (its top is the front). Body, Nearby and Grid 3D / 2D use physics queries: they appear when Unity's built-in Physics (3D) or Physics 2D module is enabled, which it is by default.</p>
 

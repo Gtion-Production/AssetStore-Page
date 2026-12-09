@@ -49,8 +49,14 @@
 </script>
         </aside>
         <article class="doc-body">
-<h1>Training Execution Mode</h1>
-<p class="lead muted">Where a brain trains its weights: Automatic, Job Burst or Compute Shader, and how Automatic decides.</p>
+<div class="nd-hero">
+  <div class="nd-hero-art"><img class="nd-diagram" src="../img/diagrams/execution.svg" alt="Training runs on CPU worker threads (Job Burst) or on the GPU (Compute Shader)"></div>
+  <div class="nd-hero-info">
+    <div class="nd-kicker">Training</div>
+    <h1>Training Execution Mode</h1>
+    <p class="lead muted">Where a brain trains its weights: Automatic, Job Burst or Compute Shader, and how Automatic decides.</p>
+<!--nd-hero-extra-->  </div>
+</div>
 <p>A brain makes two separate choices about hardware:</p>
 <ul>
   <li><b>Execution Mode</b> in the Setup section: where the network runs, that is, where agents get their answers. See <a href="../benchmark/execution-modes.html"><u>Execution Modes</u></a>.</li>

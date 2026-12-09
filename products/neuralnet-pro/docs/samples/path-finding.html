@@ -49,14 +49,22 @@
 </script>
         </aside>
         <article class="doc-body">
-<h1>Path Finding</h1>
-<p class="lead muted">Three agents learn the way across a 5 x 5 grid to a goal, around red cells, from rewards alone.</p>
+<div class="nd-hero">
+  <div class="nd-hero-art"><img src="img/path-finding-game-view.png" alt="Path Finding sample after its 2500 training rounds finished: the board with an agent on the +100 goal and the panel with the episode counts and a success rate of 8%"></div>
+  <div class="nd-hero-info">
+    <div class="nd-kicker">Sample</div>
+    <h1>Path Finding</h1>
+    <p class="lead muted">Three agents learn the way across a 5 x 5 grid to a goal, around red cells, from rewards alone.</p>
+    <div class="nd-chips"><i class="nd-chip rl">Reinforcement</i></div>
+    <div class="nd-hero-btns"><a class="btn" href="#run-it">Run it</a><a class="btn outline" href="#code">The code</a></div>
+<!--nd-hero-extra-->  </div>
+</div>
+<div class="nd-glance"><div><b>Learning type</b><span>Reinforcement</span></div><div><b>Teaches</b><span>Rewards instead of answers: discrete moves on a 5 x 5 grid with the Experience Replay Trainer, exploration and action masks</span></div><div><b>Scene</b><span title="Sample/Simulation/PathFinding/PathFindingExample.unity">PathFindingExample.unity</span></div><div><b>Inference Engine</b><span>Not needed</span></div></div>
 <p>This is the smallest <a href="../getting-started/glossary.html#reinforcement-learning"><u>reinforcement learning</u></a> sample. The world has only 25 states (one per cell) and 4 moves, so you can watch every decision. It uses the <a href="../neural-network/learning/reinforcement/experience-replay.html"><u>Experience Replay Trainer</u></a>, which remembers the best move found for each state.</p>
 
 <h2 id="what-you-will-see">What you will see</h2>
 <p>A 5 x 5 board with three players that start in the top-left corner. The green cell in the bottom-right corner is the goal, and three red cells sit in the way. At first the players wander and step on red cells. After some training they walk straight around the red cells to the goal. The panel shows the training state, the number of <a href="../getting-started/glossary.html#episode"><u>episodes</u></a> (one walk from the start until the goal or a red cell), how many reached the goal and how many stepped on red, and the success rate over each agent's last 20 episodes.</p>
-<img src="img/path-finding-game-view.png" alt="Path Finding sample after its 2500 training rounds finished: the board with an agent on the +100 goal and the panel with the episode counts and a success rate of 8%" style="cursor:zoom-in;display:block;width:100%;max-width:900px;height:auto;border-radius:4px;margin:10px 0 0">
-<p>The success rate can stay low for a long time. Exploration falls from fully random over 10000 episodes, and the 2500 rounds in this picture took only about 1,250 episodes, so about 88% of moves were still random and the success rate was only 8%. Press <b>Train more</b> to keep training; once exploration has fallen, the success rate climbs.</p>
+<p>The success rate can stay low for a long time. Exploration falls from fully random over 10000 episodes, and the 2500 rounds in the screenshot at the top took only about 1,250 episodes, so about 88% of moves were still random and the success rate was only 8%. Press <b>Train more</b> to keep training; once exploration has fallen, the success rate climbs.</p>
 
 <h2 id="run-it">Run it</h2>
 <ol>
@@ -75,7 +83,7 @@
 <h2 id="how-it-works">How it works</h2>
 <p>Each player has a <code>PathFindingRL</code> agent (an <a href="../components/agent-rl.html"><u>AgentRL</u></a>). The three agents share one brain, on the <b>Player</b> object. Each move, the agent tells the brain which cell it is on, the brain picks a move, and the agent is scored on the cell it lands on.</p>
 <h3>The brain</h3>
-<table>
+<table class="nd-spec">
   <tr><th>Setting</th><th>Value</th><th>What it means</th></tr>
   <tr><td>Input</td><td><b>Position</b> (<code>Primitive &rsaquo; One-Hot (choice)</code>, 25 options)</td><td>One number per cell, 1 for the cell the agent is on</td></tr>
   <tr><td>Output</td><td><b>Move</b> (Enum, 4 options)</td><td>0 right, 1 down, 2 left, 3 up</td></tr>
@@ -156,6 +164,7 @@ public class PathFindingOutput : NeuralOutput
   <li><a href="../neural-network/io/neural-input.html"><u>Neural Input</u></a> and <a href="../neural-network/io/neural-output.html"><u>Neural Output</u></a></li>
   <li><a href="balancing.html"><u>Balancing</u></a>, the next sample, with continuous outputs</li>
 </ul>
+<div class="nd-pn"><a href="autoencoder.html"><img src="img/autoencoder-label.png" alt=""><span><small>Previous sample</small><b>Autoencoder</b></span></a><a class="next" href="balancing.html"><img src="img/balancing-game-view.png" alt=""><span><small>Next sample</small><b>Balancing</b></span></a></div>
           <div class="pager"><a href="autoencoder.html"><small>Previous</small>Autoencoder</a><a class="next" href="balancing.html"><small>Next</small>Balancing</a></div>
         </article>
       </div>

@@ -49,8 +49,14 @@
 </script>
         </aside>
         <article class="doc-body">
-<h1>Ray Sensor Input</h1>
-<p class="lead muted">Rays cast around the agent: how far the nearest thing is in each direction, and what it is.</p>
+<div class="nd-hero">
+  <div class="nd-hero-art"><img class="nd-diagram" src="../../img/diagrams/sensors.svg" alt="Ray sensors fan out from an agent and report what they hit"></div>
+  <div class="nd-hero-info">
+    <div class="nd-kicker">Neural I/O</div>
+    <h1>Ray Sensor Input</h1>
+    <p class="lead muted">Rays cast around the agent: how far the nearest thing is in each direction, and what it is.</p>
+<!--nd-hero-extra-->  </div>
+</div>
 <p>For "what is around me" a fan of rays is smaller, faster and trains quicker than a picture, and it needs no package. Each ray is a physics raycast from the agent. The network gets one number per ray, the <b>distance</b>: <b>1 = nothing within Max Distance</b>, <b>0 = touching</b>. Optionally it also gets what kind of thing each ray hit.</p>
 <p>Add <code>Sensors &rsaquo; Raycast 3D</code> or <code>Sensors &rsaquo; Raycast 2D</code>. They appear in the menu when the built-in Physics (3D) or Physics 2D module of Unity is enabled, which it is by default.</p>
 

@@ -49,8 +49,15 @@
 </script>
         </aside>
         <article class="doc-body">
-<h1>Autoencoder Trainer</h1>
-<p class="lead muted">Collects what the agents observe and trains the network to rebuild it, with no labels.</p>
+<div class="nd-hero">
+  <div class="nd-hero-art"><img class="nd-diagram" src="../../../img/diagrams/unsupervised.svg" alt="An autoencoder squeezes the input into a small code and rebuilds it"></div>
+  <div class="nd-hero-info">
+    <div class="nd-kicker">Unsupervised Learning</div>
+    <h1>Autoencoder Trainer</h1>
+    <p class="lead muted">Collects what the agents observe and trains the network to rebuild it, with no labels.</p>
+<!--nd-hero-extra-->  </div>
+</div>
+<div class="nd-glance"><div><b>Learning type</b><span>Unsupervised</span></div><div><b>Learns from</b><span>What any agent observes, no labels</span></div><div><b>Teaches the network</b><span>To rebuild its own input</span></div><div><b>Result</b><span>A short latent code in the middle layer</span></div></div>
 <p>The Autoencoder Trainer (<code>AutoencoderTrainer</code>) is the unsupervised trainer of NeuralNet Pro. It turns the network into an <a href="../../../getting-started/glossary.html#autoencoder"><u>autoencoder</u></a>: a network trained to give back its own input. Because the middle of the network is narrower than the input, the network cannot just copy the numbers through. It has to learn a short description of them, and that short description (the <a href="../../../getting-started/glossary.html#latent"><u>latent</u></a> code) is what the middle layer holds.</p>
 <h2 id="what-it-does">What it does</h2>
 <ol>

@@ -49,8 +49,14 @@
 </script>
         </aside>
         <article class="doc-body">
-<h1>Supervised Learning</h1>
-<p class="lead muted">Teach the network with examples that come with the right answer.</p>
+<div class="nd-hero">
+  <div class="nd-hero-art"><img class="nd-diagram" src="../../../img/diagrams/supervised.svg" alt="Supervised learning: the brain's answer is compared with the right answer and the error corrects it"></div>
+  <div class="nd-hero-info">
+    <div class="nd-kicker">Learning</div>
+    <h1>Supervised Learning</h1>
+    <p class="lead muted">Teach the network with examples that come with the right answer.</p>
+<!--nd-hero-extra-->  </div>
+</div>
 <p><a href="../../../getting-started/glossary.html#supervised-learning"><u>Supervised learning</u></a> learns from <a href="../../../getting-started/glossary.html#sample"><u>samples</u></a>: an input (what the network sees) together with the output it should give (the <a href="../../../getting-started/glossary.html#label"><u>label</u></a>). After enough samples the network gives good answers for inputs it has never seen.</p>
 <p>Use it when you can say what the right answer is: recorded play of a human player, a labeled table of data, or a rule you can compute. If you can only say how good the result was, use <a href="../reinforcement/index.html"><u>Reinforcement Learning</u></a> instead.</p>
 <h2>Two ways to give the samples</h2>
@@ -59,11 +65,11 @@
   <li><b>From a dataset you build.</b> Make the samples yourself (from a CSV file, a table, a recording) and train them with <code>brain.TrainDataset</code>. No agent is needed. See <a href="datasets.html"><u>Training from a Dataset</u></a>.</li>
 </ul>
 <h2>Pages in this section</h2>
-<div class="features">
-  <a class="feature" href="imitation-trainer.html"><h3>Imitation Trainer</h3><p>The supervised trainer you pick in the Inspector. Collects the samples agents send and trains on them in rounds.</p></a>
-  <a class="feature" href="datasets.html"><h3>Training from a Dataset</h3><p>Build samples by name or from a CSV file, weight them as reward or punishment, and train without an agent.</p></a>
-  <a class="feature" href="supervised-trainer.html"><h3>Supervised Trainer</h3><p>The base class of supervised trainers. Read it when you want to write a trainer of your own.</p></a>
-  <a class="feature" href="dataset-round-trainer.html"><h3>Dataset Round Trainer</h3><p>The round cycle (collect, clean, build, train) shared by the supervised and unsupervised trainers.</p></a>
+<div class="features ov-cards">
+  <a class="feature ov-card" href="imitation-trainer.html"><img src="img/imitation-trainer-inspector.png" alt=""><h3>Imitation Trainer</h3><p>The supervised trainer you pick in the Inspector. Collects the samples agents send and trains on them in rounds.</p></a>
+  <a class="feature ov-card" href="datasets.html"><img class="nd-diagram" src="../../../img/diagrams/dataset.svg" alt=""><h3>Training from a Dataset</h3><p>Build samples by name or from a CSV file, weight them as reward or punishment, and train without an agent.</p></a>
+  <a class="feature ov-card" href="supervised-trainer.html"><img class="nd-diagram" src="../../../img/diagrams/supervised.svg" alt=""><h3>Supervised Trainer</h3><p>The base class of supervised trainers. Read it when you want to write a trainer of your own.</p></a>
+  <a class="feature ov-card" href="dataset-round-trainer.html"><img class="nd-diagram" src="../../../img/diagrams/dataset.svg" alt=""><h3>Dataset Round Trainer</h3><p>The round cycle (collect, clean, build, train) shared by the supervised and unsupervised trainers.</p></a>
 </div>
 <h2>Which page?</h2>
 <ul>

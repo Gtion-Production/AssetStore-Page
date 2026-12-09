@@ -49,14 +49,21 @@
 </script>
         </aside>
         <article class="doc-body">
-<h1>Changelog</h1>
-<p class="lead muted">What changed in each version of NeuralNet Pro, newest first.</p>
+<div class="nd-hero">
+  <div class="nd-hero-art"><img class="nd-diagram" src="../img/diagrams/changelog.svg" alt="Changelog timeline"></div>
+  <div class="nd-hero-info">
+    <div class="nd-kicker">Reference</div>
+    <h1>Changelog</h1>
+    <p class="lead muted">What changed in each version of NeuralNet Pro, newest first.</p>
+<!--nd-hero-extra-->  </div>
+</div>
 <p>Version 2.0.0 is the current release. It is a large rewrite of 1.0.x: read the breaking changes before you upgrade a project. Each item says what you have to do.</p>
 
-<h2 id="v2-0-0">2.0.0 (current release)</h2>
+<section class="nd-version">
+<h2 id="v2-0-0">2.0.0 <span class="nd-chip">current release</span></h2>
 <p><b>Requirements:</b> Unity 6 (6000.0) or newer and Burst. The Unity Inference Engine (<code>com.unity.ai.inference</code> 2.6.1) is optional; see <a href="assemblies.html#inference-engine"><u>Assemblies</u></a>.</p>
 
-<h3 id="v2-0-0-breaking">Breaking changes</h3>
+<h3 id="v2-0-0-breaking" class="breaking">Breaking changes</h3>
 <p>Scenes and prefabs made with 1.0.x are not migrated. Plan to set up your brains and agents again.</p>
 <ul>
   <li><b><code>NeuralComponent</code> is now <code>NeuralBrainComponent</code>.</b> The component hosts a plain C# <code>NeuralBrain</code> (<code>component.Brain</code>), and the update loop moved to the agent (its <b>Interval</b>). To do: add a <b>NeuralBrainComponent</b>, point each agent's <b>Brain Component</b> field at it, and in code use <code>GetComponent&lt;NeuralBrainComponent&gt;().Brain</code>. Call <code>agent.Run()</code> where you called the component's <code>Run()</code>.</li>
@@ -71,7 +78,7 @@
   <li><b>The Parallel Thread execution mode is removed.</b> Job Burst does the same work on all CPU cores, faster, and runs on every platform Parallel Thread did. A brain still set to it runs on Job Burst and logs a warning; selecting it in the Inspector switches it to Job Burst. <code>ExecutionMode.ParallelThread</code> and <code>GNN_ParallelThread</code> are gone (the other <code>ExecutionMode</code> values keep their numbers). The Neural Texture Compression bake window offers Compute Shader and Burst. To do: in code, use <code>ExecutionMode.JobBurst</code>; open scenes whose brains used Parallel Thread, select those brains so the Inspector switches them, and save.</li>
 </ul>
 
-<h3 id="v2-0-0-new">New</h3>
+<h3 id="v2-0-0-new" class="added">New</h3>
 <ul>
   <li><b>Brain as a function.</b> <code>brain.Input()</code>, <code>brain.Run</code> and <code>await brain.RunAsync</code> run a brain with no agent. See <a href="../components/brain-as-function.html"><u>Brain as a Function</u></a>.</li>
   <li><b>Advanced Inference mode.</b> Drop an <code>.onnx</code> model into the brain's <b>Model</b> field and run it with named inputs and outputs of any shape (needs the Unity Inference Engine). See <a href="../advanced-inference/index.html"><u>Advanced Inference</u></a>.</li>
@@ -93,7 +100,7 @@
   <li><b>New samples,</b> among them Autoencoder, Shape Recognition, Number Recognition, Attention, Custom Layer, Racing 2D, Speech Similarity and Whisper Speech. See <a href="../samples/index.html"><u>Samples</u></a>.</li>
 </ul>
 
-<h3 id="v2-0-0-improved">Improved</h3>
+<h3 id="v2-0-0-improved" class="improved">Improved</h3>
 <ul>
   <li><b>Faster inference.</b> Job Burst runs a single answer or a small batch as one direct Burst call, with no job to schedule. An agent-sized network answers in under a microsecond, and 64 agents sharing a brain in about 3 to 5 microseconds. On these networks it is faster than ONNX Runtime, Unity Inference Engine and NumPy. It also stays ahead of the GPU up to at least 1,000 agents on networks below about a million weights. Batched runs on the Compute Shader backend are up to about 3 times faster on large networks. See <a href="../benchmark/inference.html"><u>Inference Speed</u></a>.</li>
   <li><b>Faster training.</b> Dense networks train 5 to 18 times faster on the GPU than in 1.0.x, and layer stacks (transformers and convolutions included) train on the GPU too. On the CPU, Job Burst splits a large batch over the worker threads. See <a href="../benchmark/training.html"><u>Training Speed</u></a>.</li>
@@ -101,7 +108,7 @@
   <li><b>Safer files.</b> Saves replace the old file only once fully written, and a damaged model file throws an error before anything changes.</li>
 </ul>
 
-<h3 id="v2-0-0-fixed">Fixed</h3>
+<h3 id="v2-0-0-fixed" class="fixed">Fixed</h3>
 <ul>
   <li>Input normalization: with <b>Stack Count</b> above 1, only the oldest frame was normalized; the saved ranges were never loaded back; one NaN input broke the range for good.</li>
   <li>Training gave different results from run to run in Job Burst and Compute Shader modes.</li>
@@ -112,27 +119,36 @@
   <li>Random exploration could pick a masked (forbidden) option.</li>
   <li>Samples with NaN or infinite values are now skipped with a warning instead of breaking the weights.</li>
 </ul>
+</section>
 
-<h2 id="v1-0-3">1.0.3 (2024-10-07)</h2>
+<section class="nd-version">
+<h2 id="v1-0-3">1.0.3 <span class="nd-chip">2024-10-07</span></h2>
 <ul>
   <li>Fixed: adding an integer observation with <code>AddObservation</code>.</li>
 </ul>
+</section>
 
-<h2 id="v1-0-2">1.0.2 (2024-10-04)</h2>
+<section class="nd-version">
+<h2 id="v1-0-2">1.0.2 <span class="nd-chip">2024-10-04</span></h2>
 <ul>
   <li>Removed an unintended dependency on Newtonsoft.Json.</li>
 </ul>
+</section>
 
-<h2 id="v1-0-1">1.0.1 (2024-09-29)</h2>
+<section class="nd-version">
+<h2 id="v1-0-1">1.0.1 <span class="nd-chip">2024-09-29</span></h2>
 <ul>
   <li>Removed unneeded <code>using</code> directives.</li>
   <li>Removed an unintended dependency on Newtonsoft.Json.</li>
 </ul>
+</section>
 
-<h2 id="v1-0-0">1.0.0 (2024-09-07)</h2>
+<section class="nd-version">
+<h2 id="v1-0-0">1.0.0 <span class="nd-chip">2024-09-07</span></h2>
 <ul>
   <li>First preview release.</li>
 </ul>
+</section>
           <div class="pager"><a href="faq.html"><small>Previous</small>FAQ</a></div>
         </article>
       </div>

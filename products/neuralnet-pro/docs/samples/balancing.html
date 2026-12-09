@@ -49,13 +49,21 @@
 </script>
         </aside>
         <article class="doc-body">
-<h1>Balancing</h1>
-<p class="lead muted">Agents learn to keep a ball still in the middle of a box by tilting the box, with reinforcement learning and continuous outputs.</p>
+<div class="nd-hero">
+  <div class="nd-hero-art"><img src="img/balancing-game-view.png" alt="Game view of the Balancing sample in Play mode after about two minutes of training: the two groups of boxes with their balls"></div>
+  <div class="nd-hero-info">
+    <div class="nd-kicker">Sample</div>
+    <h1>Balancing</h1>
+    <p class="lead muted">Agents learn to keep a ball still in the middle of a box by tilting the box, with reinforcement learning and continuous outputs.</p>
+    <div class="nd-chips"><i class="nd-chip rl">Reinforcement</i></div>
+    <div class="nd-hero-btns"><a class="btn" href="#run-it">Run it</a><a class="btn outline" href="#code">The code</a></div>
+<!--nd-hero-extra-->  </div>
+</div>
+<div class="nd-glance"><div><b>Learning type</b><span>Reinforcement</span></div><div><b>Teaches</b><span>Continuous outputs and dense rewards: balancing a ball on a box, PPO against Policy Gradient</span></div><div><b>Scene</b><span title="Sample/Simulation/BalancingExample/BalanceExample.unity">BalanceExample.unity</span></div><div><b>Inference Engine</b><span>Not needed</span></div></div>
 <p>This is the first <a href="../getting-started/glossary.html#reinforcement-learning"><u>reinforcement learning</u></a> sample with continuous outputs (numbers, not a choice from a list): nobody tells the network the right tilt. Each <a href="../getting-started/glossary.html#agent"><u>agent</u></a> tries tilts, gets a <a href="../getting-started/glossary.html#reward"><u>reward</u></a> (a score for each step, positive or negative), and the brain slowly learns which tilts score well. The scene also compares two reinforcement trainers side by side: PPO, which improves the policy in small, limited steps, and Policy Gradient, the simplest trainer, which makes the actions that scored well more likely.</p>
 
 <h2 id="what-you-will-see">What you will see</h2>
 <p>Two groups of 100 boxes, each with a ball on top. One group shares a brain trained with PPO, the other a brain trained with Policy Gradient. At first the boxes tilt at random and the balls roll off. For two seconds after an episode ends, a box shows the <code>BoxLose</code> material if its ball fell, or <code>BoxWin</code> if it won. As training goes on, the balls stay on longer and more boxes end level with a still ball.</p>
-<img src="img/balancing-game-view.png" alt="Game view of the Balancing sample in Play mode after about two minutes of training: the two groups of boxes with their balls" style="cursor:zoom-in;display:block;width:100%;max-width:900px;height:auto;border-radius:4px;margin:10px 0 0">
 
 <h2 id="run-it">Run it</h2>
 <ol>
@@ -70,7 +78,7 @@
 <p>Each box has a <code>BalanceRL</code> agent (an <a href="../components/agent-rl.html"><u>AgentRL</u></a>). It runs on a <b>Fixed Time</b> interval of 0.05 s: twenty times a second it observes, asks the brain for a tilt, and is scored. The box turns toward the asked angle at a limited speed (90 degrees per second), like a real platform, so it cannot snap to an angle.</p>
 <h3>The brain</h3>
 <p>Both brains have the same settings except the trainer:</p>
-<table>
+<table class="nd-spec">
   <tr><th>Setting</th><th>Value</th><th>What it means</th></tr>
   <tr><td>Inputs</td><td><b>Ball</b> (<code>Transform &rsaquo; Position (Vector3)</code>, local space), <b>Ball Velocity</b> (<code>Physics &rsaquo; Velocity (Vector3)</code>), <b>Box Rotation</b> (<code>Transform &rsaquo; Rotation (Quaternion)</code>)</td><td>What the agent sees: 10 numbers</td></tr>
   <tr><td>Outputs</td><td><b>Tilt X</b> and <b>Tilt Z</b> (Float)</td><td>0 to 1 each: 0.5 is level, 0 and 1 are the full tilt of 20 degrees</td></tr>
@@ -166,6 +174,7 @@ protected override void EvaluateReward()
   <li><a href="../training/training-monitor.html"><u>Training Monitor</u></a></li>
   <li><a href="ping-pong.html"><u>Ping Pong</u></a>, the next sample, with discrete choices and many agents</li>
 </ul>
+<div class="nd-pn"><a href="path-finding.html"><img src="img/path-finding-game-view.png" alt=""><span><small>Previous sample</small><b>Path Finding</b></span></a><a class="next" href="ping-pong.html"><img src="img/ping-pong-game-view.png" alt=""><span><small>Next sample</small><b>Ping Pong</b></span></a></div>
           <div class="pager"><a href="path-finding.html"><small>Previous</small>Path Finding</a><a class="next" href="ping-pong.html"><small>Next</small>Ping Pong</a></div>
         </article>
       </div>
