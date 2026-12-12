@@ -325,3 +325,22 @@ html { scrollbar-gutter: stable; overflow-y: scroll; }
 /* Compact code blocks (Quick Start) */
 .doc-body pre.tight { padding: 12px 16px; font-size: 13px; line-height: 1.5; }
 .doc-body pre.tight code { line-height: inherit; }
+/* Glossary search */
+.doc-body .nd-search { position: relative; margin: 8px 0 14px; }
+.doc-body .nd-search input { width: 100%; box-sizing: border-box; height: 46px; padding: 0 120px 0 46px; font: inherit; font-size: 15px; color: #111; background: #f4f5f7 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23777' stroke-width='2.2' stroke-linecap='round'%3E%3Ccircle cx='10.5' cy='10.5' r='6.5'/%3E%3Cline x1='15.5' y1='15.5' x2='21' y2='21'/%3E%3C/svg%3E") no-repeat 15px center / 20px 20px; border: 1px solid #d5d8dd; border-radius: 6px; outline: none; transition: border-color .15s, box-shadow .15s, background-color .15s; -webkit-appearance: none; appearance: none; }
+.doc-body .nd-search input::placeholder { color: #8a8f98; }
+.doc-body .nd-search input:hover { border-color: #b9bec6; }
+.doc-body .nd-search input:focus { background-color: #fff; border-color: var(--accent); box-shadow: 0 0 0 3px rgba(9,177,236,.18); }
+.doc-body .nd-search input::-webkit-search-cancel-button { cursor: pointer; }
+.doc-body .nd-search::after { content: "/"; position: absolute; right: 14px; top: 50%; transform: translateY(-50%); width: 22px; height: 22px; line-height: 20px; text-align: center; font: 600 12px/20px Consolas, monospace; color: #777; border: 1px solid #cfd3d9; border-radius: 4px; background: #fff; pointer-events: none; }
+.doc-body .nd-search:focus-within::after { display: none; }
+.doc-body .nd-search-count { position: absolute; right: 48px; top: 50%; transform: translateY(-50%); font-size: 13px; color: #666; }
+.doc-body .nd-search:focus-within .nd-search-count { right: 40px; }
+.doc-body .nd-search-none { color: #666; font-style: italic; }
+.doc-body .nd-term-hit h3 { color: var(--accent); }
+
+/* Analogy box */
+.doc-body .analogy { background: #fff8e6; border-left: 4px solid #f5a623; padding: 12px 18px; margin: 18px 0; border-radius: 0 4px 4px 0; }
+.doc-body .analogy .analogy-label { display: block; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: #b9770e; margin: 0 0 6px; }
+.doc-body .analogy p { margin: 0 0 8px; }
+.doc-body .analogy p:last-child { margin-bottom: 0; }
