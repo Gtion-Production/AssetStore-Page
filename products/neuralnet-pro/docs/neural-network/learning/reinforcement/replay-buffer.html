@@ -97,7 +97,7 @@
   <tr><td><b>Baseline</b></td><td>Mean Return</td><td>What a step's return is compared with: <b>Mean Return</b> (the average of the picked steps), <b>None</b> (positive is good, negative is bad), or <b>Value Network</b> (a second small network's guess of how good the state is).</td><td>Value Network suits tasks where situations differ a lot.</td></tr>
   <tr><td><b>Value Network Size</b></td><td>16</td><td>Value Network only: nodes of its hidden layer.</td><td></td></tr>
   <tr><td colspan="4"><b>Exploration</b> and <b>Evaluation</b></td></tr>
-  <tr><td><b>Action Noise Range</b>, <b>Noise Decay Episodes</b>, <b>Entropy Bonus</b>, <b>Evaluation Mode</b></td><td>0.02 to 0.1, 5000, 0.1, Off</td><td>As for <a href="policy-gradient.html#settings"><u>Policy Gradient</u></a>. In Evaluation Mode nothing goes into the buffer.</td><td></td></tr>
+  <tr><td><b>Action Noise Range</b>, <b>Noise Decay Episodes</b>, <b>Entropy Bonus</b>, <b>Evaluate Mode</b></td><td>0.02 to 0.1, 5000, 0.1, Off</td><td>As for <a href="policy-gradient.html#settings"><u>Policy Gradient</u></a>. In Evaluation Mode nothing goes into the buffer.</td><td></td></tr>
 </table>
 <p>How much bad steps count is set by the <a href="exploration.html#ignorance-rate"><u>Ignorance Rate</u></a>.</p>
 

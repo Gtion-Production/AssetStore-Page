@@ -138,6 +138,10 @@
   <li>A brain in <b>Advanced Inference</b> mode never trains.</li>
 </ul>
 
+<h2 id="evaluate">Evaluate Mode</h2>
+<p>Every trainer has an <b>Evaluate Mode</b> switch in its <b>Evaluation</b> section. Switch it on to watch what the brain has learned without changing it: the agents act on what the network answers, and the trainer collects and learns nothing. Reinforcement trainers also stop exploring, so the agent plays its most likely action instead of trying new ones. Switch it off and training goes on from where it stopped. You can flip it while the game runs, so you can train, watch, and train again without leaving Play mode.</p>
+<p>From code, set <code>brain.Trainer.EvaluateMode</code>. Supervised and unsupervised brains still report their live accuracy while evaluating, which makes it a quick test of the current network.</p>
+
 <h2 id="saving">Saving</h2>
 <p>The saving fields are at the end of <b>General Settings</b>. A brain saves a <code>.gnn3</code> model file (see <a href="models.html"><u>Model Files</u></a>):</p>
 <ul>

@@ -163,7 +163,7 @@ protected override void EvaluateReward()
   <li><b>Remove the energy cost.</b> Set <b>Energy Penalty</b> to 0 on the agents. Expect jerkier boxes that still learn to keep the ball on.</li>
   <li><b>Raise the Learning Rate</b> of one brain to 0.005. It may learn faster at first, then lose a good policy and fall back. Compare its Win Rate with the other brain.</li>
   <li><b>Join a running brain.</b> Turn on <b>Demo Late Join</b> on one of the <code>AddAgentOnRuntime</code> components (one per demo agent: <b>Simulation Agent 4</b>, <b>5</b> and <b>6</b>, and their <b>PG</b> copies). An agent joins the brain after 3 seconds and leaves after 10, which shows agents can be added and removed while a brain trains.</li>
-  <li><b>Look without noise.</b> Turn on <b>Evaluation Mode</b> on a trainer. The agents play exactly what the network answers and nothing is learned, so you see how good the policy really is.</li>
+  <li><b>Look without noise.</b> Turn on <b>Evaluate Mode</b> on a trainer. The agents play exactly what the network answers and nothing is learned, so you see how good the policy really is.</li>
 </ul>
 
 <h2 id="related">Related pages</h2>

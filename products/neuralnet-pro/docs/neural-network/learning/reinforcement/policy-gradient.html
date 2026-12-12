@@ -103,7 +103,7 @@
   <tr><td><b>Noise Decay Episodes</b></td><td>5000</td><td>Finished episodes it takes the noise to fall from the max to the min. 0 = no decay, the noise stays at the max.</td><td>Counted in episodes, so a policy that fails fast uses up the decay quickly.</td></tr>
   <tr><td><b>Entropy Bonus</b></td><td>0.1</td><td>Discrete outputs only. <a href="../../../getting-started/glossary.html#entropy"><u>Entropy</u></a> measures how spread out the chances over the options are: high means the policy is still unsure and tries everything, near 0 means it always picks the same option. This setting is how strongly the policy is pulled toward an even spread over its options, so it never becomes completely sure. A policy that is sure of a wrong action stops trying the right one.</td><td>0 = off. 0.05 to 0.2 is a good range. Higher: more trying, slower to settle.</td></tr>
   <tr><td colspan="4"><b>Evaluation</b></td></tr>
-  <tr><td><b>Evaluation Mode</b></td><td>Off</td><td>The agents play exactly what the network answers (no noise, the most likely option) and nothing is learned. Can be switched while playing.</td><td>Turn on to see how good the trained network really is; the noise that exploration needs often keeps a task from being finished.</td></tr>
+  <tr><td><b>Evaluate Mode</b></td><td>Off</td><td>The agents play exactly what the network answers (no noise, the most likely option) and nothing is learned. Can be switched while playing.</td><td>Turn on to see how good the trained network really is; the noise that exploration needs often keeps a task from being finished.</td></tr>
 </table>
 <p>How much bad steps count is set by the <a href="exploration.html#ignorance-rate"><u>Ignorance Rate</u></a>, in the brain's Low-Level Learning section.</p>
 

@@ -103,7 +103,7 @@
 </table>
 <p>With a decay, <code>rate = Lerp(start, end, count / Decay Over)</code>. Weight updates are not counted. Starting high and decaying is the usual choice: a new agent knows nothing, so random actions are as good as any, and later it should mostly use what it learned.</p>
 <img src="img/exploration-rate-decay.png" alt="Experience Replay trainer, Exploration group with Exploration Rate set to Decay over Experiences, the Rate min-max slider from 0 to 1 and Decay Over" style="cursor:zoom-in;display:block;width:100%;max-width:520px;height:auto;border-radius:4px;margin:10px 0 0">
-<p>For the policy trainers, the noise has a decay too: <b>Action Noise Range</b> falls from its max to its min over <b>Noise Decay Episodes</b>. To see how good the policy is without any exploration, turn on <b>Evaluation Mode</b>.</p>
+<p>For the policy trainers, the noise has a decay too: <b>Action Noise Range</b> falls from its max to its min over <b>Noise Decay Episodes</b>. To see how good the policy is without any exploration, turn on <b>Evaluate Mode</b>.</p>
 
 <h2 id="discount-factor">Discount factor</h2>
 <p>A step often pays off only later: the turn that sets up a good racing line, the tilt that saves the ball a second afterwards. So a reward also counts for the steps that led to it, a little less for each step back. The <a href="../../../getting-started/glossary.html#discount-factor"><u>Discount Factor</u></a> (in the trainer's <b>Rewards</b> group, default 0.9) is how much a reward still counts one step earlier: 0.9 means 90%, two steps earlier 81%, and so on.</p>

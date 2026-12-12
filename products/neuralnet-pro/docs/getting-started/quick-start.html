@@ -107,9 +107,10 @@ public class AndGateAgent : AgentSL
 <h2 id="play">4. Connect it and press Play</h2>
 <ol>
   <li>Add <code>AndGateAgent</code> to a GameObject and drag <code>AND Brain</code> into its <b>Brain Component</b> field.</li>
+  <li>On the brain, open the <b>TRAINING</b> section and set <b>Max Rounds</b> to <code>100</code>. It is the only training setting to change.</li>
   <li>Press Play.</li>
 </ol>
-<p>The <b>Training Monitor</b> opens by itself. Watch the <a href="glossary.html#loss"><u>loss</u></a>, which measures how wrong the answers are: it should drop close to 0 within a minute. Then leave Play mode. The trained network is saved to <code>Assets/NeuralNetTemp/AND Brain.gnn3</code>. How training runs in rounds is explained in <a href="core-concepts.html"><u>Core Concepts</u></a>.</p>
+<p>The <b>Training Monitor</b> opens by itself. Watch the <a href="glossary.html#loss"><u>loss</u></a>, which measures how wrong the answers are: it should drop close to 0 well before round 100. At round 100 training stops by itself and the brain keeps answering with what it learned, so you can leave Play mode whenever you like. The trained network is saved to <code>Assets/NeuralNetTemp/AND Brain.gnn3</code>. How training runs in rounds is explained in <a href="core-concepts.html"><u>Core Concepts</u></a>.</p>
 <img src="img/quick-start-training-monitor.png" alt="Training Monitor while the AND brain trains: the Loss chart falls toward 0 and the Accuracy chart sits at 1" style="cursor:zoom-in;display:block;width:100%;max-width:640px;height:auto;border-radius:4px;margin:10px 0 18px">
 
 <h2 id="from-code">Using a brain without an agent</h2>
