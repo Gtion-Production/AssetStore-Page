@@ -66,7 +66,7 @@
 <table>
   <tr><th>Shader</th><th>Lighting</th><th>Notes</th></tr>
   <tr><td><code>Gtion/NeuralTexture/Lit</code></td><td>URP Lit (physically based)</td><td>The full shader: every map of the set, URP's own lighting and passes.</td></tr>
-  <tr><td><code>Gtion/NeuralTexture/SimpleLit</code></td><td>URP Simple Lit (Blinn-Phong), cheaper</td><td>Metallic is ignored. Forward rendering only.</td></tr>
+  <tr><td><code>Gtion/NeuralTexture/SimpleLit</code></td><td>Main light (Lambert) plus ambient, cheapest lit</td><td>Only the base color is used. No normal map, shadows or extra lights.</td></tr>
   <tr><td><code>Gtion/NeuralTexture/SimpleUnlit</code></td><td>None</td><td>Only the base color, tinted. Casts no shadows.</td></tr>
 </table>
 <p>The Lit material has the same inputs as URP Lit, and at their defaults the bake is shown as it is: <b>Base Color (tint)</b>, <b>Metallic</b> and <b>Smoothness</b> (multipliers of the baked maps), <b>Occlusion Strength</b>, <b>Normal Scale</b>, <b>Emission Color (multiplier)</b>, <b>Specular Highlights</b>, <b>Environment Reflections</b> and <b>Receive Shadows</b>.</p>
@@ -110,6 +110,30 @@ float4 second = NtcTexel(s, 1);</code></pre>
   <li><code>NtcTex2DLod</code> and <code>NtcTex2DGrad</code> work outside pixel shaders.</li>
   <li>Several sets in one shader: <code>NTC_DECLARE(_Rock)</code>.</li>
   <li>Stream Tiles is read through <code>NtcSurface.hlsl</code> or <code>NtcSampleCached</code>; a shader that calls the network directly does not use the tile pool.</li>
+</ul>
+<h3 id="own-shader-quick">The short way: NtcSurface and the slot</h3>
+<p>If you want the same inputs as a material (base color, normal, roughness...) instead of texture indexes, paste this into any URP shader. Two properties and two includes give you the <b>Neural Texture</b> slot in the material inspector, with no custom editor:</p>
+<pre><code>Properties
+{
+    [NtcTexture] _NtcLatents("Neural Texture", 2DArray) = "" {}   // the slot
+    [HideInInspector] _NtcDataTex("Network", 2D) = "black" {}
+}
+
+// inside the HLSLPROGRAM block of your pass:
+#include_with_pragmas "NtcKeywords.hlsl"   // the network size keywords
+#include "NtcSurface.hlsl"
+
+half4 frag(Varyings i) : SV_Target
+{
+    NtcSurface s = NtcEvaluateSurface(i.uv);
+    return half4(s.baseColor, 1);
+}</code></pre>
+<p>Use the full path to the package's <code>Shaders</code> folder in the includes if your shader is elsewhere. <code>NtcEvaluateSurface</code> runs the network once and returns a struct with every map of the set:</p>
+<ul>
+  <li><code>baseColor</code> (linear), <code>opacity</code>, <code>metallic</code>, <code>roughness</code>, <code>occlusion</code>, <code>normalTS</code> (tangent space) and <code>emission</code> (linear).</li>
+  <li>Which baked channels feed which field is stored in the <code>.gntc</code>, so there are no channel numbers to write. A map the file does not have gives a neutral value (occlusion 1, a flat normal).</li>
+  <li>Reading one field or all of them costs the same single decode, and fields you do not use are dropped by the compiler.</li>
+  <li><code>Gtion/NeuralTexture/SimpleLit</code> and <code>SimpleUnlit</code> are complete examples of about 60 lines each.</li>
 </ul>
 <p>Shader Graph: use the sub graph <b>NtcSurface</b> (<code>Shaders/NtcSurface.shadersubgraph</code>, listed under Gtion &rsaquo; Neural Texture). It takes a UV and gives the PBR surface. To set it up:</p>
 <ol>
