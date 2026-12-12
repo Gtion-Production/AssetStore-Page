@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Agents &ndash; NeuralNet Pro Documentation</title>
+<link rel="icon" type="image/png" href="../../../../assets/logo/favicon.png">
+<meta name="description" content="Let a coding agent such as Claude Code set up, train and check NeuralNet Pro brains through the Unity CLI nnp_* commands and the neuralnet-pro skill.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;700&family=Poppins:wght@600;700&display=optional" rel="stylesheet">
+<link rel="stylesheet" href="../../../../assets/css/product.css">
+<script src="../../../../assets/js/docs-nav.js" defer></script>
+</head>
+<body>
+<header>
+  <div class="container">
+    <a class="logo" href="../../../../index.html" aria-label="GTION Game Studio"><img src="../../../../assets/logo/gtion-logo.png" alt="GTION Game Studio"></a>
+    <nav>
+      <a href="../../../../index.html#home">Home</a>
+      <a href="../../../../index.html#about">About</a>
+      <a class="active" href="../../../../index.html#products">Products</a>
+      <a href="../../../../index.html#news">News</a>
+      <a href="../../../../index.html#contact">Contact Us</a>
+    </nav>
+  </div>
+</header>
+<main>
+  <section>
+    <div class="container wide">
+      <div class="crumbs"><a href="../../../../index.html#products">Products</a> / <a href="../../../../products/neuralnet-pro/index.html">NeuralNet Pro</a> / <a href="../index.html">Documentation</a> / <a href="index.html">Reference</a> / AI Agents</div>
+      <div class="docs">
+        <aside class="toc tree" aria-label="Documentation">
+          <b>Documentation</b>
+          <a class=" d0" href="../index.html">Overview</a><details class="grp" data-k="getting-started/index"><summary><a class=" d0" href="../getting-started/index.html">Getting Started</a></summary><a class=" d1" href="../getting-started/installation.html">Installation</a><a class=" d1" href="../getting-started/quick-start.html">Quick Start</a><a class=" d1" href="../getting-started/core-concepts.html">Core Concepts</a><a class=" d1" href="../getting-started/glossary.html">Glossary</a></details><details class="grp" data-k="benchmark/index"><summary><a class=" d0" href="../benchmark/index.html">Benchmark</a></summary><a class=" d1" href="../benchmark/execution-modes.html">Execution Modes</a><a class=" d1" href="../benchmark/inference.html">Inference Speed</a><a class=" d1" href="../benchmark/training.html">Training Speed</a><a class=" d1" href="../benchmark/compare.html">Compare</a></details><details class="grp" data-k="components/index"><summary><a class=" d0" href="../components/index.html">Unity Components</a></summary><a class=" d1" href="../components/neural-brain.html">NeuralBrain</a><a class=" d1" href="../components/brain-as-function.html">Brain as a Function</a><a class=" d1" href="../components/neural-brain-component.html">NeuralBrainComponent</a><a class=" d1" href="../components/agent.html">Agent</a><a class=" d1" href="../components/agent-sl.html">AgentSL</a><a class=" d1" href="../components/agent-rl.html">AgentRL</a></details><details class="grp" data-k="neural-network/index"><summary><a class=" d0" href="../neural-network/index.html">Neural Network</a></summary><details class="grp" data-k="neural-network/learning/index"><summary><a class=" d1" href="../neural-network/learning/index.html">Learning</a></summary><details class="grp" data-k="neural-network/learning/supervised/index"><summary><a class=" d2" href="../neural-network/learning/supervised/index.html">Supervised Learning</a></summary><a class=" d3" href="../neural-network/learning/supervised/imitation-trainer.html">Imitation Trainer</a><a class=" d3" href="../neural-network/learning/supervised/datasets.html">Training from a Dataset</a><a class=" d3" href="../neural-network/learning/supervised/supervised-trainer.html">Supervised Trainer</a><a class=" d3" href="../neural-network/learning/supervised/dataset-round-trainer.html">Dataset Round Trainer</a></details><details class="grp" data-k="neural-network/learning/unsupervised/index"><summary><a class=" d2" href="../neural-network/learning/unsupervised/index.html">Unsupervised Learning</a></summary><a class=" d3" href="../neural-network/learning/unsupervised/autoencoder-trainer.html">Autoencoder Trainer</a></details><details class="grp" data-k="neural-network/learning/reinforcement/index"><summary><a class=" d2" href="../neural-network/learning/reinforcement/index.html">Reinforcement Learning</a></summary><a class=" d3" href="../neural-network/learning/reinforcement/policy-gradient.html">Policy Gradient Trainer</a><a class=" d3" href="../neural-network/learning/reinforcement/a2c.html">A2C Trainer</a><a class=" d3" href="../neural-network/learning/reinforcement/ppo.html">PPO Trainer</a><a class=" d3" href="../neural-network/learning/reinforcement/replay-buffer.html">Replay Buffer Trainer</a><a class=" d3" href="../neural-network/learning/reinforcement/experience-replay.html">Experience Replay Trainer</a><a class=" d3" href="../neural-network/learning/reinforcement/exploration.html">Exploration and Learning Settings</a><a class=" d3" href="../neural-network/learning/reinforcement/memory.html">Memory in Reinforcement Learning</a></details></details><details class="grp" data-k="neural-network/io/index"><summary><a class=" d1" href="../neural-network/io/index.html">Neural I/O</a></summary><a class=" d2" href="../neural-network/io/neural-input.html">Neural Input</a><a class=" d2" href="../neural-network/io/input-images.html">Image Input</a><a class=" d2" href="../neural-network/io/input-rays.html">Ray Sensor Input</a><a class=" d2" href="../neural-network/io/input-sensors.html">Sensor Inputs</a><a class=" d2" href="../neural-network/io/input-text-audio.html">Text and Audio Input</a><a class=" d2" href="../neural-network/io/hidden-layer.html">Hidden Layer</a><a class=" d2" href="../neural-network/io/neural-output.html">Neural Output</a></details><details class="grp" data-k="neural-network/layers/index"><summary><a class=" d1" href="../neural-network/layers/index.html">Neural Layer</a></summary><a class=" d2" href="../neural-network/layers/hidden-layers.html">Hidden Layers</a><a class=" d2" href="../neural-network/layers/sequence-layers.html">Sequence and Memory Layers</a><a class=" d2" href="../neural-network/layers/attention-layers.html">Attention Layers</a><a class=" d2" href="../neural-network/layers/custom-layer.html">Creating a Custom Layer</a><a class=" d2" href="../neural-network/layers/activation-functions.html">Activation Functions</a></details></details><details class="grp" data-k="training/index"><summary><a class=" d0" href="../training/index.html">Training</a></summary><a class=" d1" href="../training/execution.html">Training Execution Mode</a><a class=" d1" href="../training/self-training.html">Self-Training</a><a class=" d1" href="../training/low-level.html">Low-Level Training</a><a class=" d1" href="../training/models.html">Model Files</a><a class=" d1" href="../training/training-monitor.html">Training Monitor</a></details><details class="grp" data-k="advanced-inference/index"><summary><a class=" d0" href="../advanced-inference/index.html">Advanced Inference</a></summary><a class=" d1" href="../advanced-inference/inference-engine.html">Unity Inference Engine</a><a class=" d1" href="../advanced-inference/onnx-models.html">ONNX Models</a><a class=" d1" href="../advanced-inference/hugging-face.html">Hugging Face</a><a class=" d1" href="../advanced-inference/built-in-models.html">Built-in Models</a><a class=" d1" href="../advanced-inference/speech.html">Speech</a></details><details class="grp" data-k="neural-texture/index"><summary><a class=" d0" href="../neural-texture/index.html">Neural Texture Compression <span class="badge">Experimental</span></a></summary><a class=" d1" href="../neural-texture/bake.html">Baking a Neural Texture</a><a class=" d1" href="../neural-texture/rendering.html">Showing a Neural Texture</a></details><a class=" d0" href="../common-problems/index.html">Common Problems</a><details class="grp" data-k="samples/index"><summary><a class=" d0" href="../samples/index.html">Samples</a></summary><a class=" d1" href="../samples/logic-operation.html">Logic Operation</a><a class=" d1" href="../samples/diabetes.html">Diabetes Prediction</a><a class=" d1" href="../samples/autoencoder.html">Autoencoder</a><a class=" d1" href="../samples/path-finding.html">Path Finding</a><a class=" d1" href="../samples/balancing.html">Balancing</a><a class=" d1" href="../samples/ping-pong.html">Ping Pong</a><a class=" d1" href="../samples/shape-recognition.html">Shape Recognition</a><a class=" d1" href="../samples/number-recognition.html">Number Recognition</a><a class=" d1" href="../samples/image-autoencoder.html">Image Autoencoder</a><a class=" d1" href="../samples/racing-2d.html">Racing 2D</a><a class=" d1" href="../samples/attention.html">Attention</a><a class=" d1" href="../samples/custom-layer.html">Custom Layer</a><a class=" d1" href="../samples/speech-similarity.html">Speech Similarity</a><a class=" d1" href="../samples/whisper-speech.html">Whisper Speech</a><a class=" d1" href="../samples/neural-texture.html">Neural Texture <span class="badge">Experimental</span></a></details><details class="grp" data-k="reference/index" open><summary><a class="anc d0" href="index.html">Reference</a></summary><a class=" d1" href="api.html">API Cheat Sheet</a><a class=" d1" href="assemblies.html">Assemblies</a><a class="cur d1" href="ai-agents.html">AI Agents</a><a class=" d1" href="faq.html">FAQ</a><a class=" d1" href="changelog.html">Changelog</a></details>
+          <script>
+(function () {
+  var K = "neuralnet-docs-folds", saved = {};
+  try { saved = JSON.parse(sessionStorage.getItem(K) || "{}"); } catch (e) {}
+  var ds = document.querySelectorAll(".toc.tree details.grp");
+  ds.forEach(function (d) {
+    var k = d.getAttribute("data-k"), forced = d.querySelector("a.cur, a.anc");
+    if (!forced && k in saved) d.open = saved[k];
+    d.addEventListener("toggle", function () {
+      saved[k] = d.open;
+      try { sessionStorage.setItem(K, JSON.stringify(saved)); } catch (e) {}
+    });
+  });
+})();
+</script>
+        </aside>
+        <article class="doc-body">
+<div class="nd-hero">
+  <div class="nd-hero-art"><img class="nd-diagram" src="../img/diagrams/ai-agents.svg" alt="AI agents"></div>
+  <div class="nd-hero-info">
+    <div class="nd-kicker">Reference</div>
+    <h1>AI Agents</h1>
+    <p class="lead muted">Let a coding agent such as Claude Code set up, train and check your brains through the Unity CLI.</p>
+<!--nd-hero-extra-->  </div>
+</div>
+<p>NeuralNet Pro ships two things for AI coding agents:</p>
+<ul>
+  <li><b>The <code>nnp_*</code> commands.</b> Unity CLI commands that create brains, set their inputs, outputs, network and trainer, check them, add agents, and train and run them in Play mode. They return JSON, so an agent reads the result instead of guessing from screenshots.</li>
+  <li><b>The <code>neuralnet-pro</code> skill.</b> A short guide the agent loads when you ask for an AI brain: how the parts fit together, which learning type to pick, every command, and code skeletons for <code>Agent</code>, <code>AgentSL</code> and <code>AgentRL</code>.</li>
+</ul>
+<p>You still decide what the brain should learn. The agent does the setup and the checks for you, the same way you would in the Inspector.</p>
+
+<h2 id="setup">Setup</h2>
+<ol>
+  <li>Install the <b>Unity CLI</b> (the <code>unity</code> command, from Unity Hub or <code>winget install Unity.CLI</code>) and the <b>Unity Pipeline</b> package (<code>com.unity.pipeline</code>), which runs the commands inside the Editor.</li>
+  <li>Open <code>Window &rsaquo; NeuralNet Pro &rsaquo; Install AI Skill</code>. It copies the skill into <code>.claude/skills/</code> (and <code>.dsh/skills/</code> or <code>.agents/skills/</code> if your project has them) and tells you whether the Pipeline package and the CLI were found.</li>
+  <li>Check it: <code>unity command nnp_version</code> lists the version and every command.</li>
+</ol>
+<div class="note">The commands live in their own editor assembly, <code>Gtion.NeuralNetPro.AgentCommands</code>, which compiles only when the Pipeline package is installed. Without it, that assembly is skipped and nothing else changes. The Pipeline package is still experimental, so its command format may change in a later Unity release.</div>
+
+<h2 id="commands">The commands</h2>
+<p>Run them as <code>unity command &lt;name&gt; --arg value</code>. <code>--target</code> takes a hierarchy path (<code>/Enemies/Brain</code>), a GameObject name or a prefab path; leave it out when the scene has one brain. Every edit is one Undo step.</p>
+<table>
+  <tr><th>Command</th><th>What it does</th><th>Mode</th></tr>
+  <tr><td><code>nnp_version</code></td><td>Version, whether the Unity Inference Engine is installed, the command list.</td><td>Any</td></tr>
+  <tr><td><code>nnp_types</code></td><td>Every input and output type with its settings, the trainers, the low-level learning methods, the agent classes in your project.</td><td>Any</td></tr>
+  <tr><td><code>nnp_list</code></td><td>The brains in the open scenes, one line each.</td><td>Any</td></tr>
+  <tr><td><code>nnp_describe</code></td><td>One brain in full: inputs, outputs, layers, trainer and its settings, training settings, progress.</td><td>Any</td></tr>
+  <tr><td><code>nnp_check</code></td><td>The Inspector's recommendations plus layout problems. <code>--fix true</code> applies the suggested fixes.</td><td>Any</td></tr>
+  <tr><td><code>nnp_create_brain</code></td><td>A new brain with a learning type, trainer, inputs, outputs and hidden layers.</td><td>Edit</td></tr>
+  <tr><td><code>nnp_set_io</code></td><td>Replace or extend the inputs and outputs.</td><td>Edit</td></tr>
+  <tr><td><code>nnp_set_network</code></td><td>Hidden layers, activations, execution mode, or Advanced Inference with an <code>.onnx</code> model.</td><td>Edit</td></tr>
+  <tr><td><code>nnp_set_training</code></td><td>Trainer, learning rate, epochs, rounds and the other training settings, from one JSON object.</td><td>Any</td></tr>
+  <tr><td><code>nnp_add_agent</code></td><td>Add an agent script to a GameObject and bind it to a brain.</td><td>Edit</td></tr>
+  <tr><td><code>nnp_train</code></td><td>Start or stop learning.</td><td>Any</td></tr>
+  <tr><td><code>nnp_stats</code></td><td>Rounds, loss, reward, accuracy and every Training Monitor metric (<code>--csv true</code> for the history).</td><td>Play</td></tr>
+  <tr><td><code>nnp_run</code></td><td>Ask the brain for an answer, inputs and outputs by name.</td><td>Play</td></tr>
+  <tr><td><code>nnp_save_model</code></td><td>Save the network now and return the <code>.gnn3</code> path.</td><td>Play</td></tr>
+  <tr><td><code>nnp_load_model</code></td><td>Use a saved model.</td><td>Any</td></tr>
+  <tr><td><code>nnp_onnx_info</code></td><td>The inputs and outputs of an imported <code>.onnx</code> model.</td><td>Any</td></tr>
+</table>
+
+<h2 id="example">Example</h2>
+<p>A supervised brain with two inputs and one output, checked and trained:</p>
+<pre><code>unity command nnp_create_brain --name XorBrain --learning supervised --inputs '[{"type":"Boolean","name":"a"},{"type":"Boolean","name":"b"}]' --outputs '[{"type":"Boolean","name":"xor"}]' --layers 8
+unity command nnp_set_training --target XorBrain --json '{"config":{"learningRate":0.01},"maxRounds":300}'
+unity command nnp_check --target XorBrain --fix true
+unity command editor_play
+unity command nnp_stats --target XorBrain
+unity command nnp_run --target XorBrain --inputs '{"a":true,"b":false}'</code></pre>
+<p>Input and output types match loosely: <code>"Vector3"</code>, <code>"Raycast 3D"</code> and <code>"Ray3DInput"</code> all work. Settings you misspell are listed under <code>unknownSettings</code> instead of being ignored silently, and <code>nnp_set_training</code> returns the recommendations that apply after the change.</p>
+
+<h2 id="ask">What to ask your agent</h2>
+<ul>
+  <li>"Add a brain that learns to aim the turret at the player, and train it."</li>
+  <li>"Check every brain in this scene and fix what you can."</li>
+  <li>"The Ping Pong brain stopped improving. Look at its stats and tell me why."</li>
+  <li>"Run this ONNX model from Hugging Face on the camera image."</li>
+</ul>
+<p>The agent writes the agent script itself (an <code>AgentSL</code> or <code>AgentRL</code>), so review it like any other code. See <a href="../components/agent.html"><u>Agent</u></a> for what it should contain.</p>
+          <div class="pager"><a href="assemblies.html"><small>Previous</small>Assemblies</a><a class="next" href="faq.html"><small>Next</small>FAQ</a></div>
+        </article>
+      </div>
+    </div>
+  </section>
+</main>
+<footer>
+  <div class="container">
+    <span>&copy; 2026 Gtion Production</span>
+    <span><a href="https://discord.gg/cDRUHZj9ks">Discord</a> &nbsp;&middot;&nbsp; <a href="#">Privacy Policy</a> &nbsp;&middot;&nbsp; <a href="#">Terms</a></span>
+  </div>
+</footer>
+<script src="../../../../assets/js/mobile-nav.js"></script>
+</body>
+</html>

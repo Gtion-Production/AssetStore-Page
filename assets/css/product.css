@@ -316,3 +316,12 @@ html { scrollbar-gutter: stable; overflow-y: scroll; }
 .doc-body details.nd-q > .nd-a > :last-child { margin-bottom: 12px; }
 .doc-body li > code, .doc-body p > code, .doc-body .nd-glance span { overflow-wrap: anywhere; }
 .doc-body .nd-az ~ [id], .doc-body .nd-az ~ * [id] { scroll-margin-top: calc(var(--header-h) + 72px); }
+/* Docs home "Where do you want to start?": all cards on one row on wide screens */
+.doc-body .ov-cards.ov-row { grid-template-columns: repeat(6, 1fr); gap: 16px; }
+.doc-body .ov-cards.ov-row .ov-card h3, .doc-body .ov-cards.ov-row .ov-card p { padding: 0 14px; }
+@media (max-width: 1280px) { .doc-body .ov-cards.ov-row { grid-template-columns: repeat(3, 1fr); } }
+@media (max-width: 768px) { .doc-body .ov-cards.ov-row { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 480px) { .doc-body .ov-cards.ov-row { grid-template-columns: 1fr; } }
+/* Compact code blocks (Quick Start) */
+.doc-body pre.tight { padding: 12px 16px; font-size: 13px; line-height: 1.5; }
+.doc-body pre.tight code { line-height: inherit; }

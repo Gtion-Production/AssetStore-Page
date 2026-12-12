@@ -12,11 +12,12 @@ Docs are static HTML under `products/<product>/docs/`, one folder per section, i
 - **Facts come from the source, not memory.** Read the code (menu paths, shortcuts, enum names, tooltips, inspector labels) and the existing docs before writing. Quote real UI names exactly (`Tools > Vectoria > Open Vectoria Painter`, component `Vectoria Image`). If a claim cannot be verified, cut it or flag it to the user.
 - **Hover tooltips and status bars are documentation.** Capture and reuse their thresholds and wording.
 - Plain words, short sentences, active voice. Define a term where it first appears (resolver, bleed, speck) or link to its page.
+- The docs home hero summary and product page intro are marketing copy: use the `product-copy` skill for those, not these rules.
 - Do not add hedging clauses the user did not ask for (for example, they cut "its size depends on complexity"). Do not oversell: say what is true and stop.
 - One topic lives in one page. Other pages get one sentence and a link. Overview pages stay short because child pages cover the detail.
 - Use one name per thing across all pages (menu path, bar name, mode name). Check the nav label, h1, and body agree.
 - Say why a step matters, not only what to click (why name shapes, when to pick a mode).
-- Product docs do not need an "AI skill" page; agents read the README or skills.
+- If the product ships CLI commands or an agent skill, give them a Reference page (example: NeuralNet Pro "AI Agents").
 - No em dashes. No emojis.
 
 ## Page structure
