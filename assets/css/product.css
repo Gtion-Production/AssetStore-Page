@@ -56,7 +56,14 @@ p { margin-bottom: 16px; max-width: 70ch; }
 .product-hero h1 { font-size: 28px; }
 .product-hero .thumb-lg { border: 1px solid #e5e5e5; background: #000; }
 .product-hero .thumb-lg img { display: block; width: 100%; height: auto; }
-.gallery .thumb-lg { aspect-ratio: 16 / 9; }
+.gallery { outline: none; }
+.gallery .thumb-lg { aspect-ratio: 16 / 9; position: relative; }
+.gallery-nav { position: absolute; top: 50%; transform: translateY(-50%); width: 40px; height: 40px; border: 0; border-radius: 50%; background: rgba(0,0,0,.55); color: #fff; font-size: 28px; line-height: 38px; padding: 0 0 3px; cursor: pointer; opacity: 0; transition: opacity .15s, background .15s; }
+.gallery-prev { left: 10px; }
+.gallery-next { right: 10px; }
+.gallery:hover .gallery-nav, .gallery:focus-within .gallery-nav { opacity: 1; }
+.gallery-nav:hover { background: rgba(0,0,0,.85); }
+@media (hover: none) { .gallery-nav { opacity: 1; } }
 .gallery .thumb-lg img { height: 100%; object-fit: cover; }
 .gallery-thumbs { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; margin-top: 8px; }
 .gallery-thumbs button { padding: 0; border: 2px solid transparent; background: #000; cursor: pointer; aspect-ratio: 16 / 9; opacity: .6; }
