@@ -33,6 +33,9 @@
     document.title = doc.title;
     body.innerHTML = nBody.innerHTML;
     if (nCr && cr) cr.innerHTML = nCr.innerHTML;
+    // header links are relative to the page depth, so refresh them (logo + nav) for the new URL
+    var oldA = document.querySelectorAll("header a[href]"), newA = doc.querySelectorAll("header a[href]");
+    if (oldA.length === newA.length) oldA.forEach(function (a, i) { a.setAttribute("href", newA[i].getAttribute("href")); });
     // keep only the sidebar markup (drop the inline fold-state script) and restore user folds
     toc.innerHTML = nToc.innerHTML.replace(/<script[\s\S]*?<\/script>/g, "");
     toc.querySelectorAll("details.grp").forEach(function (d) {
